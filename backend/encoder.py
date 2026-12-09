@@ -1,5 +1,6 @@
 """One resident neural model across the worker and all request threads."""
 import gc
+from contextlib import contextmanager
 from functools import lru_cache
 from threading import Lock
 
@@ -16,6 +17,14 @@ class Encoder:
 
     def _query_vector(self, kind, text):
         return self.encode(kind, text=text)
+
+    @contextmanager
+    def external_inference(self):
+        """Reserve the worker's model slot for a transient local generator."""
+        with self.lock:
+            self.model = self.processor = self.kind = None
+            gc.collect()
+            yield
 
     def _load(self, kind):
         if self.kind == kind:

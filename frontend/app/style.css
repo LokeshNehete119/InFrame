@@ -22,3 +22,6 @@ article{display:flex;justify-content:space-between;align-items:center;gap:12px}a
 .settings,.evidence{font-size:14px;color:#375747;margin:10px 0}.settings summary,.evidence summary{cursor:pointer}
 .settings input{width:4em;border:1px solid #b4c4ba;border-radius:5px;padding:3px}
 .evidence li{margin-top:7px}.evidence button{padding:3px 7px;font-size:13px}.evidence p{overflow-wrap:anywhere}
+.qa-fields{display:flex;flex:1;min-width:0;flex-wrap:wrap;align-items:center;gap:8px}
+.qa-fields select{max-width:100%;border:1px solid #b4c4ba;border-radius:5px;padding:5px}
+blockquote{margin:10px 0;padding-left:12px;border-left:2px solid #b4c4ba;color:#475e51}

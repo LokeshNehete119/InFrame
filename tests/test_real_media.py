@@ -159,3 +159,17 @@ def test_sequence_phrase_and_abstention(recorded_library):
         rejected = result(event)
         assert rejected["matches"] == []
         assert rejected["branches"][0]["status"] == "empty_layer"
+
+
+@pytest.mark.skipif(os.getenv("INFRAME_GENAI") != "1", reason="requires the local Ollama model")
+def test_qa_recorded_citation_and_playback(recorded_library):
+    client = recorded_library
+    film = next(v for v in client.get("/videos").json() if v["name"] == "wai-captions.mp4")
+    response = client.post("/qa", json={"video_id":film["id"], "query":"What do captions make accessible?"})
+    assert response.status_code == 200
+    result = response.json()
+    assert not result["abstained"] and "videos" in result["answer"].lower()
+    hit, = result["citations"]
+    assert hit["video_id"] == film["id"] and hit["modality"] == "speech"
+    assert 21000 <= hit["timestamp_ms"] < 25000 and hit["end_ms"] > hit["timestamp_ms"]
+    assert client.get(f"/videos/{film['id']}/play", headers={"range":"bytes=0-15"}).status_code == 206

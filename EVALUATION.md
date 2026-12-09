@@ -133,3 +133,47 @@ The dog-before-rain sequence stayed correct. Filtering removed the reversed sequ
 Calibration scores come from the annotated picture-hanging interval in Charades-STA, W3C narration intervals and the known ESC-50 dog/rain soundtrack. Within each labeled query and video, starts outside the target interval are counted as negative. Absent queries label all candidates in that video negative. This is a small, same-footage diagnostic with different calibration and evaluation queries. W3C and its soundtrack derivative share video imagery. It does not establish performance on unseen videos or precision beyond the first path. Nearby paraphrases and imperfect transcription remain sources of misses.
 
 After preparing the README's Phase 3 reference corpus, run `python -m evaluation.sequence_quality .cache/charades` from the repository root. It indexes the fixtures in a disposable schema, refits the local threshold artifact and prints both sets of predictions and counts. Restart the API to load a newly fitted artifact.
+
+## Phase 5 evaluation protocol
+
+Run from the repository root with the recorded Phase 3 fixtures and the local Ollama model installed. Each evaluation uses CPU inference. The media run creates an isolated PostgreSQL schema and deletes it on completion. The additional compilation prompts require no database access.
+
+```powershell
+$env:HF_HUB_OFFLINE = "1"
+.\.venv\Scripts\python -m evaluation.genai .cache/charades
+.\.venv\Scripts\python -m evaluation.genai --additional-queries
+$env:INFRAME_INTEGRATION = "1"
+$env:INFRAME_GENAI = "1"
+$env:INFRAME_EVAL_MEDIA = (Resolve-Path .cache).Path
+.\.venv\Scripts\python -m pytest -q
+```
+
+Compiler judgments check event meanings, modalities, relation direction, bounds and complete alternatives. Equivalent reversed expressions count as correct. A single-event request should receive 422. The five development prompts cover barking followed by rain, EXIT text while a whistle sounds, an exact utterance and a bicycle within five seconds, an unsupported sleeping cat and a three-event chain. The four additional prompts cover AFTER, unordered AND, OR between chains and a fractional time bound. These are engineering checks on a small English-language set.
+
+QA uses the W3C narration/end card and the recorded dog/rain soundtrack. The answerable references are “videos” at the accessibility transcript and the W3C perspectives address on the end card. Three questions require abstention: a bank account number absent from the video, the invention year of captions and an acoustic identification without supporting text. The end card's copyright year does not answer the invention-year question. The evaluator checks each returned answer against its source row, verifies the original UUID and timestamps and retrieves a byte range from the original video.
+
+Timing covers the HTTP test client through retrieval and generation. The sampler sums the Windows working sets of the evaluation process, the Ollama listener and its descendants at approximately 100 ms intervals. Ollama's reported model allocation is recorded separately. Shared pages can be counted more than once. These measurements exclude the browser, Docker VM and indexing. Each generation requests unload, so repeated calls include model loading.
+
+### Hardware and model selection
+
+The pilot ran on Windows with a Ryzen 5 5600H, 15.34 GiB of visible system RAM and Ollama 0.40.11. The selected Q4_K_M 3B model has digest `357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b`. The 1.5B pilot produced a valid expression that reversed barking and rain, and another that searched for visible title text in the visual index instead of OCR. The already-installed quantized Llama 3.1 8B took 34.01 s on the barking/rain prompt, with a 5,629 MiB sampled working set. One 8B request returned HTTP 503, so these trials do not establish an overall accuracy ranking. The 3B release configuration executed barking at 0 s followed by rain at 10 s on the controlled recording.
+
+### Recorded results
+
+| Question or case | Expected and observed evidence | End-to-end seconds | Peak MiB |
+| --- | --- | ---: | ---: |
+| What do captions make accessible? | Speech, “Captions make videos accessible.” at 22.320–26.320 s | 18.28 | 2,833 |
+| Where does the end card direct viewers? | OCR, “Visit w3.org/WAI/perspectives for more information on Video Captions” at 44.000 s | 18.91 | 2,842 |
+| Narrator's bank account number | Abstained | 16.75 | 2,838 |
+| Year captions were invented | Abstained | 12.85 | 2,849 |
+| Identify the animal in the soundtrack | Abstained, no eligible textual excerpt | 2.02 | 1,357 |
+
+Both answers were faithful to the reference, and both citations resolved to the right source modality, video and time. The three unsupported cases returned no citations. Before the separate support check, the account-number question returned a genuine but irrelevant transcript excerpt. Ollama reported 2,068 MiB for the resident model on requests that used it. Each timing is one observation. These five questions cannot estimate general hallucination or abstention rates.
+
+On the five compiler development prompts, the interpreter correctly handled all five, including rejection of the single-event request. Times were 9.75, 9.53, 10.10, 8.68 and 12.70 s in the order listed above. The maximum sampled working set was 2,663 MiB. The exact speech example compiled to a phrase event before the bicycle within five seconds. Its visual description included the extra word “find”. Judgments allow this wording variation; retrieval on a bicycle clip was not evaluated.
+
+The four additional compiler cases yielded one correct expression and three rejected requests. FINISH before applause compiled correctly (10.91 s). The unordered bus/horn request failed source-span validation (13.23 s). The model omitted the second OR branch, which the validator caught (11.76 s). The fractional-bound request returned an incomplete plan (11.24 s). All three requests are expressible with the manual Phase 4 builder or editor. Across the nine cases this is **6/9 correct dispositions**, including one expected rejection, and **5/8 supported requests compiled correctly**. All five accepted expressions matched the intended event modalities and relations on review. The examples were available during development and do not constitute a held-out benchmark.
+
+The integration-enabled regression suite passed **51 tests** in 88.82 s, with zero failures or skips and one Starlette test-client deprecation warning. The suite included the actual local language model, pgvector, recorded media and the Phase 4 graph solver comparison. The production frontend compiled and passed TypeScript checks. Offline dependency sync reported 77 packages with no changes required.
+
+In headless Edge the built UI interpreted the barking/rain request, accepted an edit to a speech-before-OCR sequence and returned matching events. The tester selected the W3C video, asked the accessibility question, clicked its speech citation and observed the player inside the cited 22.320–26.320 s interval. All six production library table fingerprints matched their saved values after the final local service refresh.

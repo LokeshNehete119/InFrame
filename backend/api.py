@@ -177,3 +177,31 @@ def sequence(body: SequenceBody):
         raise HTTPException(422, str(exc)) from exc
     except OSError as exc:
         raise HTTPException(503, "Local retrieval model unavailable.") from exc
+
+class LanguageRequest(BaseModel):
+    query: str = Field(min_length=1, max_length=500, pattern=r"\S")
+
+
+class Question(LanguageRequest):
+    video_id: UUID
+
+
+@app.post("/sequence/compile")
+def interpret(body: LanguageRequest):
+    from .local_llm import compile_query, InvalidGeneration, ModelUnavailable
+    try:
+        return compile_query(encoder, body.query)
+    except InvalidGeneration as exc:
+        raise HTTPException(422, str(exc)) from exc
+    except ModelUnavailable as exc:
+        raise HTTPException(503, str(exc)) from exc
+
+
+@app.post("/qa")
+def question(body: Question):
+    from .qa import answer
+    from .local_llm import ModelUnavailable
+    try:
+        return answer(encoder, body.query, body.video_id)
+    except (ModelUnavailable, OSError) as exc:
+        raise HTTPException(503, "Local models unavailable. Check Ollama and the indexed retrieval models.") from exc

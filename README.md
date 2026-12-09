@@ -119,3 +119,17 @@ speech:"music" OVERLAPS sound:"music" OR visual:"bird" BEFORE visual:"tree"
 `POST /sequence` accepts a JSON body with `query`, optional `depth` (candidates per event, default 25), `limit` (paths, default 5), and `gap_penalty` (score cost per second, default 0.01). Each OR alternative must be a complete chain. Each link constrains the two events immediately beside it. AND requires both in the same video in either order. WITHIN used alone means unordered maximum gap. An empty layer and a disconnected graph produce separate diagnostic statuses. Dense semantic retrieval can return irrelevant candidates even when the graph constraints are satisfied.
 
 For exact dialogue in a sequence, select **Speech · exact phrase**, or enter `phrase:"make videos accessible" BEFORE ocr:"more information"`. The phrase must appear in one transcript segment and is case-insensitive. Use **speech** for semantic matches. Sequence search can return zero results when evidence for a required event is too weak. Each timestamp shows the event's rank and its cosine, RRF score or literal-match indicator. Click the timestamp to inspect the original footage.
+
+## Local query interpretation and video questions
+
+Install Ollama for Windows and start its local server. From the repository root, update the Python environment and download the language model once.
+
+```powershell
+uv pip sync requirements-windows.txt --python .venv/Scripts/python.exe
+ollama pull qwen2.5:3b
+ollama list
+```
+
+The tested Ollama model ID is 357c53fb659c (Q4_K_M). The API contacts Ollama on loopback port 11434. Restart the FastAPI and frontend processes after upgrading. Existing indexes require no migration. In **Sequence**, describe two or more events, click **Interpret query**, review the editable expression, then click **Find sequences**. In **Ask a video**, select a video and enter a question. A supported answer quotes a transcript or OCR excerpt and includes a button that seeks to its source. Review the interpreted modalities and time bounds before running a sequence. If interpretation fails, the structured builder remains available. Questions that need the model to see a color, identify a face or hear a sound can go unanswered.
+
+`POST /sequence/compile` accepts `{"query":"Find barking followed by rain sounds"}` and returns an editable `query` accepted by `POST /sequence`. `POST /qa` accepts a video UUID in `video_id` and a question in `query`. Its response includes `abstained`, `answer` and `citations` with integer millisecond timestamps. Both features run locally. A 503 during generation means to check the local service and installed model. Model setup: [Ollama for Windows](https://ollama.com/download/windows).

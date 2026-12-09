@@ -2,6 +2,7 @@
 import { FormEvent, useEffect, useRef, useState } from "react";
 
 import Sequence from "./sequence";
+import Questions from "./questions";
 
 const api = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000";
 const labels = {all: "All", visual: "Visual", speech: "Speech", sound: "Sound", ocr: "On-screen Text"} as const;
@@ -28,7 +29,7 @@ async function checked(response: Response) {
 export default function Studio() {
   const [videos, setVideos] = useState<Video[]>([]);
   const [offline, setOffline] = useState(false);
-  const [sequence,setSequence] = useState(false);
+  const [panel,setPanel] = useState<"search"|"sequence"|"qa">("search");
   const [query, setQuery] = useState("");
   const [mode, setMode] = useState<Mode>("all");
   const [weights, setWeights] = useState({visual:1,speech:1,sound:1,ocr:1});
@@ -88,10 +89,11 @@ export default function Studio() {
     <main className="wrap"><section><h1>Find a moment.</h1>
       <p className="intro">Search your videos by scene, dialogue, sound or text.</p>
       <div className="modes" aria-label="Search mode" role="group">{modes.map(m =>
-        <button key={m} aria-pressed={!sequence && mode === m} disabled={busy} onClick={() => {
-          setSequence(false); setMode(m); setHits(null); setSelected(null); setError("");
-        }}>{labels[m]}</button>)}<button aria-pressed={sequence} disabled={busy} onClick={()=>{setSequence(true);setHits(null);setSelected(null);setError("");}}>Sequence</button></div>
-      {sequence ? <Sequence api={api} play={playMoment}/> : <>
+        <button key={m} aria-pressed={panel==="search" && mode === m} disabled={busy} onClick={() => {
+          setPanel("search"); setMode(m); setHits(null); setSelected(null); setError("");
+        }}>{labels[m]}</button>)}<button aria-pressed={panel==="sequence"} disabled={busy} onClick={()=>{setPanel("sequence");setHits(null);setSelected(null);setError("");}}>Sequence</button>
+        <button disabled={busy} aria-pressed={panel==="qa"} onClick={()=>{setPanel("qa");setHits(null);setSelected(null);setError("");}}>Ask a video</button></div>
+      {panel==="qa" ? <Questions api={api} videos={videos} play={playMoment}/> : panel==="sequence" ? <Sequence api={api} play={playMoment}/> : <>
       {mode === "speech" && <label className="phrase"><input type="checkbox" checked={exact} disabled={busy}
         onChange={e => {setExact(e.target.checked); setHits(null);}}/> Exact phrase</label>}
       {mode === "all" && <details className="settings"><summary>Modality weights</summary>
