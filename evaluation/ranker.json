@@ -1,0 +1,62 @@
+{
+  "features": [
+    "visual_reciprocal_rank",
+    "visual_cosine",
+    "speech_reciprocal_rank",
+    "speech_cosine",
+    "sound_reciprocal_rank",
+    "sound_cosine",
+    "ocr_reciprocal_rank",
+    "ocr_cosine",
+    "modalities",
+    "aligned_pairs"
+  ],
+  "rrf_k": 60,
+  "coefficients": [
+    1.3167073041737332,
+    1.3086023147417438,
+    -0.6506041029070889,
+    -0.021790128619220698,
+    -0.2986089309492775,
+    0.7114429298258076,
+    0.0,
+    0.0,
+    -0.1489904260099095,
+    -0.06361460182455661
+  ],
+  "estimator": "sklearn.linear_model.LogisticRegression",
+  "sklearn_version": "1.9.1",
+  "training_labels_sha256": "cf831fe21e8b158bd7d929ab071440aa046b1e64be60b345ff728743d3d2d57e",
+  "training_counts": {
+    "queries": 55,
+    "positive": 91,
+    "negative": 258,
+    "positive_source_groups": 10
+  },
+  "train_groups": [
+    "charades-0o6rk",
+    "charades-28bvi",
+    "charades-3w1gp",
+    "charades-9jzo2",
+    "charades-amt7r",
+    "charades-oy3ls",
+    "charades-qmhk8",
+    "charades-r971z",
+    "charades-tywhy",
+    "charades-vu996",
+    "charades-vze8e"
+  ],
+  "train_videos": [
+    "0O6RK.mp4",
+    "28BVI.mp4",
+    "3W1GP.mp4",
+    "9JZO2.mp4",
+    "AMT7R.mp4",
+    "OY3LS.mp4",
+    "QMHK8.mp4",
+    "R971Z.mp4",
+    "TYWHY.mp4",
+    "VU996.mp4",
+    "VZE8E.mp4"
+  ]
+}

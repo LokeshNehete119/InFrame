@@ -1,0 +1,137 @@
+{
+  "videos": {
+    "3MSZA.mp4": {
+      "group": "charades-3msza",
+      "split": "test"
+    },
+    "AMT7R.mp4": {
+      "group": "charades-amt7r",
+      "split": "train"
+    },
+    "YVKIV.mp4": {
+      "group": "charades-yvkiv",
+      "split": "test"
+    },
+    "wai-captions.mp4": {
+      "group": "wai-captions",
+      "split": "test"
+    },
+    "field-audio.mp4": {
+      "group": "wai-captions",
+      "split": "test"
+    }
+  },
+  "judgments": [
+    {
+      "query": "person turn a light on.",
+      "split": "test",
+      "provenance": "reference",
+      "reviewer": "Charades-STA",
+      "targets": [
+        {
+          "video": "3MSZA.mp4",
+          "start_ms": 24300,
+          "end_ms": 30400
+        }
+      ]
+    },
+    {
+      "query": "the person puts down the bag.",
+      "split": "test",
+      "provenance": "reference",
+      "reviewer": "Charades-STA",
+      "targets": [
+        {
+          "video": "YVKIV.mp4",
+          "start_ms": 4400,
+          "end_ms": 9200
+        }
+      ]
+    },
+    {
+      "query": "a person is putting a picture onto the wall.",
+      "split": "train",
+      "provenance": "reference",
+      "reviewer": "Charades-STA",
+      "targets": [
+        {
+          "video": "AMT7R.mp4",
+          "start_ms": 4300,
+          "end_ms": 12500
+        }
+      ]
+    },
+    {
+      "query": "watching movies in noisy places",
+      "split": "test",
+      "provenance": "reference",
+      "reviewer": "W3C subtitle cue 8",
+      "targets": [
+        {
+          "video": "wai-captions.mp4",
+          "start_ms": 25300,
+          "end_ms": 30160
+        }
+      ]
+    },
+    {
+      "query": "Captions make videos accessible.",
+      "split": "test",
+      "provenance": "reference",
+      "reviewer": "W3C subtitle cue 7",
+      "targets": [
+        {
+          "video": "wai-captions.mp4",
+          "start_ms": 22440,
+          "end_ms": 25240
+        }
+      ]
+    },
+    {
+      "query": "more information on Video Captions",
+      "split": "test",
+      "provenance": "reference",
+      "reviewer": "W3C end card",
+      "targets": [
+        {
+          "video": "wai-captions.mp4",
+          "start_ms": 40000,
+          "end_ms": 47949
+        }
+      ]
+    },
+    {
+      "query": "a dog barking",
+      "split": "test",
+      "provenance": "reference",
+      "reviewer": "ESC-50 labeled window",
+      "targets": [
+        {
+          "video": "field-audio.mp4",
+          "start_ms": 0,
+          "end_ms": 10000
+        }
+      ]
+    },
+    {
+      "query": "rain falling",
+      "split": "test",
+      "provenance": "reference",
+      "reviewer": "ESC-50 labeled window",
+      "targets": [
+        {
+          "video": "field-audio.mp4",
+          "start_ms": 10000,
+          "end_ms": 20000
+        }
+      ]
+    },
+    {
+      "query": "an astronaut watering plants on the moon",
+      "split": "test",
+      "provenance": "reference",
+      "reviewer": "out-of-domain negative control",
+      "targets": []
+    }
+  ]
+}

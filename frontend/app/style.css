@@ -1,0 +1,24 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+:root{background:#f8f9f6;color:#202825;font-family:Inter,"Segoe UI",sans-serif}
+.wrap{max-width:1040px;margin:auto;padding:0 clamp(18px,4vw,52px)}
+header{border-bottom:1px solid #d7dfda;padding:18px 0;font-size:22px;font-weight:700;letter-spacing:-1px}
+.brandmark{width:23px;height:23px;border:4px solid #157453;border-radius:5px;box-shadow:inset 0 0 0 3px #f8f9f6;background:#157453}
+main{padding-bottom:50px!important}section{margin-top:48px}h1{font-size:clamp(38px,6vw,65px);font-weight:600;line-height:1.09;letter-spacing:-.055em}
+.intro,p,.hit span{color:#526158}.intro{margin:14px 0 24px}form{display:flex;gap:8px;background:white;border:1px solid #b3c4b9;border-radius:12px;padding:7px}
+form input{min-width:0;flex:1;padding:10px;background:transparent}button{background:#125c44;color:white;padding:10px 18px;border-radius:7px;font-weight:600}button:disabled{opacity:.55}
+h2{font-weight:600;font-size:23px;letter-spacing:-.03em}h2 small{font-size:15px;color:#596c60;margin-left:6px}
+.secondary{background:white;color:#254836;border:1px solid #bdcac1}.empty,article{background:white;border:1px solid #d2dcd4;border-radius:10px;margin-top:15px;padding:23px}.empty{text-align:center;padding:48px 15px}.empty p,article p,.hit span{font-size:14px;margin-top:5px}
+article{display:flex;justify-content:space-between;align-items:center;gap:12px}article strong,.hit strong{overflow-wrap:anywhere}article span{text-transform:capitalize}.hit{background:white;color:#1c3429;text-align:left;border:1px solid #d2dcd4;padding:10px;margin-top:12px}.hit img{width:100%;aspect-ratio:16/9;object-fit:contain;background:#17221d;border-radius:4px}.hit strong,.hit span{display:block;margin-top:7px}
+.viewer video{width:100%;max-height:55vh;background:#14221a;margin-top:12px;border-radius:9px}[role=alert]{color:#993c2a;margin-top:12px}
+.modes,.stages{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.modes button{background:transparent;color:#365346;border:1px solid #cbd6ce}
+.modes button[aria-pressed=true]{background:#165b44;color:white;border-color:#165b44}
+.phrase{display:flex;align-items:center;gap:8px;margin:12px 0;color:#365346}
+.stages{font-size:13px;gap:10px 18px;color:#475e51}
+.stages small{display:block;max-width:40ch;overflow-wrap:anywhere}
+.stages button{padding:3px 8px;margin-left:6px}
+.settings,.evidence{font-size:14px;color:#375747;margin:10px 0}.settings summary,.evidence summary{cursor:pointer}
+.settings input{width:4em;border:1px solid #b4c4ba;border-radius:5px;padding:3px}
+.evidence li{margin-top:7px}.evidence button{padding:3px 7px;font-size:13px}.evidence p{overflow-wrap:anywhere}

@@ -1,0 +1,311 @@
+{
+  "k": 5,
+  "systems": {
+    "visual": {
+      "localized": 0.14285714285714285,
+      "mrr": 0.2,
+      "false_return": 1,
+      "recall": 0.42857142857142855
+    },
+    "speech": {
+      "localized": 0.2857142857142857,
+      "mrr": 0.35714285714285715,
+      "false_return": 1,
+      "recall": 0.42857142857142855
+    },
+    "sound": {
+      "localized": 0.2857142857142857,
+      "mrr": 0.42857142857142855,
+      "false_return": 1,
+      "recall": 0.42857142857142855
+    },
+    "ocr": {
+      "localized": 0.14285714285714285,
+      "mrr": 0.14285714285714285,
+      "false_return": 0,
+      "recall": 0.14285714285714285
+    },
+    "rrf": {
+      "localized": 0,
+      "mrr": 0.2904761904761905,
+      "false_return": 1,
+      "recall": 0.5714285714285714
+    },
+    "learned": {
+      "localized": 0.14285714285714285,
+      "mrr": 0.17142857142857143,
+      "false_return": 1,
+      "recall": 0.2857142857142857
+    }
+  },
+  "queries": [
+    {
+      "query": "person turn a light on.",
+      "systems": {
+        "visual": {
+          "recall": 1.0,
+          "mrr": 0.2,
+          "localized": 0
+        },
+        "speech": {
+          "recall": 0.0,
+          "mrr": 0.0,
+          "localized": 0
+        },
+        "sound": {
+          "recall": 0.0,
+          "mrr": 0.0,
+          "localized": 0
+        },
+        "ocr": {
+          "recall": 0.0,
+          "mrr": 0.0,
+          "localized": 0
+        },
+        "rrf": {
+          "recall": 1.0,
+          "mrr": 0.2,
+          "localized": 0
+        },
+        "learned": {
+          "recall": 1.0,
+          "mrr": 0.2,
+          "localized": 0
+        }
+      }
+    },
+    {
+      "query": "the person puts down the bag.",
+      "systems": {
+        "visual": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "localized": 1
+        },
+        "speech": {
+          "recall": 0.0,
+          "mrr": 0.0,
+          "localized": 0
+        },
+        "sound": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "localized": 0
+        },
+        "ocr": {
+          "recall": 0.0,
+          "mrr": 0.0,
+          "localized": 0
+        },
+        "rrf": {
+          "recall": 1.0,
+          "mrr": 0.5,
+          "localized": 0
+        },
+        "learned": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "localized": 1
+        }
+      }
+    },
+    {
+      "query": "watching movies in noisy places",
+      "systems": {
+        "visual": {
+          "recall": 0.0,
+          "mrr": 0.0,
+          "localized": 0
+        },
+        "speech": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "localized": 1
+        },
+        "sound": {
+          "recall": 0.0,
+          "mrr": 0.0,
+          "localized": 0
+        },
+        "ocr": {
+          "recall": 0.0,
+          "mrr": 0.0,
+          "localized": 0
+        },
+        "rrf": {
+          "recall": 0.0,
+          "mrr": 0.0,
+          "localized": 0
+        },
+        "learned": {
+          "recall": 0.0,
+          "mrr": 0.0,
+          "localized": 0
+        }
+      }
+    },
+    {
+      "query": "Captions make videos accessible.",
+      "systems": {
+        "visual": {
+          "recall": 0.0,
+          "mrr": 0.0,
+          "localized": 0
+        },
+        "speech": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "localized": 1
+        },
+        "sound": {
+          "recall": 0.0,
+          "mrr": 0.0,
+          "localized": 0
+        },
+        "ocr": {
+          "recall": 0.0,
+          "mrr": 0.0,
+          "localized": 0
+        },
+        "rrf": {
+          "recall": 1.0,
+          "mrr": 0.3333333333333333,
+          "localized": 0
+        },
+        "learned": {
+          "recall": 0.0,
+          "mrr": 0.0,
+          "localized": 0
+        }
+      }
+    },
+    {
+      "query": "more information on Video Captions",
+      "systems": {
+        "visual": {
+          "recall": 1.0,
+          "mrr": 0.2,
+          "localized": 0
+        },
+        "speech": {
+          "recall": 1.0,
+          "mrr": 0.5,
+          "localized": 0
+        },
+        "sound": {
+          "recall": 0.0,
+          "mrr": 0.0,
+          "localized": 0
+        },
+        "ocr": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "localized": 1
+        },
+        "rrf": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "localized": 0
+        },
+        "learned": {
+          "recall": 0.0,
+          "mrr": 0.0,
+          "localized": 0
+        }
+      }
+    },
+    {
+      "query": "a dog barking",
+      "systems": {
+        "visual": {
+          "recall": 0.0,
+          "mrr": 0.0,
+          "localized": 0
+        },
+        "speech": {
+          "recall": 0.0,
+          "mrr": 0.0,
+          "localized": 0
+        },
+        "sound": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "localized": 1
+        },
+        "ocr": {
+          "recall": 0.0,
+          "mrr": 0.0,
+          "localized": 0
+        },
+        "rrf": {
+          "recall": 0.0,
+          "mrr": 0.0,
+          "localized": 0
+        },
+        "learned": {
+          "recall": 0.0,
+          "mrr": 0.0,
+          "localized": 0
+        }
+      }
+    },
+    {
+      "query": "rain falling",
+      "systems": {
+        "visual": {
+          "recall": 0.0,
+          "mrr": 0.0,
+          "localized": 0
+        },
+        "speech": {
+          "recall": 0.0,
+          "mrr": 0.0,
+          "localized": 0
+        },
+        "sound": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "localized": 1
+        },
+        "ocr": {
+          "recall": 0.0,
+          "mrr": 0.0,
+          "localized": 0
+        },
+        "rrf": {
+          "recall": 0.0,
+          "mrr": 0.0,
+          "localized": 0
+        },
+        "learned": {
+          "recall": 0.0,
+          "mrr": 0.0,
+          "localized": 0
+        }
+      }
+    },
+    {
+      "query": "an astronaut watering plants on the moon",
+      "systems": {
+        "visual": {
+          "false_return": 1
+        },
+        "speech": {
+          "false_return": 1
+        },
+        "sound": {
+          "false_return": 1
+        },
+        "ocr": {
+          "false_return": 0
+        },
+        "rrf": {
+          "false_return": 1
+        },
+        "learned": {
+          "false_return": 1
+        }
+      }
+    }
+  ]
+}
