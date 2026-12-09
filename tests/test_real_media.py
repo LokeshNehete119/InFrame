@@ -130,3 +130,32 @@ def test_all_search_contract(recorded_library, tmp_path, monkeypatch):
         assert not client.get("/search/options").json()["learned"]
         fallback = client.post("/search",json={**body,"ranking":"learned"})
         assert fallback.status_code == 200 and fallback.json() == hits
+
+
+def test_sequence_recorded(recorded_library):
+    client = recorded_library
+    response = client.post("/sequence",json={"query":'speech:"accessible" BEFORE ocr:"more information on Video Captions"'})
+    assert response.status_code == 200
+    result = response.json()
+    assert result["matches"] and result["branches"][0]["edges"] > 0
+    for match in result["matches"]:
+        a,b = match["events"]
+        assert a["video_id"] == b["video_id"] and a["end_ms"] <= b["timestamp_ms"]
+    assert client.post("/sequence",json={"query":"bad"}).status_code == 422
+
+
+def test_sequence_phrase_and_abstention(recorded_library):
+    def result(event):
+        response = recorded_library.post("/sequence", json={
+            "query": event + ' BEFORE ocr:"more information on Video Captions"'
+        })
+        assert response.status_code == 200
+        return response.json()
+
+    match = result('phrase:"MAKE VIDEOS ACCESSIBLE"')["matches"][0]["events"][0]
+    assert "make videos accessible" in match["evidence"].lower()
+    assert match["modality"] == "speech" and match["score"] is None
+    for event in ('phrase:"ccessible"', 'phrase:".*"', 'sound:"a ringing telephone"'):
+        rejected = result(event)
+        assert rejected["matches"] == []
+        assert rejected["branches"][0]["status"] == "empty_layer"

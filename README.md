@@ -104,3 +104,18 @@ See [EVALUATION.md](EVALUATION.md) for observed rankings, indexing time, latency
 - The database uses loopback port 55432. Back up the PostgreSQL volume and `data/<UUID>/` directories together. `docker compose stop` preserves the volume. Weights reside in `models/<revision>/`.
 - Override `DATABASE_URL` or `INFRAME_DATA` for an alternate library. Set `NEXT_PUBLIC_API_URL` before starting or building Next.js for a different API origin. The API allows the local port-3000 browser origins. Use a single Uvicorn process and bind services to loopback. The default credentials and unauthenticated media routes are intended for one user.
 - Read [ARCHITECTURE.md](ARCHITECTURE.md) for timestamp alignment, memory policy, model spaces and recovery, and [AGENTS.md](AGENTS.md) for contributor conventions.
+
+## Sequence search
+
+Select **Sequence**, choose a modality and description for each event, and choose how consecutive events relate. Add events for longer paths. The optional maximum gap is in seconds, inclusive. **Edit query / OR alternatives** opens the structured expression. Returning to the builder restores its rows. Select a timestamp in the result list to play that event.
+
+```text
+speech:"accessible" BEFORE WITHIN 20 SECONDS ocr:"Video Captions"
+sound:"rain" AFTER sound:"barking"
+visual:"door" AND sound:"bell" BEFORE speech:"welcome"
+speech:"music" OVERLAPS sound:"music" OR visual:"bird" BEFORE visual:"tree"
+```
+
+`POST /sequence` accepts a JSON body with `query`, optional `depth` (candidates per event, default 25), `limit` (paths, default 5), and `gap_penalty` (score cost per second, default 0.01). Each OR alternative must be a complete chain. Each link constrains the two events immediately beside it. AND requires both in the same video in either order. WITHIN used alone means unordered maximum gap. An empty layer and a disconnected graph produce separate diagnostic statuses. Dense semantic retrieval can return irrelevant candidates even when the graph constraints are satisfied.
+
+For exact dialogue in a sequence, select **Speech · exact phrase**, or enter `phrase:"make videos accessible" BEFORE ocr:"more information"`. The phrase must appear in one transcript segment and is case-insensitive. Use **speech** for semantic matches. Sequence search can return zero results when evidence for a required event is too weak. Each timestamp shows the event's rank and its cosine, RRF score or literal-match indicator. Click the timestamp to inspect the original footage.

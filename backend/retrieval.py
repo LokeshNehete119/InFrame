@@ -1,3 +1,4 @@
+import re
 from .db import connect
 from .fusion import fuse, weights_for
 
@@ -10,12 +11,18 @@ SOURCES = {
 }
 
 
-def search(encoder, query, limit, mode="visual", exact=False, video_ids=None):
+def search(encoder, query, limit, mode="visual", exact=False, video_ids=None, whole_phrase=False):
     table, evidence, end = SOURCES[mode]
     params = {"mode": mode, "limit": limit, "query": query}
     if mode == "ocr" or (mode == "speech" and exact):
         score = "NULL::float"
         predicate = "strpos(lower(f.evidence), lower(%(query)s)) > 0"
+        if whole_phrase:
+            literal = re.sub(r'([\\.^$|?*+(){}\[\]])', r'\\\1', query)
+            left = r"\m" if re.match(r"\w", query[0]) else ""
+            right = r"\M" if re.match(r"\w", query[-1]) else ""
+            params["phrase"] = left + literal + right
+            predicate = "f.evidence ~* %(phrase)s"
         order = "v.id, f.timestamp_ms"
     else:
         distance = "(f.embedding <=> %(vector)s::vector)"

@@ -159,3 +159,21 @@ def media_file(path, mime):
     if not path.is_file():
         raise HTTPException(404, "Media unavailable.")
     return FileResponse(path, media_type=mime)
+
+
+class SequenceBody(BaseModel):
+    query: str = Field(min_length=1, max_length=4000)
+    limit: int = Field(default=5, ge=1, le=20)
+    depth: int = Field(default=25, ge=1, le=100)
+    gap_penalty: float = Field(default=0.01, ge=0, le=1, allow_inf_nan=False)
+
+
+@app.post("/sequence")
+def sequence(body: SequenceBody):
+    from .temporal import sequence_search
+    try:
+        return sequence_search(encoder, body.query, body.limit, body.depth, body.gap_penalty)
+    except ValueError as exc:
+        raise HTTPException(422, str(exc)) from exc
+    except OSError as exc:
+        raise HTTPException(503, "Local retrieval model unavailable.") from exc

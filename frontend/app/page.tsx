@@ -1,6 +1,8 @@
 "use client";
 import { FormEvent, useEffect, useRef, useState } from "react";
 
+import Sequence from "./sequence";
+
 const api = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000";
 const labels = {all: "All", visual: "Visual", speech: "Speech", sound: "Sound", ocr: "On-screen Text"} as const;
 type Mode = keyof typeof labels;
@@ -9,7 +11,7 @@ const hints = {all: "Describe a moment across your videos", visual: "A cyclist c
 const sources = ["visual","speech","sound","ocr"] as const;
 type Stage = { status: string; progress: number; error?: string };
 type Video = Stage & { id: string; name: string; duration: number; modalities: Partial<Record<Mode, Stage>> };
-type Hit = { video_id: string; timestamp_ms: number; end_ms: number | null; thumbnail_ms: number | null;
+export type Hit = { video_id: string; timestamp_ms: number; end_ms: number | null; thumbnail_ms: number | null;
   name: string; score: number | null; modality: Mode; evidence: string | null;
   items?: (Hit & {rank:number; contributes:boolean})[]; contributions?: Record<string,number> };
 const clock = (s: number) => Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0");
@@ -26,6 +28,7 @@ async function checked(response: Response) {
 export default function Studio() {
   const [videos, setVideos] = useState<Video[]>([]);
   const [offline, setOffline] = useState(false);
+  const [sequence,setSequence] = useState(false);
   const [query, setQuery] = useState("");
   const [mode, setMode] = useState<Mode>("all");
   const [weights, setWeights] = useState({visual:1,speech:1,sound:1,ocr:1});
@@ -85,9 +88,10 @@ export default function Studio() {
     <main className="wrap"><section><h1>Find a moment.</h1>
       <p className="intro">Search your videos by scene, dialogue, sound or text.</p>
       <div className="modes" aria-label="Search mode" role="group">{modes.map(m =>
-        <button key={m} aria-pressed={mode === m} disabled={busy} onClick={() => {
-          setMode(m); setHits(null); setSelected(null); setError("");
-        }}>{labels[m]}</button>)}</div>
+        <button key={m} aria-pressed={!sequence && mode === m} disabled={busy} onClick={() => {
+          setSequence(false); setMode(m); setHits(null); setSelected(null); setError("");
+        }}>{labels[m]}</button>)}<button aria-pressed={sequence} disabled={busy} onClick={()=>{setSequence(true);setHits(null);setSelected(null);setError("");}}>Sequence</button></div>
+      {sequence ? <Sequence api={api} play={playMoment}/> : <>
       {mode === "speech" && <label className="phrase"><input type="checkbox" checked={exact} disabled={busy}
         onChange={e => {setExact(e.target.checked); setHits(null);}}/> Exact phrase</label>}
       {mode === "all" && <details className="settings"><summary>Modality weights</summary>
@@ -100,7 +104,7 @@ export default function Studio() {
           <option value="learned">Learned reranker</option>
         </select></label>}
       <form onSubmit={search}><input aria-label={labels[mode] + " description"} maxLength={500} value={query} onChange={e => setQuery(e.target.value)} placeholder={hints[mode]} />
-        <button disabled={busy || !query.trim() || offline || (mode==="all" && !Object.values(weights).some(Boolean))}>{busy ? "Searching…" : "Search"}</button></form>
+        <button disabled={busy || !query.trim() || offline || (mode==="all" && !Object.values(weights).some(Boolean))}>{busy ? "Searching…" : "Search"}</button></form></>}
       {offline && <p role="status">Library unavailable. Check the local API and database.</p>}
       {error && <p role="alert">{error}</p>}
     </section>

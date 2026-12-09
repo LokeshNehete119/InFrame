@@ -1,5 +1,20 @@
 # InFrame evaluation
 
+## Phase 4 temporal search
+
+The complete suite passed 35 tests in 72.34 s, including all Phase 3 regressions, with one Starlette test-client deprecation warning. The Next.js production build passed. Edge submitted a two-event query through the builder and sought the original video to the second event at 20 s. All six production library table fingerprints matched the pre-Phase-4 values.
+
+On the three-video local library, `visual:"rocket" BEFORE WITHIN 12 SECONDS sound:"rumbling"` retrieved 25 visual nodes and 8 audio nodes. The graph contained 24 valid edges. In a fresh CPU process retrieval took 9,554.63 ms and graph construction plus top-five search took 0.47 ms. Repeating the query took 41.24 ms for retrieval and 0.58 ms for the graph. These measurements exclude browser and HTTP overhead. They check constraint satisfaction; semantic relevance of these five paths has not been manually rated.
+
+| Candidates per layer (four layers) | Valid edges | Graph and top-five search, median of five runs |
+| ---: | ---: | ---: |
+| 10 | 165 | 0.51 ms |
+| 25 | 975 | 2.75 ms |
+| 50 | 3,825 | 11.50 ms |
+| 100 | 15,150 | 49.02 ms |
+
+The scaling fixture uses one video, offset point timestamps and three BEFORE links. Run `python -m backend.benchmark_sequence` to repeat both measurements. The optimized top-K path list matched exhaustive enumeration on 80 seeded four-layer graphs. Separate hand-specified cases checked edge semantics, repeated events, missing layers, touching endpoints, exact gap limits, reverse direction and multiple valid paths. A recorded-media API test found ordered transcript and end-card OCR evidence from the same video. An empty layer signals missing retrieval candidates; nonempty layers with no complete path indicate constraint failure within the bounded pool. A semantic miss can also produce nonempty but irrelevant candidates.
+
 ## Phase 3 unified retrieval
 
 The held-out corpus contains two Charades-STA videos, the W3C film and a derivative of that film with known ESC-50 sound intervals. A third Charades video is reserved for development. The W3C original and derivative share one source group. The seven answerable queries cover two published Charades moment annotations, two speech cues, an end card and two labeled field recordings. An eighth query is a deliberately absent event. These references predate this ranking run. They include curated reference queries and published annotations; no new human ratings of fused results were collected. [Judgments and splits](evaluation/phase3.json) · [Pinned Charades-STA test annotations](https://huggingface.co/datasets/jwnt4/charades-sta-test/blob/64f4545c5c6d15e0983ca50d7af0ec3282b79e33/charades_sta_test.txt)
@@ -96,3 +111,25 @@ The evaluator ran each query twice over the two-video corpus. The first call for
 - Two short inputs and one repeat per query do not establish percentile latency, large-library performance, multi-hour memory behavior, transcription accuracy or accuracy across acoustic classes. Longer inputs, mixed sounds, other languages and busy concurrent use remain unevaluated.
 
 The fixture setup and evaluation CLI are in [README.md](README.md). The controlled soundtrack construction and expected timestamp assertions are in [test_real_media.py](tests/test_real_media.py).
+
+## Phase 4 sequence retrieval precision
+
+On the three recorded fixtures, seven query cases exercised three known sequences and four absent sequences. The comparison uses the same production solver, candidate depth 25, gap penalty 0.01 and one returned path per query. A true positive requires the correct video and every event start inside its labeled interval. A returned path at an incorrect time counts as a false positive and a miss for a present sequence. The false-positive rate is the fraction of absent queries returning any path.
+
+| Top-1 sequence metric | Original retrieval | Filtered retrieval |
+| --- | ---: | ---: |
+| Precision of returned paths | 2/7 (28.6%) | 2/2 (100%) |
+| Recall of known sequences | 2/3 (66.7%) | 2/3 (66.7%) |
+| False-positive rate on absent sequences | 4/4 (100%) | 0/4 (0%) |
+
+The dog-before-rain sequence stayed correct. Filtering removed the reversed sequence and three absent-content paths. The word “accessible” moved from the wrong event at 34.00 s to its transcript at 22.32 s. The previously correct semantic query “watching movies in noisy places” lost its path. Its correct transcript scored about 0.533, below the fitted speech floor.
+
+| Encoder | Positive candidate labels | Negative candidate labels | Cosine floor (rounded) |
+| --- | ---: | ---: | ---: |
+| CLIP visual | 4 | 28 | 0.27039 |
+| MiniLM speech | 3 | 33 | 0.81824 |
+| CLAP sound | 2 | 7 | 0.28939 |
+
+Calibration scores come from the annotated picture-hanging interval in Charades-STA, W3C narration intervals and the known ESC-50 dog/rain soundtrack. Within each labeled query and video, starts outside the target interval are counted as negative. Absent queries label all candidates in that video negative. This is a small, same-footage diagnostic with different calibration and evaluation queries. W3C and its soundtrack derivative share video imagery. It does not establish performance on unseen videos or precision beyond the first path. Nearby paraphrases and imperfect transcription remain sources of misses.
+
+After preparing the README's Phase 3 reference corpus, run `python -m evaluation.sequence_quality .cache/charades` from the repository root. It indexes the fixtures in a disposable schema, refits the local threshold artifact and prints both sets of predictions and counts. Restart the API to load a newly fitted artifact.
