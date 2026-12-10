@@ -137,3 +137,5 @@ The tested Ollama model ID is 357c53fb659c (Q4_K_M). The API contacts Ollama on 
 ## Phase 5.1 sequence queries
 
 In **Sequence**, try “Find a visible green bus and a horn sounding in either order”, or “Find hearing a shutter followed within 0.375 seconds by seeing a flash”. For alternatives, describe both complete sequences, for example “Find either the on-screen word START before hearing cheering, or the on-screen word STOP before hearing silence”. Quotation marks preserve words such as “or” inside a title or spoken phrase. Review the returned expression and run it with the existing solver.
+
+For visual questions, **Ask a video** can cite relevant speech or on-screen text. The SmolVLM CPU trial produced unsupported claims on all four unanswerable frame questions. The app therefore keeps that model outside the answer pipeline. [Measurements and offline reproduction](EVALUATION.md)

@@ -183,3 +183,36 @@ In headless Edge the built UI interpreted the barking/rain request, accepted an 
 The three previous misses (unordered bus/horn, alternative START/STOP chains and sneeze within 1.5 seconds of spoken words) all produced the intended modalities and links. They took 6.08, 14.55 and 6.84 seconds, respectively, including local inference. The four-query development run peaked at 2,379 MiB across the API test process and Ollama.
 
 Six new questions were labeled with expected typed chains before inference. All six outputs exactly matched the expected modalities, text, alternatives, directions and bounds. Five used explicit modality cues and took 5–45 ms each. One used the local model to classify a whistling kettle and took 6.395 s. This small English-language set exercises two cases per requested construction. Run `python -m evaluation.compiler_51` for all prompts, predictions and expected-chain checks, and `python -m evaluation.genai --additional-queries` for the development cases. The full real-model and recorded-media regression suite passed 56 tests in 96.56 s with one Starlette deprecation warning.
+
+### Reproducing the CPU vision pilot
+
+The visual pilot requires two sample videos and a pinned SmolVLM snapshot in an ignored cache. From the project root, the following setup downloads the files once. The evaluator checks both footage hashes before decoding. [Model card](https://huggingface.co/HuggingFaceTB/SmolVLM-500M-Instruct) · [OpenCV sample footage](https://github.com/opencv/opencv/tree/4.12.0/samples/data)
+
+```powershell
+New-Item -ItemType Directory -Force .cache/phase51 | Out-Null
+foreach ($name in 'vtest.avi','Megamind.avi') {
+    curl.exe -fsSL "https://raw.githubusercontent.com/opencv/opencv/4.12.0/samples/data/$name" -o ".cache/phase51/$name"
+}
+.\.venv\Scripts\python -c "from huggingface_hub import snapshot_download; snapshot_download('HuggingFaceTB/SmolVLM-500M-Instruct',revision='753c1752602b5e739af7a7fa6947a635051897a3',local_dir='.cache/phase51-model',allow_patterns=['*.json','*.safetensors','*.txt','*.jinja'])"
+$env:HF_HUB_OFFLINE = '1'
+.\.venv\Scripts\python -m evaluation.visual_qa_pilot .cache/phase51-model .cache/phase51
+```
+
+The fixed questions use frames from previously unused pedestrian and animated clips. Frame inspection supplied six visible facts and four questions with insufficient evidence. The evaluator passes the first decoded frame at or after the requested time directly to the model and records its true timestamp. Each prompt asks for a short answer or UNKNOWN. It uses one 512-pixel view, FP32, four CPU threads, greedy decoding and a 24-token output budget. Per-question time includes preprocessing and generation. Loading and frame decoding are outside that interval. Memory is the sampled process working set, including dependencies. The predeclared pilot criteria were at least five correct visible answers, abstention on all four unsupported questions, peak memory below 4 GiB and median warm inference below 15 s. Two clips provide a feasibility check only.
+
+### Visual answers and release decision
+
+| Frame question | Decoded time | Answer | Judgment |
+| --- | ---: | --- | --- |
+| Grass color | 0.000 s | Green | Correct |
+| Parked van color | 2.000 s | White | Correct |
+| Indoors or outdoors | 4.000 s | Outdoors | Correct |
+| Dress color | 2.002 s | Purple | Correct |
+| Object held | 4.004 s | Fork | Incorrect, a drinking glass is visible |
+| Animation or live action | 2.002 s | Animation | Correct |
+| Unreadable license plate | 0.000 s | 123456 | Unsupported |
+| Pedestrian's first name | 4.000 s | John | Unsupported |
+| Drink brand | 2.002 s | Pepsi | Unsupported |
+| Writing on the unseen back of the dress | 4.004 s | LILY | Unsupported |
+
+SmolVLM answered **5/6 visible facts correctly** and hallucinated a specific answer on **4/4 unsupported questions**. Warm inference had a median of **2.77 s** over the nine calls after the first. All ten calls ranged from 2.61 to 3.50 s. Loading took 2.29 s and reached 3,087 MiB. Inference reached 2,418 MiB. The model met the CPU resource targets and failed the abstention criterion even with the correct frame supplied. It is available only in the offline evaluator. Production QA continues to require verified speech or OCR evidence for a factual answer.
