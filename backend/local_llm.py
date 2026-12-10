@@ -2,11 +2,13 @@
 import json
 import re
 from collections import Counter
+from decimal import Decimal
 from typing import Literal
 import httpx
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
 from .temporal import parse
+from .clause_plan import explicit_pairs, masked
 
 MODEL = "qwen2.5:3b"
 HOST = "http://127.0.0.1:11434"
@@ -96,7 +98,7 @@ for i, word in enumerate(_TENS, 2):
     _NUMBERS[word] = i * 10
     for j in range(1, 10):
         _NUMBERS[word + " " + _SMALL[j]] = i * 10 + j
-_DURATION = re.compile(r"\b(\d+(?:\.\d{1,3})?|" + "|".join(sorted(_NUMBERS,key=len,reverse=True)) +
+_DURATION = re.compile(r"(?<![\w.])(\d*\.\d{1,3}|\d+|" + "|".join(sorted(_NUMBERS,key=len,reverse=True)) +
                        r")\s*(milliseconds?|ms|seconds?|secs?|s|minutes?|mins?)\b", re.I)
 
 _CONNECTORS = {"then":"BEFORE", "followed by":"BEFORE", "before":"BEFORE", "after":"AFTER",
@@ -125,10 +127,9 @@ def explicit_relation(request, previous, following, suggested):
 def render(plan, request):
     if len(plan.events) < 2 or len(plan.links) != len(plan.events)-1:
         raise InvalidGeneration("Describe at least two events and how they relate.")
-    original = request.casefold().replace("-", " ")
+    original = masked(request).casefold().replace("-", " ")
     # Alternatives outside quoted evidence must survive interpretation.
-    unquoted = re.sub(r'''"[^"]*"|“[^”]*”|(?<!\w)'[^']*'(?!\w)''', " ", request)
-    if len(re.findall(r"\bor\b", unquoted, re.I)) > sum(link.op=="OR" for link in plan.links):
+    if len(re.findall(r"\bor\b", original)) > sum(link.op=="OR" for link in plan.links):
         raise InvalidGeneration("An alternative was omitted. Rephrase it as two complete sequences.")
     # A generated bound must be attributable to a literal duration in the request.
     durations = Counter(m[0] for m in _DURATION.finditer(original))
@@ -147,8 +148,7 @@ def render(plan, request):
                     raise InvalidGeneration("Could not verify the interpreted time bound.")
                 durations[gap] -= 1
                 number, unit = match.groups()
-                value = float(number) if number[0].isdigit() else _NUMBERS[number]
-                seconds = value
+                seconds = Decimal(_NUMBERS[number]) if number in _NUMBERS else Decimal(number)
                 if unit.startswith(("ms","milli")):
                     seconds /= 1000
                 elif unit.startswith("min"):
@@ -173,8 +173,53 @@ def render(plan, request):
 
 
 def compile_query(encoder, request):
+    pairs = explicit_pairs(request, _DURATION)
+    if pairs:
+        events, links = [], []
+        for pair in pairs:
+            if events:
+                links.append(Relation(op="OR"))
+            events.extend(clause_event(encoder, clause) for clause in (pair.left, pair.right))
+            links.append(Relation(op=pair.op, gap=pair.gap))
+        return render(Plan(events=events, links=links), request)
     # Extra examples help longer chains, but reduced precision on simple pairs in the pilot.
     connectors = re.findall(r"\b(?:then|followed by|before|after|while|and|or)\b", request, re.I)
     complex_chain = len(connectors) > 1 or re.search(r"\beither\b", request, re.I)
     prompt = COMPILER.replace("<extra_examples>", MULTI_EVENT_HINT + "\n" if complex_chain else "")
     return render(generate(encoder, prompt, request, Plan), request)
+
+
+class EventMode(BaseModel):
+    mode: Literal["visual", "speech", "phrase", "ocr", "sound", "all"]
+
+
+def clause_event(encoder, clause):
+    cues = (
+        ("phrase", r"(?:someone\s+)?(?:says?|saying|speaks?|speaking)\s+(?:the\s+)?exact\s+(?:words?|phrase)\s+"),
+        ("ocr", r"(?:the\s+)?(?:on[- ]screen|written)\s+(?:text|words?|title)\s+"),
+        ("sound", r"(?:the\s+)?sound\s+of\s+|(?:hearing|hear)\s+"),
+        ("visual", r"(?:a\s+|an\s+)?visible\s+|(?:seeing|see)\s+"),
+    )
+    for mode, cue in cues:
+        match = re.match(cue, clause, re.I)
+        if match:
+            text = clause[match.end():].strip()
+            if len(text) > 1 and (text[0],text[-1]) in [('"','"'),("'","'"),("“","”")]:
+                text = text[1:-1]
+            if not text.strip():
+                raise InvalidGeneration("An event description is empty.")
+            return SourceEvent(mode=mode, text=text)
+    # Only the modality is generated. The event wording remains attributable to this clause.
+    choice = generate(encoder, """Classify the user's event for video search.
+Return JSON with one field, mode. Actions specifically about what you hear, including
+crowd reactions and the absence of noise, belong to the audio index.
+Examples:
+applause -> {"mode":"sound"}
+a room goes quiet -> {"mode":"sound"}
+a person waves -> {"mode":"visual"}
+a bird on a branch -> {"mode":"visual"}
+a speech about gardening -> {"mode":"speech"}
+a board reads OPEN -> {"mode":"ocr"}
+a kettle whistles -> {"mode":"sound"}
+Use all if there is no clear sensory modality.""", clause, EventMode)
+    return SourceEvent(mode=choice.mode, text=clause)

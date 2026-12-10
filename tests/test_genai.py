@@ -95,3 +95,20 @@ def test_abstain_when_genuine_quote_does_not_answer_question(monkeypatch):
                         if args[-1] is qa.Support else qa.Selection(source=1, answer="blue"))
     response = client.post("/qa", json={"video_id":str(uuid4()), "query":"When does the train leave?"})
     assert response.json()["abstained"] and response.json()["citations"] == []
+
+
+@pytest.mark.parametrize("request_text,expected", [
+    ('Find seeing a door and hearing rain in either order.', 'visual:"a door" AND sound:"rain"'),
+    ('Find the on-screen word START then hearing cheers or the on-screen word STOP before hearing silence.',
+     'ocr:"START" BEFORE sound:"cheers" OR ocr:"STOP" BEFORE sound:"silence"'),
+    ('Find hearing a sneeze followed within 1.5 seconds by someone saying the exact words bless you.',
+     'sound:"a sneeze" BEFORE WITHIN 1.5 SECONDS phrase:"bless you"'),
+    ('Find hearing a bell then seeing a light within .125 seconds.',
+     'sound:"a bell" BEFORE WITHIN 0.125 SECONDS visual:"a light"'),
+    ('Find someone saying the exact phrase "wait 2 seconds or go" and hearing wind in either order.',
+     'phrase:"wait 2 seconds or go" AND sound:"wind"'),
+])
+def test_explicit_compiler_through_api(request_text, expected):
+    response = client.post("/sequence/compile", json={"query":request_text})
+    assert response.status_code == 200, response.text
+    assert response.json()["query"] == expected
