@@ -1,0 +1,128 @@
+[
+  {
+    "query": "birdsong",
+    "expected": "sunbird.mp4",
+    "hits": [
+      {
+        "name": "sunbird.mp4",
+        "timestamp_ms": 23,
+        "end_ms": 10023,
+        "score": 0.44558462500572205,
+        "modality": "sound"
+      },
+      {
+        "name": "sunbird.mp4",
+        "timestamp_ms": 10023,
+        "end_ms": 15600,
+        "score": 0.33476656675338745,
+        "modality": "sound"
+      },
+      {
+        "name": "lesson.mp4",
+        "timestamp_ms": 0,
+        "end_ms": 10000,
+        "score": 0.08945118847780309,
+        "modality": "sound"
+      },
+      {
+        "name": "lesson.mp4",
+        "timestamp_ms": 30000,
+        "end_ms": 40000,
+        "score": 0.017240136861801147,
+        "modality": "sound"
+      },
+      {
+        "name": "lesson.mp4",
+        "timestamp_ms": 10000,
+        "end_ms": 20000,
+        "score": -0.0035965421887313997,
+        "modality": "sound"
+      }
+    ],
+    "first_video_correct": true
+  },
+  {
+    "query": "the sound of ocean surf",
+    "expected": "table.mp4",
+    "hits": [
+      {
+        "name": "table.mp4",
+        "timestamp_ms": 0,
+        "end_ms": 10000,
+        "score": 0.4642773313191767,
+        "modality": "sound"
+      },
+      {
+        "name": "lesson.mp4",
+        "timestamp_ms": 20000,
+        "end_ms": 30000,
+        "score": 0.11357671226679478,
+        "modality": "sound"
+      },
+      {
+        "name": "lesson.mp4",
+        "timestamp_ms": 0,
+        "end_ms": 10000,
+        "score": 0.0774293254442231,
+        "modality": "sound"
+      },
+      {
+        "name": "lesson.mp4",
+        "timestamp_ms": 30000,
+        "end_ms": 40000,
+        "score": 0.04865462870542692,
+        "modality": "sound"
+      },
+      {
+        "name": "lesson.mp4",
+        "timestamp_ms": 10000,
+        "end_ms": 20000,
+        "score": 0.02662375279538287,
+        "modality": "sound"
+      }
+    ],
+    "first_video_correct": true
+  },
+  {
+    "query": "two people speaking to each other",
+    "expected": "lesson.mp4",
+    "hits": [
+      {
+        "name": "lesson.mp4",
+        "timestamp_ms": 30000,
+        "end_ms": 40000,
+        "score": 0.22070892329758895,
+        "modality": "sound"
+      },
+      {
+        "name": "lesson.mp4",
+        "timestamp_ms": 40000,
+        "end_ms": 43003,
+        "score": 0.09037728876999984,
+        "modality": "sound"
+      },
+      {
+        "name": "lesson.mp4",
+        "timestamp_ms": 10000,
+        "end_ms": 20000,
+        "score": 0.05430960007791519,
+        "modality": "sound"
+      },
+      {
+        "name": "lesson.mp4",
+        "timestamp_ms": 0,
+        "end_ms": 10000,
+        "score": -0.044896902752291856,
+        "modality": "sound"
+      },
+      {
+        "name": "sunbird.mp4",
+        "timestamp_ms": 23,
+        "end_ms": 10023,
+        "score": -0.05867384024418354,
+        "modality": "sound"
+      }
+    ],
+    "first_video_correct": true
+  }
+]

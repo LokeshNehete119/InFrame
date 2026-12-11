@@ -216,3 +216,88 @@ The fixed questions use frames from previously unused pedestrian and animated cl
 | Writing on the unseen back of the dress | 4.004 s | LILY | Unsupported |
 
 SmolVLM answered **5/6 visible facts correctly** and hallucinated a specific answer on **4/4 unsupported questions**. Warm inference had a median of **2.77 s** over the nine calls after the first. All ten calls ranged from 2.61 to 3.50 s. Loading took 2.29 s and reached 3,087 MiB. Inference reached 2,418 MiB. The model met the CPU resource targets and failed the abstention criterion even with the correct frame supplied. It is available only in the offline evaluator. Production QA continues to require verified speech or OCR evidence for a factual answer.
+
+## Phase 6A source-disjoint retrieval benchmark
+
+Run from the repository root with the pinned Windows Python environment, the existing local model weights, Tesseract and Ollama's `qwen2.5:3b`. Fixture preparation accesses the network. The measurement uses two disposable PostgreSQL schemas in succession and local CPU inference. The report records the encoded clip hashes, predictions, references through the query manifest, and per-query scores.
+
+```powershell
+docker compose up -d --wait db
+Remove-Item Env:HF_HUB_OFFLINE -ErrorAction SilentlyContinue
+.\.venv\Scripts\python -m evaluation.phase6_prepare .cache/phase6a
+$env:HF_HUB_OFFLINE = '1'
+.\.venv\Scripts\python -m evaluation.phase6 .cache/phase6a .cache/phase6-reproduction.json
+```
+
+### Sources and judgments
+
+| Split | Source recordings | Local clock and evidence |
+| --- | --- | --- |
+| Calibration | W3C WAI *Voice Recognition*, Charades KVXJ9 and VXJS4 | First 53 seconds of narrated demonstrations, 14 seconds of stairs footage with a rooster recording, 12 seconds at a doorway with the audio track removed |
+| Held out | VOA *Let's Learn English, Lesson 1*, Charades 5NV2Z and AKO6M | First 43 seconds of the lesson including a red taxi, title and street conversation, about 22.4 seconds of desk and door activity with a surf recording, about 18.7 seconds at a cabinet with the audio track removed |
+
+**Published annotations.** W3C's English subtitle times supply the calibration speech intervals. VOA's published dialogue and burned-in captions identify the held-out lines. Charades-STA supplies the household action intervals. Two annotated ends exceed the corresponding media duration and were clipped to the source end. WAI and VOA supplied the source videos and Charades footage is subject to its research/evaluation terms. Media are downloaded locally. [W3C film and transcript](https://www.w3.org/WAI/perspective-videos/voice/) · [W3C subtitle timing](https://www.w3.org/WAI/wai-videos/perspectives/en/perspectives_speech-recognition.en.vtt) · [WAI terms](https://www.w3.org/WAI/about/using-wai-material/) · [VOA lesson and transcript](https://learningenglish.voanews.com/a/lets-learn-english-lesson-one/3111026.html) · [VOA terms](https://learningenglish.voanews.com/p/5374.html) · [Pinned Charades-STA annotations](https://huggingface.co/datasets/jwnt4/charades-sta-test/blob/64f4545c5c6d15e0983ca50d7af0ec3282b79e33/charades_sta_test.txt) · [Charades terms](https://huggingface.co/datasets/HuggingFaceM4/charades/blob/main/README.md)
+
+**Controlled ground truth.** Each replacement soundtrack contains one five-second ESC-10 field recording starting at zero, followed by silence. The rooster is jimblodget's *crows.aiff*, Freesound 26806. The surf is HerbertBoland's *Branding_kort.wav*, Freesound 28135. Both originals are CC BY. Piczak's ESC metadata supplies the class labels. Their pairing with indoor footage tests modality separation. [ESC metadata and license](https://github.com/karolpiczak/ESC-50) · [Per-recording credits](https://github.com/karolpiczak/ESC-50/blob/master/LICENSE)
+
+**Authored judgments.** The benchmark author (AI) inspected source frames to time the taxi appearances, printed words and subtitle cues, then wrote paraphrases, named-entity foils, absent queries and compositions. These source inspections are distinct from published annotations. There were no independent human ratings. An ambiguous welcome can refer to the printed lesson title or the people greeting each other. Its two interpretations are scored separately from the modality table. Compiler references specify complete typed chains. QA references specify both answer content and playback interval. [Frozen queries and time windows](evaluation/phase6_labels.py) · [Scorer](evaluation/phase6.py)
+
+Each source video and each field recording occurs in just one split. None of the six source video IDs appears in the fitted ranker's training list. Previous phases used a different WAI film and other clips from the Charades and ESC collections. This is video-level separation. Publisher, production style and any pretraining overlap remain possible. The held-out corpus contains one spoken conversation, two indoor recordings, one positive environmental sound class and English only. Intervals cover the stated interpretations and may omit other defensible matches.
+
+### Metrics and decision rule
+
+The production candidates feed both rankers with depth 50 per modality and default weights. Each individual mode is evaluated on its intended queries. Both fusion methods see the entire 15-query held-out set. For each answerable query, Recall@K counts distinct recovered reference windows divided by reference windows. The table averages per query. MRR@5 gives zero to misses. Localization requires a relevant first hit with playback start within two seconds of the reference start. The existing scorer gives point hits one second of tolerance and requires interval IoU of at least 0.3. Absent FPR counts absent queries that returned any hit. Unfiltered nearest-neighbor search can return a result for every absent query.
+
+Eight calibration queries comprise five speech paraphrases and three negatives. Candidate floors come from observed speech scores and the shipped baseline. Selection maximizes top-one F0.5 over correctly localized positives, misses and incorrect returns. Ties prefer the shipped baseline and then the higher floor. Exact phrase bypass remains enabled for both conditions. For promotion we require higher held-out sequence recall without additional false positives in speech or sequences. Results below use the frozen shipped ranker, 25 candidates per sequence event, the existing gap penalty and a single returned path. A wrong path on an answerable query counts as both an FP and an FN.
+
+### Held-out retrieval and sequence results
+
+| Method | Answerable / absent | Recall@1 | Recall@5 | MRR@5 | Top-one localization | Absent queries returning hits |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Visual | 3 / 1 | .833 | 1.000 | 1.000 | 2/3 | 1/1 |
+| Speech, unfiltered | 3 / 3 | .667 | .667 | .667 | 1/3 | 3/3 |
+| Sound | 1 / 1 | 1.000 | 1.000 | 1.000 | 1/1 | 1/1 |
+| OCR | 2 / 1 | .000 | .000 | .000 | 0/2 | 0/1 |
+| RRF | 9 / 6 | .278 | .889 | .574 | 2/9 | 6/6 |
+| Existing learned reranker | 9 / 6 | .722 | 1.000 | .837 | 6/9 | 6/6 |
+
+The learned ordering placed more relevant moments near the top. Both universal strategies returned hits for every absent query. Neither OCR query matched a literal in the 240p VOA index, even though the title and subtitle were legible in the source frames. Temporal relevance here credits a return at the right time from any modality in a fused search. It does not establish that the result supplied the requested words.
+
+| Evaluation at top one | Shipped floor .81824 | Calibration-selected floor .46970 |
+| --- | --- | --- |
+| Calibration speech, 5 positives / 3 absent | 0 TP, 0 FP, 5 FN. Absent returns 0/3 | 4 TP, 1 FP, 1 FN. Absent returns 1/3 |
+| Held-out speech, 3 positives / 3 absent | 0 TP, 0 FP, 3 FN. Absent returns 0/3 | 1 TP, 0 FP, 2 FN. Absent returns 0/3 |
+| Held-out sequences, 4 positives / 3 absent | Precision 1/2, recall 1/4, absent returns 0/3 | Precision 1/2, recall 1/4, absent returns 0/3 |
+
+Both floors found the surf followed by the front-door action. For the repeated-taxi query, both returned 22 and 26 seconds from the same appearance and missed the earlier appearance. This path satisfies BEFORE but fails the two-occurrence reference. Lowering the speech floor recovered a paraphrase without recovering a complete additional sequence. The shipped floor and ranking default were retained. The production library needed no migration or reindexing.
+
+### Compilation and grounded QA
+
+Three of four conversational prompts matched the entire reference AST. All four produced the expected modalities, operator, event order and time bound. The fourth emitted the visual search text “seeing a man” in place of “a man.” Exact AST scoring counts this lexical difference as a miss.
+
+All five held-out QA requests abstained. Correct abstention was 3/3 on unsupported questions, including a question directed at a silent clip. Answer coverage was 0/2 on supported questions. There were zero emitted citations, so held-out citation precision has no denominator. The evaluator verifies the source UUID, stored evidence, timestamp, quoted answer and HTTP range playback for each citation it receives.
+
+A secondary citation check used three answerable questions on the WAI calibration footage after observing the held-out abstentions. The system emitted one citation. Its stored transcript, video UUID, playback range and time interval were correct (21.02–25.02 s). The answer quoted “Jack Hardy,” while the publisher gives “Jack Harding.” Counting the complete name gives 0/1 factually correct emitted answers and 0/3 correct answers overall. Two questions drew abstentions. This illustrates a verification limit: a faithful quote can reproduce an ASR mistake. The scorer distinguishes timestamp correctness from answer correctness, and the secondary check is excluded from the held-out results.
+
+The supplementary field-audio check uses *Sunbird singing 01* by Gannu03, with the bird and sound recorded together in Uttarakhand. The local copy is converted to H.264 at 640 × 360 and 10 fps with mono AAC for the existing ingestion pipeline. The publisher identifies the sound at clip level. The check ranks this clip against the conversation and surf control and scores the first returned video. The metric does not assume a manually measured birdsong onset. [Original recording and attribution](https://commons.wikimedia.org/wiki/File:Sunbird_singing_01.webm) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+
+```powershell
+.\.venv\Scripts\python -m evaluation.phase6 .cache/phase6a .cache/phase6-field.json --field-check
+```
+
+For the ambiguous query “the welcome,” both rankers returned the title and street greeting in their first five results. RRF's first relevant hit was second. The learned ranker's first hit was relevant and within two seconds of the reference start. A second indexing and inference run reproduced the primary held-out top-five hit lists, all speech and sequence decisions, all four compiled strings and all five QA responses. [Recorded predictions and metrics](evaluation/phase6-results.json)
+
+The field check ranked the expected recording first on 3/3 clip-level queries. The selected CLAP windows started at 0.023 s for birdsong, 0 s for surf and 30 s for conversation. Only the birdsong source is additional footage. The three-query field result is reported separately from the frozen six-video benchmark. [Field predictions](evaluation/phase6-field.json)
+
+### Regression verification
+
+The Windows Python 3.13.17 suite passed 61 tests in 95.96 seconds with zero failures or skips and one Starlette deprecation warning. This included the real-media, PostgreSQL, CPU inference and local GenAI checks. All six production library table fingerprints matched the pre-evaluation values. All seven fixtures reproduced byte-for-byte from the cached source recordings.
+
+```powershell
+$env:HF_HUB_OFFLINE = '1'
+$env:INFRAME_INTEGRATION = '1'
+$env:INFRAME_GENAI = '1'
+$env:INFRAME_EVAL_MEDIA = (Resolve-Path .cache).Path
+.\.venv\Scripts\python -m pytest -q
+```
+A final offline replay from the rebuilt fixtures matched the full recorded report, including calibration, held-out predictions, secondary QA judgments and clip hashes.

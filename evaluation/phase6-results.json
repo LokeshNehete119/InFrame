@@ -1,0 +1,2762 @@
+{
+  "clip_sha256": {
+    "calibration": {
+      "voice.mp4": "e51805f7980f65c61bb53d85193b134f21dac5f44e5bcc1222e7d368f994caf4",
+      "stairs.mp4": "cc3024e0feb64917ebb8d31152055f64498b1ef2c99586d888062bb9abff1192",
+      "entry.mp4": "272a493e52da4c791a2980a6157c82affe0e36396e190ece791895e50ca60a06"
+    },
+    "heldout": {
+      "lesson.mp4": "0effdd9040ab17e7d06c5410be2dd44d7d6c36ccf17c18fb028e058a090b8b97",
+      "table.mp4": "d75b9ae9ad64ea242da567f36c2b30f1535906791a4db6b4780cde70a00b27e2",
+      "cabinet.mp4": "995c292bc18df6cd122a2e763a324d97fcfbdf300764f4dec9dcb42872d41ae5"
+    }
+  },
+  "ranker_sha256": "e22aedc42651f2bacf496ae681ff7e529ad948f91352dc35311dcacf78ba67b2",
+  "calibration": {
+    "floor": 0.4696996528089261,
+    "baseline": {
+      "counts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 5,
+        "precision": null,
+        "recall": 0.0,
+        "absent_fpr": 0
+      },
+      "rows": [
+        {
+          "query": "talking can be simpler than writing",
+          "positive": true,
+          "returned": false,
+          "hit": null,
+          "correct": false
+        },
+        {
+          "query": "using handwriting to talk to relatives",
+          "positive": true,
+          "returned": false,
+          "hit": null,
+          "correct": false
+        },
+        {
+          "query": "compose a message for Jack",
+          "positive": true,
+          "returned": false,
+          "hit": null,
+          "correct": false
+        },
+        {
+          "query": "giving directions through a navigation application",
+          "positive": true,
+          "returned": false,
+          "hit": null,
+          "correct": false
+        },
+        {
+          "query": "submit the purchase",
+          "positive": true,
+          "returned": false,
+          "hit": null,
+          "correct": false
+        },
+        {
+          "query": "delete the message from Jack",
+          "positive": false,
+          "returned": false,
+          "hit": null,
+          "correct": false
+        },
+        {
+          "query": "printing handwritten letters on a computer",
+          "positive": false,
+          "returned": false,
+          "hit": null,
+          "correct": false
+        },
+        {
+          "query": "where to buy airline tickets",
+          "positive": false,
+          "returned": false,
+          "hit": null,
+          "correct": false
+        }
+      ]
+    },
+    "selected": {
+      "counts": {
+        "tp": 4,
+        "fp": 1,
+        "fn": 1,
+        "precision": 0.8,
+        "recall": 0.8,
+        "absent_fpr": 0.3333333333333333
+      },
+      "rows": [
+        {
+          "query": "talking can be simpler than writing",
+          "positive": true,
+          "returned": true,
+          "hit": {
+            "name": "voice.mp4",
+            "timestamp_ms": 9020,
+            "end_ms": 12020,
+            "score": 0.6358174140779839,
+            "modality": "speech"
+          },
+          "correct": true
+        },
+        {
+          "query": "using handwriting to talk to relatives",
+          "positive": true,
+          "returned": true,
+          "hit": {
+            "name": "voice.mp4",
+            "timestamp_ms": 20,
+            "end_ms": 8020,
+            "score": 0.4696996528089261,
+            "modality": "speech"
+          },
+          "correct": true
+        },
+        {
+          "query": "compose a message for Jack",
+          "positive": true,
+          "returned": true,
+          "hit": {
+            "name": "voice.mp4",
+            "timestamp_ms": 21020,
+            "end_ms": 25020,
+            "score": 0.5816258094756872,
+            "modality": "speech"
+          },
+          "correct": true
+        },
+        {
+          "query": "giving directions through a navigation application",
+          "positive": true,
+          "returned": true,
+          "hit": {
+            "name": "voice.mp4",
+            "timestamp_ms": 25020,
+            "end_ms": 27020,
+            "score": 0.47896859175154105,
+            "modality": "speech"
+          },
+          "correct": true
+        },
+        {
+          "query": "submit the purchase",
+          "positive": true,
+          "returned": false,
+          "hit": null,
+          "correct": false
+        },
+        {
+          "query": "delete the message from Jack",
+          "positive": false,
+          "returned": true,
+          "hit": {
+            "name": "voice.mp4",
+            "timestamp_ms": 21020,
+            "end_ms": 25020,
+            "score": 0.5383650018733775,
+            "modality": "speech"
+          },
+          "correct": false
+        },
+        {
+          "query": "printing handwritten letters on a computer",
+          "positive": false,
+          "returned": false,
+          "hit": null,
+          "correct": false
+        },
+        {
+          "query": "where to buy airline tickets",
+          "positive": false,
+          "returned": false,
+          "hit": null,
+          "correct": false
+        }
+      ]
+    },
+    "secondary_qa": [
+      {
+        "question": "Who does the man say to send email to?",
+        "name": "voice.mp4",
+        "positive": true,
+        "result": {
+          "abstained": false,
+          "answer": "Send email to Jack Hardy",
+          "citations": [
+            {
+              "video_id": "ec1b5606-cadd-5add-bc6f-3cb8fef09b30",
+              "name": "voice.mp4",
+              "timestamp_ms": 21020,
+              "end_ms": 25020,
+              "evidence": "Send email to Jack Hardy",
+              "modality": "speech",
+              "score": 0.38721710443496704,
+              "thumbnail_ms": 22000,
+              "rank": 1,
+              "vote": 0.01639344262295082,
+              "contributes": true
+            }
+          ]
+        },
+        "citation_relevance": [
+          true
+        ],
+        "correct": false
+      },
+      {
+        "question": "What century of architecture does the tablet user ask for?",
+        "name": "voice.mp4",
+        "positive": true,
+        "result": {
+          "abstained": true,
+          "answer": "The indexed evidence is insufficient to answer this question.",
+          "citations": []
+        },
+        "citation_relevance": [],
+        "correct": false
+      },
+      {
+        "question": "What type of injury does the narrator say can be temporary?",
+        "name": "voice.mp4",
+        "positive": true,
+        "result": {
+          "abstained": true,
+          "answer": "The indexed evidence is insufficient to answer this question.",
+          "citations": []
+        },
+        "citation_relevance": [],
+        "correct": false
+      }
+    ]
+  },
+  "heldout": {
+    "ranking": {
+      "summary": {
+        "learned": {
+          "positives": 9,
+          "absent": 6,
+          "recall1": 0.7222222222222222,
+          "absent_fpr": 1,
+          "recall": 1.0,
+          "mrr": 0.837037037037037,
+          "localized": 0.6666666666666666
+        },
+        "ocr": {
+          "positives": 2,
+          "absent": 1,
+          "recall1": 0.0,
+          "absent_fpr": 0,
+          "recall": 0.0,
+          "mrr": 0.0,
+          "localized": 0
+        },
+        "rrf": {
+          "positives": 9,
+          "absent": 6,
+          "recall1": 0.2777777777777778,
+          "absent_fpr": 1,
+          "recall": 0.8888888888888888,
+          "mrr": 0.5740740740740741,
+          "localized": 0.2222222222222222
+        },
+        "sound": {
+          "positives": 1,
+          "absent": 1,
+          "recall1": 1.0,
+          "absent_fpr": 1,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "localized": 1
+        },
+        "speech": {
+          "positives": 3,
+          "absent": 3,
+          "recall1": 0.6666666666666666,
+          "absent_fpr": 1,
+          "recall": 0.6666666666666666,
+          "mrr": 0.6666666666666666,
+          "localized": 0.3333333333333333
+        },
+        "visual": {
+          "positives": 3,
+          "absent": 1,
+          "recall1": 0.8333333333333334,
+          "absent_fpr": 1,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "localized": 0.6666666666666666
+        }
+      },
+      "rows": [
+        {
+          "method": "visual",
+          "query": "someone picks up a cup from a desk",
+          "hits": [
+            {
+              "name": "table.mp4",
+              "timestamp_ms": 6000,
+              "end_ms": null,
+              "score": 0.2757450445154235,
+              "modality": "visual"
+            },
+            {
+              "name": "cabinet.mp4",
+              "timestamp_ms": 0,
+              "end_ms": null,
+              "score": 0.25628477185135556,
+              "modality": "visual"
+            },
+            {
+              "name": "table.mp4",
+              "timestamp_ms": 0,
+              "end_ms": null,
+              "score": 0.2556395669627969,
+              "modality": "visual"
+            },
+            {
+              "name": "table.mp4",
+              "timestamp_ms": 4000,
+              "end_ms": null,
+              "score": 0.25412487885358837,
+              "modality": "visual"
+            },
+            {
+              "name": "lesson.mp4",
+              "timestamp_ms": 14000,
+              "end_ms": null,
+              "score": 0.25327443998469357,
+              "modality": "visual"
+            }
+          ],
+          "metrics": {
+            "recall": 1.0,
+            "mrr": 1.0,
+            "localized": 1
+          },
+          "recall1": 1.0
+        },
+        {
+          "method": "rrf",
+          "query": "someone picks up a cup from a desk",
+          "hits": [
+            {
+              "name": "lesson.mp4",
+              "timestamp_ms": 15220,
+              "end_ms": 17220,
+              "score": null,
+              "modality": "all"
+            },
+            {
+              "name": "table.mp4",
+              "timestamp_ms": 6000,
+              "end_ms": null,
+              "score": null,
+              "modality": "all"
+            },
+            {
+              "name": "lesson.mp4",
+              "timestamp_ms": 4000,
+              "end_ms": null,
+              "score": null,
+              "modality": "all"
+            },
+            {
+              "name": "lesson.mp4",
+              "timestamp_ms": 42000,
+              "end_ms": null,
+              "score": null,
+              "modality": "all"
+            },
+            {
+              "name": "lesson.mp4",
+              "timestamp_ms": 38000,
+              "end_ms": null,
+              "score": null,
+              "modality": "all"
+            }
+          ],
+          "metrics": {
+            "recall": 1.0,
+            "mrr": 0.5,
+            "localized": 0
+          },
+          "recall1": 0.0
+        },
+        {
+          "method": "learned",
+          "query": "someone picks up a cup from a desk",
+          "hits": [
+            {
+              "name": "table.mp4",
+              "timestamp_ms": 6000,
+              "end_ms": null,
+              "score": null,
+              "modality": "all"
+            },
+            {
+              "name": "cabinet.mp4",
+              "timestamp_ms": 0,
+              "end_ms": null,
+              "score": null,
+              "modality": "all"
+            },
+            {
+              "name": "table.mp4",
+              "timestamp_ms": 0,
+              "end_ms": null,
+              "score": null,
+              "modality": "all"
+            },
+            {
+              "name": "lesson.mp4",
+              "timestamp_ms": 14000,
+              "end_ms": null,
+              "score": null,
+              "modality": "all"
+            },
+            {
+              "name": "table.mp4",
+              "timestamp_ms": 22000,
+              "end_ms": null,
+              "score": null,
+              "modality": "all"
+            }
+          ],
+          "metrics": {
+            "recall": 1.0,
+            "mrr": 1.0,
+            "localized": 1
+          },
+          "recall1": 1.0
+        },
+        {
+          "method": "visual",
+          "query": "taking a bag out of a low cupboard",
+          "hits": [
+            {
+              "name": "cabinet.mp4",
+              "timestamp_ms": 16000,
+              "end_ms": null,
+              "score": 0.3156346364886746,
+              "modality": "visual"
+            },
+            {
+              "name": "cabinet.mp4",
+              "timestamp_ms": 18000,
+              "end_ms": null,
+              "score": 0.2915196853160391,
+              "modality": "visual"
+            },
+            {
+              "name": "cabinet.mp4",
+              "timestamp_ms": 0,
+              "end_ms": null,
+              "score": 0.2846657548944489,
+              "modality": "visual"
+            },
+            {
+              "name": "cabinet.mp4",
+              "timestamp_ms": 6000,
+              "end_ms": null,
+              "score": 0.2832514132038211,
+              "modality": "visual"
+            },
+            {
+              "name": "cabinet.mp4",
+              "timestamp_ms": 12000,
+              "end_ms": null,
+              "score": 0.2814617538887816,
+              "modality": "visual"
+            }
+          ],
+          "metrics": {
+            "recall": 1.0,
+            "mrr": 1.0,
+            "localized": 0
+          },
+          "recall1": 1.0
+        },
+        {
+          "method": "rrf",
+          "query": "taking a bag out of a low cupboard",
+          "hits": [
+            {
+              "name": "table.mp4",
+              "timestamp_ms": 6000,
+              "end_ms": null,
+              "score": null,
+              "modality": "all"
+            },
+            {
+              "name": "lesson.mp4",
+              "timestamp_ms": 4000,
+              "end_ms": null,
+              "score": null,
+              "modality": "all"
+            },
+            {
+              "name": "lesson.mp4",
+              "timestamp_ms": 38000,
+              "end_ms": null,
+              "score": null,
+              "modality": "all"
+            },
+            {
+              "name": "lesson.mp4",
+              "timestamp_ms": 14000,
+              "end_ms": null,
+              "score": null,
+              "modality": "all"
+            },
+            {
+              "name": "lesson.mp4",
+              "timestamp_ms": 34000,
+              "end_ms": null,
+              "score": null,
+              "modality": "all"
+            }
+          ],
+          "metrics": {
+            "recall": 0.0,
+            "mrr": 0.0,
+            "localized": 0
+          },
+          "recall1": 0.0
+        },
+        {
+          "method": "learned",
+          "query": "taking a bag out of a low cupboard",
+          "hits": [
+            {
+              "name": "cabinet.mp4",
+              "timestamp_ms": 16000,
+              "end_ms": null,
+              "score": null,
+              "modality": "all"
+            },
+            {
+              "name": "cabinet.mp4",
+              "timestamp_ms": 0,
+              "end_ms": null,
+              "score": null,
+              "modality": "all"
+            },
+            {
+              "name": "cabinet.mp4",
+              "timestamp_ms": 6000,
+              "end_ms": null,
+              "score": null,
+              "modality": "all"
+            },
+            {
+              "name": "cabinet.mp4",
+              "timestamp_ms": 12000,
+              "end_ms": null,
+              "score": null,
+              "modality": "all"
+            },
+            {
+              "name": "table.mp4",
+              "timestamp_ms": 22000,
+              "end_ms": null,
+              "score": null,
+              "modality": "all"
+            }
+          ],
+          "metrics": {
+            "recall": 1.0,
+            "mrr": 1.0,
+            "localized": 0
+          },
+          "recall1": 1.0
+        },
+        {
+          "method": "visual",
+          "query": "a red taxi stopped beside the sidewalk",
+          "hits": [
+            {
+              "name": "lesson.mp4",
+              "timestamp_ms": 20000,
+              "end_ms": null,
+              "score": 0.3074359114506303,
+              "modality": "visual"
+            },
+            {
+              "name": "lesson.mp4",
+              "timestamp_ms": 22000,
+              "end_ms": null,
+              "score": 0.30409955333476624,
+              "modality": "visual"
+            },
+            {
+              "name": "lesson.mp4",
+              "timestamp_ms": 26000,
+              "end_ms": null,
+              "score": 0.28556041207549554,
+              "modality": "visual"
+            },
+            {
+              "name": "lesson.mp4",
+              "timestamp_ms": 4000,
+              "end_ms": null,
+              "score": 0.28554450614617854,
+              "modality": "visual"
+            },
+            {
+              "name": "lesson.mp4",
+              "timestamp_ms": 2000,
+              "end_ms": null,
+              "score": 0.27922858123608996,
+              "modality": "visual"
+            }
+          ],
+          "metrics": {
+            "recall": 1.0,
+            "mrr": 1.0,
+            "localized": 1
+          },
+          "recall1": 0.5
+        },
+        {
+          "method": "rrf",
+          "query": "a red taxi stopped beside the sidewalk",
+          "hits": [
+            {
+              "name": "lesson.mp4",
+              "timestamp_ms": 26000,
+              "end_ms": null,
+              "score": null,
+              "modality": "all"
+            },
+            {
+              "name": "lesson.mp4",
+              "timestamp_ms": 4000,
+              "end_ms": null,
+              "score": null,
+              "modality": "all"
+            },
+            {
+              "name": "lesson.mp4",
+              "timestamp_ms": 38000,
+              "end_ms": null,
+              "score": null,
+              "modality": "all"
+            },
+            {
+              "name": "lesson.mp4",
+              "timestamp_ms": 34000,
+              "end_ms": null,
+              "score": null,
+              "modality": "all"
+            },
+            {
+              "name": "table.mp4",
+              "timestamp_ms": 4000,
+              "end_ms": null,
+              "score": null,
+              "modality": "all"
+            }
+          ],
+          "metrics": {
+            "recall": 1.0,
+            "mrr": 1.0,
+            "localized": 0
+          },
+          "recall1": 0.5
+        },
+        {
+          "method": "learned",
+          "query": "a red taxi stopped beside the sidewalk",
+          "hits": [
+            {
+              "name": "lesson.mp4",
+              "timestamp_ms": 20000,
+              "end_ms": null,
+              "score": null,
+              "modality": "all"
+            },
+            {
+              "name": "lesson.mp4",
+              "timestamp_ms": 8000,
+              "end_ms": null,
+              "score": null,
+              "modality": "all"
+            },
+            {
+              "name": "lesson.mp4",
+              "timestamp_ms": 4000,
+              "end_ms": null,
+              "score": null,
+              "modality": "all"
+            },
+            {
+              "name": "lesson.mp4",
+              "timestamp_ms": 26000,
+              "end_ms": null,
+              "score": null,
+              "modality": "all"
+            },
+            {
+              "name": "lesson.mp4",
+              "timestamp_ms": 30000,
+              "end_ms": null,
+              "score": null,
+              "modality": "all"
+            }
+          ],
+          "metrics": {
+            "recall": 1.0,
+            "mrr": 1.0,
+            "localized": 1
+          },
+          "recall1": 0.5
+        },
+        {
+          "method": "visual",
+          "query": "a giraffe in a swimming pool",
+          "hits": [
+            {
+              "name": "lesson.mp4",
+              "timestamp_ms": 0,
+              "end_ms": null,
+              "score": 0.2343241730735236,
+              "modality": "visual"
+            },
+            {
+              "name": "lesson.mp4",
+              "timestamp_ms": 18000,
+              "end_ms": null,
+              "score": 0.2343241730735236,
+              "modality": "visual"
+            },
+            {
+              "name": "cabinet.mp4",
+              "timestamp_ms": 14000,
+              "end_ms": null,
+              "score": 0.21005752682686007,
+              "modality": "visual"
+            },
+            {
+              "name": "lesson.mp4",
+              "timestamp_ms": 12000,
+              "end_ms": null,
+              "score": 0.20838937536383062,
+              "modality": "visual"
+            },
+            {
+              "name": "lesson.mp4",
+              "timestamp_ms": 14000,
+              "end_ms": null,
+              "score": 0.205747040763677,
+              "modality": "visual"
+            }
+          ],
+          "metrics": {
+            "false_return": 1
+          },
+          "recall1": null
+        },
+        {
+          "method": "rrf",
+          "query": "a giraffe in a swimming pool",
+          "hits": [
+            {
+              "name": "lesson.mp4",
+              "timestamp_ms": 40000,
+              "end_ms": null,
+              "score": null,
+              "modality": "all"
+            },
+            {
+              "name": "lesson.mp4",
+              "timestamp_ms": 15220,
+              "end_ms": 17220,
+              "score": null,
+              "modality": "all"
+            },
+            {
+              "name": "lesson.mp4",
+              "timestamp_ms": 6000,
+              "end_ms": null,
+              "score": null,
+              "modality": "all"
+            },
+            {
+              "name": "table.mp4",
+              "timestamp_ms": 4000,
+              "end_ms": null,
+              "score": null,
+              "modality": "all"
+            },
+            {
+              "name": "lesson.mp4",
+              "timestamp_ms": 34000,
+              "end_ms": null,
+              "score": null,
+              "modality": "all"
+            }
+          ],
+          "metrics": {
+            "false_return": 1
+          },
+          "recall1": null
+        },
+        {
+          "method": "learned",
+          "query": "a giraffe in a swimming pool",
+          "hits": [
+            {
+              "name": "lesson.mp4",
+              "timestamp_ms": 0,
+              "end_ms": null,
+              "score": null,
+              "modality": "all"
+            },
+            {
+              "name": "lesson.mp4",
+              "timestamp_ms": 18000,
+              "end_ms": null,
+              "score": null,
+              "modality": "all"
+            },
+            {
+              "name": "cabinet.mp4",
+              "timestamp_ms": 14000,
+              "end_ms": null,
+              "score": null,
+              "modality": "all"
+            },
+            {
+              "name": "lesson.mp4",
+              "timestamp_ms": 12000,
+              "end_ms": null,
+              "score": null,
+              "modality": "all"
+            },
+            {
+              "name": "table.mp4",
+              "timestamp_ms": 0,
+              "end_ms": null,
+              "score": null,
+              "modality": "all"
+            }
+          ],
+          "metrics": {
+            "false_return": 1
+          },
+          "recall1": null
+        },
+        {
+          "method": "speech",
+          "query": "asking whether her name is Anna",
+          "hits": [
+            {
+              "name": "lesson.mp4",
+              "timestamp_ms": 35420,
+              "end_ms": 41420,
+              "score": 0.1608946328555394,
+              "modality": "speech"
+            },
+            {
+              "name": "lesson.mp4",
+              "timestamp_ms": 15220,
+              "end_ms": 17220,
+              "score": 0.10699273860541192,
+              "modality": "speech"
+            }
+          ],
+          "metrics": {
+            "recall": 1.0,
+            "mrr": 1.0,
+            "localized": 1
+          },
+          "recall1": 1.0
+        },
+        {
+          "method": "rrf",
+          "query": "asking whether her name is Anna",
+          "hits": [
+            {
+              "name": "lesson.mp4",
+              "timestamp_ms": 40000,
+              "end_ms": null,
+              "score": null,
+              "modality": "all"
+            },
+            {
+              "name": "lesson.mp4",
+              "timestamp_ms": 36000,
+              "end_ms": null,
+              "score": null,
+              "modality": "all"
+            },
+            {
+              "name": "lesson.mp4",
+              "timestamp_ms": 15220,
+              "end_ms": 17220,
+              "score": null,
+              "modality": "all"
+            },
+            {
+              "name": "table.mp4",
+              "timestamp_ms": 4000,
+              "end_ms": null,
+              "score": null,
+              "modality": "all"
+            },
+            {
+              "name": "lesson.mp4",
+              "timestamp_ms": 4000,
+              "end_ms": null,
+              "score": null,
+              "modality": "all"
+            }
+          ],
+          "metrics": {
+            "recall": 1.0,
+            "mrr": 0.5,
+            "localized": 0
+          },
+          "recall1": 0.0
+        },
+        {
+          "method": "learned",
+          "query": "asking whether her name is Anna",
+          "hits": [
+            {
+              "name": "lesson.mp4",
+              "timestamp_ms": 36000,
+              "end_ms": null,
+              "score": null,
+              "modality": "all"
+            },
+            {
+              "name": "lesson.mp4",
+              "timestamp_ms": 8000,
+              "end_ms": null,
+              "score": null,
+              "modality": "all"
+            },
+            {
+              "name": "lesson.mp4",
+              "timestamp_ms": 14000,
+              "end_ms": null,
+              "score": null,
+              "modality": "all"
+            },
+            {
+              "name": "lesson.mp4",
+              "timestamp_ms": 30000,
+              "end_ms": null,
+              "score": null,
+              "modality": "all"
+            },
+            {
+              "name": "cabinet.mp4",
+              "timestamp_ms": 14000,
+              "end_ms": null,
+              "score": null,
+              "modality": "all"
+            }
+          ],
+          "metrics": {
+            "recall": 1.0,
+            "mrr": 1.0,
+            "localized": 1
+          },
+          "recall1": 1.0
+        },
+        {
+          "method": "speech",
+          "query": "the man introduces himself as Pete",
+          "hits": [
+            {
+              "name": "lesson.mp4",
+              "timestamp_ms": 35420,
+              "end_ms": 41420,
+              "score": 0.5096277138923719,
+              "modality": "speech"
+            },
+            {
+              "name": "lesson.mp4",
+              "timestamp_ms": 15220,
+              "end_ms": 17220,
+              "score": -0.03899387550427047,
+              "modality": "speech"
+            }
+          ],
+          "metrics": {
+            "recall": 1.0,
+            "mrr": 1.0,
+            "localized": 0
+          },
+          "recall1": 1.0
+        },
+        {
+          "method": "rrf",
+          "query": "the man introduces himself as Pete",
+          "hits": [
+            {
+              "name": "lesson.mp4",
+              "timestamp_ms": 40000,
+              "end_ms": null,
+              "score": null,
+              "modality": "all"
+            },
+            {
+              "name": "lesson.mp4",
+              "timestamp_ms": 15220,
+              "end_ms": 17220,
+              "score": null,
+              "modality": "all"
+            },
+            {
+              "name": "lesson.mp4",
+              "timestamp_ms": 36000,
+              "end_ms": null,
+              "score": null,
+              "modality": "all"
+            },
+            {
+              "name": "lesson.mp4",
+              "timestamp_ms": 28000,
+              "end_ms": null,
+              "score": null,
+              "modality": "all"
+            },
+            {
+              "name": "lesson.mp4",
+              "timestamp_ms": 4000,
+              "end_ms": null,
+              "score": null,
+              "modality": "all"
+            }
+          ],
+          "metrics": {
+            "recall": 1.0,
+            "mrr": 1.0,
+            "localized": 1
+          },
+          "recall1": 1.0
+        },
+        {
+          "method": "learned",
+          "query": "the man introduces himself as Pete",
+          "hits": [
+            {
+              "name": "cabinet.mp4",
+              "timestamp_ms": 10000,
+              "end_ms": null,
+              "score": null,
+              "modality": "all"
+            },
+            {
+              "name": "cabinet.mp4",
+              "timestamp_ms": 2000,
+              "end_ms": null,
+              "score": null,
+              "modality": "all"
+            },
+            {
+              "name": "lesson.mp4",
+              "timestamp_ms": 40000,
+              "end_ms": null,
+              "score": null,
+              "modality": "all"
+            },
+            {
+              "name": "lesson.mp4",
+              "timestamp_ms": 10000,
+              "end_ms": null,
+              "score": null,
+              "modality": "all"
+            },
+            {
+              "name": "cabinet.mp4",
+              "timestamp_ms": 6000,
+              "end_ms": null,
+              "score": null,
+              "modality": "all"
+            }
+          ],
+          "metrics": {
+            "recall": 1.0,
+            "mrr": 0.3333333333333333,
+            "localized": 0
+          },
+          "recall1": 0.0
+        },
+        {
+          "method": "speech",
+          "query": "pleased to meet you",
+          "hits": [
+            {
+              "name": "lesson.mp4",
+              "timestamp_ms": 35420,
+              "end_ms": 41420,
+              "score": 0.4483325347801306,
+              "modality": "speech"
+            },
+            {
+              "name": "lesson.mp4",
+              "timestamp_ms": 15220,
+              "end_ms": 17220,
+              "score": 0.23173251856967736,
+              "modality": "speech"
+            }
+          ],
+          "metrics": {
+            "recall": 0.0,
+            "mrr": 0.0,
+            "localized": 0
+          },
+          "recall1": 0.0
+        },
+        {
+          "method": "rrf",
+          "query": "pleased to meet you",
+          "hits": [
+            {
+              "name": "lesson.mp4",
+              "timestamp_ms": 38000,
+              "end_ms": null,
+              "score": null,
+              "modality": "all"
+            },
+            {
+              "name": "lesson.mp4",
+              "timestamp_ms": 42000,
+              "end_ms": null,
+              "score": null,
+              "modality": "all"
+            },
+            {
+              "name": "lesson.mp4",
+              "timestamp_ms": 12000,
+              "end_ms": null,
+              "score": null,
+              "modality": "all"
+            },
+            {
+              "name": "lesson.mp4",
+              "timestamp_ms": 6000,
+              "end_ms": null,
+              "score": null,
+              "modality": "all"
+            },
+            {
+              "name": "table.mp4",
+              "timestamp_ms": 4000,
+              "end_ms": null,
+              "score": null,
+              "modality": "all"
+            }
+          ],
+          "metrics": {
+            "recall": 1.0,
+            "mrr": 0.5,
+            "localized": 0
+          },
+          "recall1": 0.0
+        },
+        {
+          "method": "learned",
+          "query": "pleased to meet you",
+          "hits": [
+            {
+              "name": "lesson.mp4",
+              "timestamp_ms": 42000,
+              "end_ms": null,
+              "score": null,
+              "modality": "all"
+            },
+            {
+              "name": "lesson.mp4",
+              "timestamp_ms": 22000,
+              "end_ms": null,
+              "score": null,
+              "modality": "all"
+            },
+            {
+              "name": "table.mp4",
+              "timestamp_ms": 0,
+              "end_ms": null,
+              "score": null,
+              "modality": "all"
+            },
+            {
+              "name": "lesson.mp4",
+              "timestamp_ms": 0,
+              "end_ms": null,
+              "score": null,
+              "modality": "all"
+            },
+            {
+              "name": "lesson.mp4",
+              "timestamp_ms": 18000,
+              "end_ms": null,
+              "score": null,
+              "modality": "all"
+            }
+          ],
+          "metrics": {
+            "recall": 1.0,
+            "mrr": 1.0,
+            "localized": 1
+          },
+          "recall1": 1.0
+        },
+        {
+          "method": "speech",
+          "query": "are you the taxi driver",
+          "hits": [
+            {
+              "name": "lesson.mp4",
+              "timestamp_ms": 35420,
+              "end_ms": 41420,
+              "score": 0.26188685709575354,
+              "modality": "speech"
+            },
+            {
+              "name": "lesson.mp4",
+              "timestamp_ms": 15220,
+              "end_ms": 17220,
+              "score": 0.18244199857461496,
+              "modality": "speech"
+            }
+          ],
+          "metrics": {
+            "false_return": 1
+          },
+          "recall1": null
+        },
+        {
+          "method": "rrf",
+          "query": "are you the taxi driver",
+          "hits": [
+            {
+              "name": "lesson.mp4",
+              "timestamp_ms": 38000,
+              "end_ms": null,
+              "score": null,
+              "modality": "all"
+            },
+            {
+              "name": "lesson.mp4",
+              "timestamp_ms": 26000,
+              "end_ms": null,
+              "score": null,
+              "modality": "all"
+            },
+            {
+              "name": "lesson.mp4",
+              "timestamp_ms": 4000,
+              "end_ms": null,
+              "score": null,
+              "modality": "all"
+            },
+            {
+              "name": "lesson.mp4",
+              "timestamp_ms": 42000,
+              "end_ms": null,
+              "score": null,
+              "modality": "all"
+            },
+            {
+              "name": "lesson.mp4",
+              "timestamp_ms": 14000,
+              "end_ms": null,
+              "score": null,
+              "modality": "all"
+            }
+          ],
+          "metrics": {
+            "false_return": 1
+          },
+          "recall1": null
+        },
+        {
+          "method": "learned",
+          "query": "are you the taxi driver",
+          "hits": [
+            {
+              "name": "lesson.mp4",
+              "timestamp_ms": 22000,
+              "end_ms": null,
+              "score": null,
+              "modality": "all"
+            },
+            {
+              "name": "lesson.mp4",
+              "timestamp_ms": 26000,
+              "end_ms": null,
+              "score": null,
+              "modality": "all"
+            },
+            {
+              "name": "table.mp4",
+              "timestamp_ms": 14000,
+              "end_ms": null,
+              "score": null,
+              "modality": "all"
+            },
+            {
+              "name": "lesson.mp4",
+              "timestamp_ms": 4000,
+              "end_ms": null,
+              "score": null,
+              "modality": "all"
+            },
+            {
+              "name": "cabinet.mp4",
+              "timestamp_ms": 0,
+              "end_ms": null,
+              "score": null,
+              "modality": "all"
+            }
+          ],
+          "metrics": {
+            "false_return": 1
+          },
+          "recall1": null
+        },
+        {
+          "method": "speech",
+          "query": "my sister is named Anna",
+          "hits": [
+            {
+              "name": "lesson.mp4",
+              "timestamp_ms": 35420,
+              "end_ms": 41420,
+              "score": 0.0987352981786519,
+              "modality": "speech"
+            },
+            {
+              "name": "lesson.mp4",
+              "timestamp_ms": 15220,
+              "end_ms": 17220,
+              "score": 0.08776232600212097,
+              "modality": "speech"
+            }
+          ],
+          "metrics": {
+            "false_return": 1
+          },
+          "recall1": null
+        },
+        {
+          "method": "rrf",
+          "query": "my sister is named Anna",
+          "hits": [
+            {
+              "name": "lesson.mp4",
+              "timestamp_ms": 40000,
+              "end_ms": null,
+              "score": null,
+              "modality": "all"
+            },
+            {
+              "name": "lesson.mp4",
+              "timestamp_ms": 15220,
+              "end_ms": 17220,
+              "score": null,
+              "modality": "all"
+            },
+            {
+              "name": "lesson.mp4",
+              "timestamp_ms": 36000,
+              "end_ms": null,
+              "score": null,
+              "modality": "all"
+            },
+            {
+              "name": "table.mp4",
+              "timestamp_ms": 4000,
+              "end_ms": null,
+              "score": null,
+              "modality": "all"
+            },
+            {
+              "name": "lesson.mp4",
+              "timestamp_ms": 4000,
+              "end_ms": null,
+              "score": null,
+              "modality": "all"
+            }
+          ],
+          "metrics": {
+            "false_return": 1
+          },
+          "recall1": null
+        },
+        {
+          "method": "learned",
+          "query": "my sister is named Anna",
+          "hits": [
+            {
+              "name": "lesson.mp4",
+              "timestamp_ms": 36000,
+              "end_ms": null,
+              "score": null,
+              "modality": "all"
+            },
+            {
+              "name": "lesson.mp4",
+              "timestamp_ms": 8000,
+              "end_ms": null,
+              "score": null,
+              "modality": "all"
+            },
+            {
+              "name": "cabinet.mp4",
+              "timestamp_ms": 16000,
+              "end_ms": null,
+              "score": null,
+              "modality": "all"
+            },
+            {
+              "name": "cabinet.mp4",
+              "timestamp_ms": 12000,
+              "end_ms": null,
+              "score": null,
+              "modality": "all"
+            },
+            {
+              "name": "lesson.mp4",
+              "timestamp_ms": 14000,
+              "end_ms": null,
+              "score": null,
+              "modality": "all"
+            }
+          ],
+          "metrics": {
+            "false_return": 1
+          },
+          "recall1": null
+        },
+        {
+          "method": "speech",
+          "query": "the flight was delayed",
+          "hits": [
+            {
+              "name": "lesson.mp4",
+              "timestamp_ms": 15220,
+              "end_ms": 17220,
+              "score": 0.07903091138417073,
+              "modality": "speech"
+            },
+            {
+              "name": "lesson.mp4",
+              "timestamp_ms": 35420,
+              "end_ms": 41420,
+              "score": 0.012832365547646218,
+              "modality": "speech"
+            }
+          ],
+          "metrics": {
+            "false_return": 1
+          },
+          "recall1": null
+        },
+        {
+          "method": "rrf",
+          "query": "the flight was delayed",
+          "hits": [
+            {
+              "name": "lesson.mp4",
+              "timestamp_ms": 15220,
+              "end_ms": 17220,
+              "score": null,
+              "modality": "all"
+            },
+            {
+              "name": "lesson.mp4",
+              "timestamp_ms": 6000,
+              "end_ms": null,
+              "score": null,
+              "modality": "all"
+            },
+            {
+              "name": "table.mp4",
+              "timestamp_ms": 4000,
+              "end_ms": null,
+              "score": null,
+              "modality": "all"
+            },
+            {
+              "name": "lesson.mp4",
+              "timestamp_ms": 38000,
+              "end_ms": null,
+              "score": null,
+              "modality": "all"
+            },
+            {
+              "name": "lesson.mp4",
+              "timestamp_ms": 28000,
+              "end_ms": null,
+              "score": null,
+              "modality": "all"
+            }
+          ],
+          "metrics": {
+            "false_return": 1
+          },
+          "recall1": null
+        },
+        {
+          "method": "learned",
+          "query": "the flight was delayed",
+          "hits": [
+            {
+              "name": "lesson.mp4",
+              "timestamp_ms": 12000,
+              "end_ms": null,
+              "score": null,
+              "modality": "all"
+            },
+            {
+              "name": "lesson.mp4",
+              "timestamp_ms": 6000,
+              "end_ms": null,
+              "score": null,
+              "modality": "all"
+            },
+            {
+              "name": "lesson.mp4",
+              "timestamp_ms": 0,
+              "end_ms": null,
+              "score": null,
+              "modality": "all"
+            },
+            {
+              "name": "lesson.mp4",
+              "timestamp_ms": 18000,
+              "end_ms": null,
+              "score": null,
+              "modality": "all"
+            },
+            {
+              "name": "table.mp4",
+              "timestamp_ms": 0,
+              "end_ms": null,
+              "score": null,
+              "modality": "all"
+            }
+          ],
+          "metrics": {
+            "false_return": 1
+          },
+          "recall1": null
+        },
+        {
+          "method": "sound",
+          "query": "waves breaking on the shore",
+          "hits": [
+            {
+              "name": "table.mp4",
+              "timestamp_ms": 0,
+              "end_ms": 10000,
+              "score": 0.5022465583984221,
+              "modality": "sound"
+            },
+            {
+              "name": "lesson.mp4",
+              "timestamp_ms": 20000,
+              "end_ms": 30000,
+              "score": 0.15767911237255738,
+              "modality": "sound"
+            },
+            {
+              "name": "lesson.mp4",
+              "timestamp_ms": 0,
+              "end_ms": 10000,
+              "score": 0.07612032572263627,
+              "modality": "sound"
+            },
+            {
+              "name": "lesson.mp4",
+              "timestamp_ms": 30000,
+              "end_ms": 40000,
+              "score": 0.02802082562198349,
+              "modality": "sound"
+            },
+            {
+              "name": "lesson.mp4",
+              "timestamp_ms": 10000,
+              "end_ms": 20000,
+              "score": -0.007878797582602903,
+              "modality": "sound"
+            }
+          ],
+          "metrics": {
+            "recall": 1.0,
+            "mrr": 1.0,
+            "localized": 1
+          },
+          "recall1": 1.0
+        },
+        {
+          "method": "rrf",
+          "query": "waves breaking on the shore",
+          "hits": [
+            {
+              "name": "lesson.mp4",
+              "timestamp_ms": 6000,
+              "end_ms": null,
+              "score": null,
+              "modality": "all"
+            },
+            {
+              "name": "lesson.mp4",
+              "timestamp_ms": 15220,
+              "end_ms": 17220,
+              "score": null,
+              "modality": "all"
+            },
+            {
+              "name": "table.mp4",
+              "timestamp_ms": 6000,
+              "end_ms": null,
+              "score": null,
+              "modality": "all"
+            },
+            {
+              "name": "lesson.mp4",
+              "timestamp_ms": 34000,
+              "end_ms": null,
+              "score": null,
+              "modality": "all"
+            },
+            {
+              "name": "lesson.mp4",
+              "timestamp_ms": 42000,
+              "end_ms": null,
+              "score": null,
+              "modality": "all"
+            }
+          ],
+          "metrics": {
+            "recall": 1.0,
+            "mrr": 0.3333333333333333,
+            "localized": 0
+          },
+          "recall1": 0.0
+        },
+        {
+          "method": "learned",
+          "query": "waves breaking on the shore",
+          "hits": [
+            {
+              "name": "lesson.mp4",
+              "timestamp_ms": 6000,
+              "end_ms": null,
+              "score": null,
+              "modality": "all"
+            },
+            {
+              "name": "lesson.mp4",
+              "timestamp_ms": 12000,
+              "end_ms": null,
+              "score": null,
+              "modality": "all"
+            },
+            {
+              "name": "lesson.mp4",
+              "timestamp_ms": 0,
+              "end_ms": null,
+              "score": null,
+              "modality": "all"
+            },
+            {
+              "name": "lesson.mp4",
+              "timestamp_ms": 18000,
+              "end_ms": null,
+              "score": null,
+              "modality": "all"
+            },
+            {
+              "name": "table.mp4",
+              "timestamp_ms": 0,
+              "end_ms": null,
+              "score": null,
+              "modality": "all"
+            }
+          ],
+          "metrics": {
+            "recall": 1.0,
+            "mrr": 0.2,
+            "localized": 0
+          },
+          "recall1": 0.0
+        },
+        {
+          "method": "sound",
+          "query": "a rooster crowing",
+          "hits": [
+            {
+              "name": "lesson.mp4",
+              "timestamp_ms": 0,
+              "end_ms": 10000,
+              "score": -0.07410345529893325,
+              "modality": "sound"
+            },
+            {
+              "name": "lesson.mp4",
+              "timestamp_ms": 10000,
+              "end_ms": 20000,
+              "score": -0.10579242671773303,
+              "modality": "sound"
+            },
+            {
+              "name": "lesson.mp4",
+              "timestamp_ms": 20000,
+              "end_ms": 30000,
+              "score": -0.12123727820889507,
+              "modality": "sound"
+            },
+            {
+              "name": "lesson.mp4",
+              "timestamp_ms": 30000,
+              "end_ms": 40000,
+              "score": -0.12590906023979187,
+              "modality": "sound"
+            },
+            {
+              "name": "table.mp4",
+              "timestamp_ms": 0,
+              "end_ms": 10000,
+              "score": -0.16661542654037476,
+              "modality": "sound"
+            }
+          ],
+          "metrics": {
+            "false_return": 1
+          },
+          "recall1": null
+        },
+        {
+          "method": "rrf",
+          "query": "a rooster crowing",
+          "hits": [
+            {
+              "name": "lesson.mp4",
+              "timestamp_ms": 15220,
+              "end_ms": 17220,
+              "score": null,
+              "modality": "all"
+            },
+            {
+              "name": "table.mp4",
+              "timestamp_ms": 6000,
+              "end_ms": null,
+              "score": null,
+              "modality": "all"
+            },
+            {
+              "name": "lesson.mp4",
+              "timestamp_ms": 6000,
+              "end_ms": null,
+              "score": null,
+              "modality": "all"
+            },
+            {
+              "name": "lesson.mp4",
+              "timestamp_ms": 34000,
+              "end_ms": null,
+              "score": null,
+              "modality": "all"
+            },
+            {
+              "name": "lesson.mp4",
+              "timestamp_ms": 38000,
+              "end_ms": null,
+              "score": null,
+              "modality": "all"
+            }
+          ],
+          "metrics": {
+            "false_return": 1
+          },
+          "recall1": null
+        },
+        {
+          "method": "learned",
+          "query": "a rooster crowing",
+          "hits": [
+            {
+              "name": "table.mp4",
+              "timestamp_ms": 6000,
+              "end_ms": null,
+              "score": null,
+              "modality": "all"
+            },
+            {
+              "name": "table.mp4",
+              "timestamp_ms": 14000,
+              "end_ms": null,
+              "score": null,
+              "modality": "all"
+            },
+            {
+              "name": "table.mp4",
+              "timestamp_ms": 22000,
+              "end_ms": null,
+              "score": null,
+              "modality": "all"
+            },
+            {
+              "name": "lesson.mp4",
+              "timestamp_ms": 0,
+              "end_ms": null,
+              "score": null,
+              "modality": "all"
+            },
+            {
+              "name": "lesson.mp4",
+              "timestamp_ms": 18000,
+              "end_ms": null,
+              "score": null,
+              "modality": "all"
+            }
+          ],
+          "metrics": {
+            "false_return": 1
+          },
+          "recall1": null
+        },
+        {
+          "method": "ocr",
+          "query": "Welcome",
+          "hits": [],
+          "metrics": {
+            "recall": 0.0,
+            "mrr": 0.0,
+            "localized": 0
+          },
+          "recall1": 0.0
+        },
+        {
+          "method": "rrf",
+          "query": "Welcome",
+          "hits": [
+            {
+              "name": "lesson.mp4",
+              "timestamp_ms": 15220,
+              "end_ms": 17220,
+              "score": null,
+              "modality": "all"
+            },
+            {
+              "name": "lesson.mp4",
+              "timestamp_ms": 42000,
+              "end_ms": null,
+              "score": null,
+              "modality": "all"
+            },
+            {
+              "name": "lesson.mp4",
+              "timestamp_ms": 26000,
+              "end_ms": null,
+              "score": null,
+              "modality": "all"
+            },
+            {
+              "name": "table.mp4",
+              "timestamp_ms": 4000,
+              "end_ms": null,
+              "score": null,
+              "modality": "all"
+            },
+            {
+              "name": "lesson.mp4",
+              "timestamp_ms": 38000,
+              "end_ms": null,
+              "score": null,
+              "modality": "all"
+            }
+          ],
+          "metrics": {
+            "recall": 1.0,
+            "mrr": 0.3333333333333333,
+            "localized": 0
+          },
+          "recall1": 0.0
+        },
+        {
+          "method": "learned",
+          "query": "Welcome",
+          "hits": [
+            {
+              "name": "lesson.mp4",
+              "timestamp_ms": 22000,
+              "end_ms": null,
+              "score": null,
+              "modality": "all"
+            },
+            {
+              "name": "lesson.mp4",
+              "timestamp_ms": 42000,
+              "end_ms": null,
+              "score": null,
+              "modality": "all"
+            },
+            {
+              "name": "table.mp4",
+              "timestamp_ms": 0,
+              "end_ms": null,
+              "score": null,
+              "modality": "all"
+            },
+            {
+              "name": "lesson.mp4",
+              "timestamp_ms": 26000,
+              "end_ms": null,
+              "score": null,
+              "modality": "all"
+            },
+            {
+              "name": "table.mp4",
+              "timestamp_ms": 12000,
+              "end_ms": null,
+              "score": null,
+              "modality": "all"
+            }
+          ],
+          "metrics": {
+            "recall": 1.0,
+            "mrr": 1.0,
+            "localized": 1
+          },
+          "recall1": 1.0
+        },
+        {
+          "method": "ocr",
+          "query": "I am Pete",
+          "hits": [],
+          "metrics": {
+            "recall": 0.0,
+            "mrr": 0.0,
+            "localized": 0
+          },
+          "recall1": 0.0
+        },
+        {
+          "method": "rrf",
+          "query": "I am Pete",
+          "hits": [
+            {
+              "name": "lesson.mp4",
+              "timestamp_ms": 40000,
+              "end_ms": null,
+              "score": null,
+              "modality": "all"
+            },
+            {
+              "name": "lesson.mp4",
+              "timestamp_ms": 15220,
+              "end_ms": 17220,
+              "score": null,
+              "modality": "all"
+            },
+            {
+              "name": "lesson.mp4",
+              "timestamp_ms": 36000,
+              "end_ms": null,
+              "score": null,
+              "modality": "all"
+            },
+            {
+              "name": "lesson.mp4",
+              "timestamp_ms": 4000,
+              "end_ms": null,
+              "score": null,
+              "modality": "all"
+            },
+            {
+              "name": "table.mp4",
+              "timestamp_ms": 6000,
+              "end_ms": null,
+              "score": null,
+              "modality": "all"
+            }
+          ],
+          "metrics": {
+            "recall": 1.0,
+            "mrr": 1.0,
+            "localized": 1
+          },
+          "recall1": 1.0
+        },
+        {
+          "method": "learned",
+          "query": "I am Pete",
+          "hits": [
+            {
+              "name": "lesson.mp4",
+              "timestamp_ms": 40000,
+              "end_ms": null,
+              "score": null,
+              "modality": "all"
+            },
+            {
+              "name": "cabinet.mp4",
+              "timestamp_ms": 16000,
+              "end_ms": null,
+              "score": null,
+              "modality": "all"
+            },
+            {
+              "name": "cabinet.mp4",
+              "timestamp_ms": 8000,
+              "end_ms": null,
+              "score": null,
+              "modality": "all"
+            },
+            {
+              "name": "cabinet.mp4",
+              "timestamp_ms": 4000,
+              "end_ms": null,
+              "score": null,
+              "modality": "all"
+            },
+            {
+              "name": "lesson.mp4",
+              "timestamp_ms": 28000,
+              "end_ms": null,
+              "score": null,
+              "modality": "all"
+            }
+          ],
+          "metrics": {
+            "recall": 1.0,
+            "mrr": 1.0,
+            "localized": 1
+          },
+          "recall1": 1.0
+        },
+        {
+          "method": "ocr",
+          "query": "FLIGHT CANCELLED",
+          "hits": [],
+          "metrics": {
+            "false_return": 0
+          },
+          "recall1": null
+        },
+        {
+          "method": "rrf",
+          "query": "FLIGHT CANCELLED",
+          "hits": [
+            {
+              "name": "lesson.mp4",
+              "timestamp_ms": 15220,
+              "end_ms": 17220,
+              "score": null,
+              "modality": "all"
+            },
+            {
+              "name": "lesson.mp4",
+              "timestamp_ms": 6000,
+              "end_ms": null,
+              "score": null,
+              "modality": "all"
+            },
+            {
+              "name": "table.mp4",
+              "timestamp_ms": 4000,
+              "end_ms": null,
+              "score": null,
+              "modality": "all"
+            },
+            {
+              "name": "lesson.mp4",
+              "timestamp_ms": 42000,
+              "end_ms": null,
+              "score": null,
+              "modality": "all"
+            },
+            {
+              "name": "lesson.mp4",
+              "timestamp_ms": 38000,
+              "end_ms": null,
+              "score": null,
+              "modality": "all"
+            }
+          ],
+          "metrics": {
+            "false_return": 1
+          },
+          "recall1": null
+        },
+        {
+          "method": "learned",
+          "query": "FLIGHT CANCELLED",
+          "hits": [
+            {
+              "name": "lesson.mp4",
+              "timestamp_ms": 12000,
+              "end_ms": null,
+              "score": null,
+              "modality": "all"
+            },
+            {
+              "name": "lesson.mp4",
+              "timestamp_ms": 0,
+              "end_ms": null,
+              "score": null,
+              "modality": "all"
+            },
+            {
+              "name": "lesson.mp4",
+              "timestamp_ms": 18000,
+              "end_ms": null,
+              "score": null,
+              "modality": "all"
+            },
+            {
+              "name": "lesson.mp4",
+              "timestamp_ms": 6000,
+              "end_ms": null,
+              "score": null,
+              "modality": "all"
+            },
+            {
+              "name": "table.mp4",
+              "timestamp_ms": 0,
+              "end_ms": null,
+              "score": null,
+              "modality": "all"
+            }
+          ],
+          "metrics": {
+            "false_return": 1
+          },
+          "recall1": null
+        }
+      ],
+      "ambiguity": {
+        "query": "the welcome",
+        "results": {
+          "rrf": {
+            "hits": [
+              {
+                "name": "lesson.mp4",
+                "timestamp_ms": 15220,
+                "end_ms": 17220,
+                "score": null,
+                "modality": "all"
+              },
+              {
+                "name": "lesson.mp4",
+                "timestamp_ms": 42000,
+                "end_ms": null,
+                "score": null,
+                "modality": "all"
+              },
+              {
+                "name": "lesson.mp4",
+                "timestamp_ms": 38000,
+                "end_ms": null,
+                "score": null,
+                "modality": "all"
+              },
+              {
+                "name": "table.mp4",
+                "timestamp_ms": 4000,
+                "end_ms": null,
+                "score": null,
+                "modality": "all"
+              },
+              {
+                "name": "lesson.mp4",
+                "timestamp_ms": 26000,
+                "end_ms": null,
+                "score": null,
+                "modality": "all"
+              }
+            ],
+            "metrics": {
+              "recall": 1.0,
+              "mrr": 0.5,
+              "localized": 0
+            }
+          },
+          "learned": {
+            "hits": [
+              {
+                "name": "lesson.mp4",
+                "timestamp_ms": 22000,
+                "end_ms": null,
+                "score": null,
+                "modality": "all"
+              },
+              {
+                "name": "lesson.mp4",
+                "timestamp_ms": 42000,
+                "end_ms": null,
+                "score": null,
+                "modality": "all"
+              },
+              {
+                "name": "table.mp4",
+                "timestamp_ms": 0,
+                "end_ms": null,
+                "score": null,
+                "modality": "all"
+              },
+              {
+                "name": "lesson.mp4",
+                "timestamp_ms": 12000,
+                "end_ms": null,
+                "score": null,
+                "modality": "all"
+              },
+              {
+                "name": "table.mp4",
+                "timestamp_ms": 12000,
+                "end_ms": null,
+                "score": null,
+                "modality": "all"
+              }
+            ],
+            "metrics": {
+              "recall": 1.0,
+              "mrr": 1.0,
+              "localized": 1
+            }
+          }
+        }
+      }
+    },
+    "speech_baseline": {
+      "counts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 3,
+        "precision": null,
+        "recall": 0.0,
+        "absent_fpr": 0
+      },
+      "rows": [
+        {
+          "query": "asking whether her name is Anna",
+          "positive": true,
+          "returned": false,
+          "hit": null,
+          "correct": false
+        },
+        {
+          "query": "the man introduces himself as Pete",
+          "positive": true,
+          "returned": false,
+          "hit": null,
+          "correct": false
+        },
+        {
+          "query": "pleased to meet you",
+          "positive": true,
+          "returned": false,
+          "hit": null,
+          "correct": false
+        },
+        {
+          "query": "are you the taxi driver",
+          "positive": false,
+          "returned": false,
+          "hit": null,
+          "correct": false
+        },
+        {
+          "query": "my sister is named Anna",
+          "positive": false,
+          "returned": false,
+          "hit": null,
+          "correct": false
+        },
+        {
+          "query": "the flight was delayed",
+          "positive": false,
+          "returned": false,
+          "hit": null,
+          "correct": false
+        }
+      ]
+    },
+    "speech_selected": {
+      "counts": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 2,
+        "precision": 1.0,
+        "recall": 0.3333333333333333,
+        "absent_fpr": 0
+      },
+      "rows": [
+        {
+          "query": "asking whether her name is Anna",
+          "positive": true,
+          "returned": false,
+          "hit": null,
+          "correct": false
+        },
+        {
+          "query": "the man introduces himself as Pete",
+          "positive": true,
+          "returned": true,
+          "hit": {
+            "name": "lesson.mp4",
+            "timestamp_ms": 35420,
+            "end_ms": 41420,
+            "score": 0.5096277138923719,
+            "modality": "speech"
+          },
+          "correct": true
+        },
+        {
+          "query": "pleased to meet you",
+          "positive": true,
+          "returned": false,
+          "hit": null,
+          "correct": false
+        },
+        {
+          "query": "are you the taxi driver",
+          "positive": false,
+          "returned": false,
+          "hit": null,
+          "correct": false
+        },
+        {
+          "query": "my sister is named Anna",
+          "positive": false,
+          "returned": false,
+          "hit": null,
+          "correct": false
+        },
+        {
+          "query": "the flight was delayed",
+          "positive": false,
+          "returned": false,
+          "hit": null,
+          "correct": false
+        }
+      ]
+    },
+    "sequence_baseline": {
+      "counts": {
+        "tp": 1,
+        "fp": 1,
+        "fn": 3,
+        "precision": 0.5,
+        "recall": 0.25,
+        "absent_fpr": 0
+      },
+      "rows": [
+        {
+          "query": "speech:\"asking whether her name is Anna\" BEFORE speech:\"pleased to meet you\"",
+          "positive": true,
+          "returned": false,
+          "correct": false,
+          "events": [],
+          "branches": [
+            {
+              "counts": [
+                0,
+                0
+              ],
+              "edges": 0,
+              "status": "empty_layer"
+            }
+          ]
+        },
+        {
+          "query": "ocr:\"Welcome\" BEFORE speech:\"the man introduces himself as Pete\"",
+          "positive": true,
+          "returned": false,
+          "correct": false,
+          "events": [],
+          "branches": [
+            {
+              "counts": [
+                0,
+                0
+              ],
+              "edges": 0,
+              "status": "empty_layer"
+            }
+          ]
+        },
+        {
+          "query": "visual:\"a red taxi\" BEFORE visual:\"a red taxi\"",
+          "positive": true,
+          "returned": true,
+          "correct": false,
+          "events": [
+            {
+              "name": "lesson.mp4",
+              "timestamp_ms": 22000,
+              "end_ms": null,
+              "score": 0.2965956749561032,
+              "modality": "visual"
+            },
+            {
+              "name": "lesson.mp4",
+              "timestamp_ms": 26000,
+              "end_ms": null,
+              "score": 0.28006601333618164,
+              "modality": "visual"
+            }
+          ],
+          "branches": [
+            {
+              "counts": [
+                3,
+                3
+              ],
+              "edges": 3,
+              "status": "matched"
+            }
+          ]
+        },
+        {
+          "query": "sound:\"waves breaking on the shore\" BEFORE visual:\"opening the front door\"",
+          "positive": true,
+          "returned": true,
+          "correct": true,
+          "events": [
+            {
+              "name": "table.mp4",
+              "timestamp_ms": 0,
+              "end_ms": 10000,
+              "score": 0.5022465583984221,
+              "modality": "sound"
+            },
+            {
+              "name": "table.mp4",
+              "timestamp_ms": 22000,
+              "end_ms": null,
+              "score": 0.2859664388915044,
+              "modality": "visual"
+            }
+          ],
+          "branches": [
+            {
+              "counts": [
+                1,
+                10
+              ],
+              "edges": 5,
+              "status": "matched"
+            }
+          ]
+        },
+        {
+          "query": "speech:\"pleased to meet you\" BEFORE ocr:\"Welcome\"",
+          "positive": false,
+          "returned": false,
+          "correct": false,
+          "events": [],
+          "branches": [
+            {
+              "counts": [
+                0,
+                0
+              ],
+              "edges": 0,
+              "status": "empty_layer"
+            }
+          ]
+        },
+        {
+          "query": "speech:\"my sister is named Anna\" BEFORE speech:\"pleased to meet you\"",
+          "positive": false,
+          "returned": false,
+          "correct": false,
+          "events": [],
+          "branches": [
+            {
+              "counts": [
+                0,
+                0
+              ],
+              "edges": 0,
+              "status": "empty_layer"
+            }
+          ]
+        },
+        {
+          "query": "sound:\"a rooster crowing\" BEFORE speech:\"the flight was delayed\"",
+          "positive": false,
+          "returned": false,
+          "correct": false,
+          "events": [],
+          "branches": [
+            {
+              "counts": [
+                0,
+                0
+              ],
+              "edges": 0,
+              "status": "empty_layer"
+            }
+          ]
+        }
+      ]
+    },
+    "sequence_selected": {
+      "counts": {
+        "tp": 1,
+        "fp": 1,
+        "fn": 3,
+        "precision": 0.5,
+        "recall": 0.25,
+        "absent_fpr": 0
+      },
+      "rows": [
+        {
+          "query": "speech:\"asking whether her name is Anna\" BEFORE speech:\"pleased to meet you\"",
+          "positive": true,
+          "returned": false,
+          "correct": false,
+          "events": [],
+          "branches": [
+            {
+              "counts": [
+                0,
+                0
+              ],
+              "edges": 0,
+              "status": "empty_layer"
+            }
+          ]
+        },
+        {
+          "query": "ocr:\"Welcome\" BEFORE speech:\"the man introduces himself as Pete\"",
+          "positive": true,
+          "returned": false,
+          "correct": false,
+          "events": [],
+          "branches": [
+            {
+              "counts": [
+                0,
+                1
+              ],
+              "edges": 0,
+              "status": "empty_layer"
+            }
+          ]
+        },
+        {
+          "query": "visual:\"a red taxi\" BEFORE visual:\"a red taxi\"",
+          "positive": true,
+          "returned": true,
+          "correct": false,
+          "events": [
+            {
+              "name": "lesson.mp4",
+              "timestamp_ms": 22000,
+              "end_ms": null,
+              "score": 0.2965956749561032,
+              "modality": "visual"
+            },
+            {
+              "name": "lesson.mp4",
+              "timestamp_ms": 26000,
+              "end_ms": null,
+              "score": 0.28006601333618164,
+              "modality": "visual"
+            }
+          ],
+          "branches": [
+            {
+              "counts": [
+                3,
+                3
+              ],
+              "edges": 3,
+              "status": "matched"
+            }
+          ]
+        },
+        {
+          "query": "sound:\"waves breaking on the shore\" BEFORE visual:\"opening the front door\"",
+          "positive": true,
+          "returned": true,
+          "correct": true,
+          "events": [
+            {
+              "name": "table.mp4",
+              "timestamp_ms": 0,
+              "end_ms": 10000,
+              "score": 0.5022465583984221,
+              "modality": "sound"
+            },
+            {
+              "name": "table.mp4",
+              "timestamp_ms": 22000,
+              "end_ms": null,
+              "score": 0.2859664388915044,
+              "modality": "visual"
+            }
+          ],
+          "branches": [
+            {
+              "counts": [
+                1,
+                10
+              ],
+              "edges": 5,
+              "status": "matched"
+            }
+          ]
+        },
+        {
+          "query": "speech:\"pleased to meet you\" BEFORE ocr:\"Welcome\"",
+          "positive": false,
+          "returned": false,
+          "correct": false,
+          "events": [],
+          "branches": [
+            {
+              "counts": [
+                0,
+                0
+              ],
+              "edges": 0,
+              "status": "empty_layer"
+            }
+          ]
+        },
+        {
+          "query": "speech:\"my sister is named Anna\" BEFORE speech:\"pleased to meet you\"",
+          "positive": false,
+          "returned": false,
+          "correct": false,
+          "events": [],
+          "branches": [
+            {
+              "counts": [
+                0,
+                0
+              ],
+              "edges": 0,
+              "status": "empty_layer"
+            }
+          ]
+        },
+        {
+          "query": "sound:\"a rooster crowing\" BEFORE speech:\"the flight was delayed\"",
+          "positive": false,
+          "returned": false,
+          "correct": false,
+          "events": [],
+          "branches": [
+            {
+              "counts": [
+                0,
+                0
+              ],
+              "edges": 0,
+              "status": "empty_layer"
+            }
+          ]
+        }
+      ]
+    },
+    "compiler": [
+      {
+        "prompt": "Show the written word Welcome then someone saying nice to meet you.",
+        "expected": "ocr:\"Welcome\" BEFORE speech:\"nice to meet you\"",
+        "actual": "ocr:\"Welcome\" BEFORE speech:\"nice to meet you\"",
+        "exact_ast": true
+      },
+      {
+        "prompt": "Find a red taxi and the sound of waves in any order.",
+        "expected": "visual:\"a red taxi\" AND sound:\"waves\"",
+        "actual": "visual:\"a red taxi\" AND sound:\"waves\"",
+        "exact_ast": true
+      },
+      {
+        "prompt": "Find seeing a cupboard followed within 2.5 seconds by hearing surf.",
+        "expected": "visual:\"a cupboard\" BEFORE WITHIN 2.5 SECONDS sound:\"surf\"",
+        "actual": "visual:\"a cupboard\" BEFORE WITHIN 2.5 SECONDS sound:\"surf\"",
+        "exact_ast": true
+      },
+      {
+        "prompt": "Show the words I am Pete while seeing a man.",
+        "expected": "ocr:\"I am Pete\" OVERLAPS visual:\"a man\"",
+        "actual": "ocr:\"I am Pete\" OVERLAPS visual:\"seeing a man\"",
+        "exact_ast": false
+      }
+    ],
+    "qa": [
+      {
+        "question": "What name does the man give when he introduces himself?",
+        "name": "lesson.mp4",
+        "positive": true,
+        "result": {
+          "abstained": true,
+          "answer": "The indexed evidence is insufficient to answer this question.",
+          "citations": []
+        },
+        "citation_relevance": [],
+        "correct": false
+      },
+      {
+        "question": "What word welcomes viewers in the lesson title?",
+        "name": "lesson.mp4",
+        "positive": true,
+        "result": {
+          "abstained": true,
+          "answer": "The indexed evidence is insufficient to answer this question.",
+          "citations": []
+        },
+        "citation_relevance": [],
+        "correct": false
+      },
+      {
+        "question": "What is the taxi driver's license number?",
+        "name": "lesson.mp4",
+        "positive": false,
+        "result": {
+          "abstained": true,
+          "answer": "The indexed evidence is insufficient to answer this question.",
+          "citations": []
+        },
+        "citation_relevance": [],
+        "correct": true
+      },
+      {
+        "question": "What price does the speaker quote for the bag?",
+        "name": "cabinet.mp4",
+        "positive": false,
+        "result": {
+          "abstained": true,
+          "answer": "The indexed evidence is insufficient to answer this question.",
+          "citations": []
+        },
+        "citation_relevance": [],
+        "correct": true
+      },
+      {
+        "question": "Which beach was the surf recorded at?",
+        "name": "table.mp4",
+        "positive": false,
+        "result": {
+          "abstained": true,
+          "answer": "The indexed evidence is insufficient to answer this question.",
+          "citations": []
+        },
+        "citation_relevance": [],
+        "correct": true
+      }
+    ]
+  }
+}
