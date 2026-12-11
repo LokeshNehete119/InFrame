@@ -1,0 +1,283 @@
+{
+  "qa": [
+    {
+      "question": "What name does the man give when he introduces himself?",
+      "stored": {
+        "speech": [
+          {
+            "timestamp_ms": 15220,
+            "evidence": "Let's learn English."
+          },
+          {
+            "timestamp_ms": 35420,
+            "evidence": "Hi, are you on a yes? Hi there. Are you Pete? I am Pete nice to meet you. Oh"
+          }
+        ],
+        "ocr": [
+          {
+            "timestamp_ms": 2000,
+            "evidence": "eae \u2014 a"
+          },
+          {
+            "timestamp_ms": 4000,
+            "evidence": "Ts"
+          },
+          {
+            "timestamp_ms": 6000,
+            "evidence": "\u00a5 ~~ oe: eS SP ee es a \u2014__- =\u2014\" \u2014\u2014\u2014"
+          },
+          {
+            "timestamp_ms": 8000,
+            "evidence": "mG eo) Se sy fe Let's ish, Anna_VIATTEO"
+          },
+          {
+            "timestamp_ms": 10000,
+            "evidence": "Zit 4 ve AZ lis!"
+          },
+          {
+            "timestamp_ms": 12000,
+            "evidence": "Lal SE == wt"
+          },
+          {
+            "timestamp_ms": 14000,
+            "evidence": "Melina eS \u2014\u2014"
+          },
+          {
+            "timestamp_ms": 16000,
+            "evidence": "VeAl Enetich"
+          },
+          {
+            "timestamp_ms": 20000,
+            "evidence": "C\u2014 &, =~ re"
+          },
+          {
+            "timestamp_ms": 22000,
+            "evidence": "ay) English, = = \u2014 Lesson 1 me"
+          },
+          {
+            "timestamp_ms": 24000,
+            "evidence": "\u2014_~ A \u2014 Wel"
+          },
+          {
+            "timestamp_ms": 26000,
+            "evidence": "at, _\u00a5Ateaming om I Wel ell"
+          },
+          {
+            "timestamp_ms": 28000,
+            "evidence": "jie e > / _ eis ir 7\u00b0 rN if |"
+          },
+          {
+            "timestamp_ms": 30000,
+            "evidence": "ee 7 1, 'y Ty"
+          },
+          {
+            "timestamp_ms": 32000,
+            "evidence": "fd i _"
+          },
+          {
+            "timestamp_ms": 34000,
+            "evidence": "ey } \\ ."
+          },
+          {
+            "timestamp_ms": 36000,
+            "evidence": "Ih \\' Le I ah) | are you afna?"
+          },
+          {
+            "timestamp_ms": 38000,
+            "evidence": "(AcrepEe ll I \\\\ ( ei wee Are you Pete?"
+          },
+          {
+            "timestamp_ms": 40000,
+            "evidence": "\\' ae ak % am Pete."
+          },
+          {
+            "timestamp_ms": 42000,
+            "evidence": "(Acrere= pat i ee a mee\u2019 |"
+          }
+        ]
+      },
+      "calls": [
+        {
+          "stage": "Selection",
+          "inputs": {
+            "question": "What name does the man give when he introduces himself?",
+            "excerpts": [
+              {
+                "id": 1,
+                "source": "speech",
+                "text": "Hi, are you on a yes? Hi there. Are you Pete? I am Pete nice to meet you. Oh"
+              },
+              {
+                "id": 2,
+                "source": "speech",
+                "text": "Let's learn English."
+              }
+            ]
+          },
+          "output": {
+            "source": 1,
+            "answer": "I am Pete nice to meet you."
+          }
+        },
+        {
+          "stage": "Support",
+          "inputs": {
+            "question": "What name does the man give when he introduces himself?",
+            "excerpt": "Hi, are you on a yes? Hi there. Are you Pete? I am Pete nice to meet you. Oh",
+            "answer": "I am Pete nice to meet you."
+          },
+          "output": {
+            "supported": false
+          }
+        }
+      ],
+      "result": {
+        "abstained": true,
+        "answer": "The indexed evidence is insufficient to answer this question.",
+        "citations": []
+      }
+    },
+    {
+      "question": "What word welcomes viewers in the lesson title?",
+      "stored": {
+        "speech": [
+          {
+            "timestamp_ms": 15220,
+            "evidence": "Let's learn English."
+          },
+          {
+            "timestamp_ms": 35420,
+            "evidence": "Hi, are you on a yes? Hi there. Are you Pete? I am Pete nice to meet you. Oh"
+          }
+        ],
+        "ocr": [
+          {
+            "timestamp_ms": 2000,
+            "evidence": "eae \u2014 a"
+          },
+          {
+            "timestamp_ms": 4000,
+            "evidence": "Ts"
+          },
+          {
+            "timestamp_ms": 6000,
+            "evidence": "\u00a5 ~~ oe: eS SP ee es a \u2014__- =\u2014\" \u2014\u2014\u2014"
+          },
+          {
+            "timestamp_ms": 8000,
+            "evidence": "mG eo) Se sy fe Let's ish, Anna_VIATTEO"
+          },
+          {
+            "timestamp_ms": 10000,
+            "evidence": "Zit 4 ve AZ lis!"
+          },
+          {
+            "timestamp_ms": 12000,
+            "evidence": "Lal SE == wt"
+          },
+          {
+            "timestamp_ms": 14000,
+            "evidence": "Melina eS \u2014\u2014"
+          },
+          {
+            "timestamp_ms": 16000,
+            "evidence": "VeAl Enetich"
+          },
+          {
+            "timestamp_ms": 20000,
+            "evidence": "C\u2014 &, =~ re"
+          },
+          {
+            "timestamp_ms": 22000,
+            "evidence": "ay) English, = = \u2014 Lesson 1 me"
+          },
+          {
+            "timestamp_ms": 24000,
+            "evidence": "\u2014_~ A \u2014 Wel"
+          },
+          {
+            "timestamp_ms": 26000,
+            "evidence": "at, _\u00a5Ateaming om I Wel ell"
+          },
+          {
+            "timestamp_ms": 28000,
+            "evidence": "jie e > / _ eis ir 7\u00b0 rN if |"
+          },
+          {
+            "timestamp_ms": 30000,
+            "evidence": "ee 7 1, 'y Ty"
+          },
+          {
+            "timestamp_ms": 32000,
+            "evidence": "fd i _"
+          },
+          {
+            "timestamp_ms": 34000,
+            "evidence": "ey } \\ ."
+          },
+          {
+            "timestamp_ms": 36000,
+            "evidence": "Ih \\' Le I ah) | are you afna?"
+          },
+          {
+            "timestamp_ms": 38000,
+            "evidence": "(AcrepEe ll I \\\\ ( ei wee Are you Pete?"
+          },
+          {
+            "timestamp_ms": 40000,
+            "evidence": "\\' ae ak % am Pete."
+          },
+          {
+            "timestamp_ms": 42000,
+            "evidence": "(Acrere= pat i ee a mee\u2019 |"
+          }
+        ]
+      },
+      "calls": [
+        {
+          "stage": "Selection",
+          "inputs": {
+            "question": "What word welcomes viewers in the lesson title?",
+            "excerpts": [
+              {
+                "id": 1,
+                "source": "speech",
+                "text": "Let's learn English."
+              },
+              {
+                "id": 2,
+                "source": "speech",
+                "text": "Hi, are you on a yes? Hi there. Are you Pete? I am Pete nice to meet you. Oh"
+              },
+              {
+                "id": 3,
+                "source": "ocr",
+                "text": "ay) English, = = \u2014 Lesson 1 me"
+              }
+            ]
+          },
+          "output": {
+            "source": 3,
+            "answer": "English,"
+          }
+        },
+        {
+          "stage": "Support",
+          "inputs": {
+            "question": "What word welcomes viewers in the lesson title?",
+            "excerpt": "ay) English, = = \u2014 Lesson 1 me",
+            "answer": "English,"
+          },
+          "output": {
+            "supported": false
+          }
+        }
+      ],
+      "result": {
+        "abstained": true,
+        "answer": "The indexed evidence is insufficient to answer this question.",
+        "citations": []
+      }
+    }
+  ]
+}

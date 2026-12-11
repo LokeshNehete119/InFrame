@@ -53,8 +53,11 @@ def search(encoder, query, limit, mode="visual", exact=False, video_ids=None, wh
 
 
 def candidates(encoder, query, depth, weights, video_ids=None):
-    return {mode: search(encoder, query, depth, mode, video_ids=video_ids)
-            for mode, weight in weights.items() if weight}
+    modes = [mode for mode, weight in weights.items() if weight]
+    resident = getattr(encoder, "kind", None)
+    order = sorted(modes, key=lambda mode: mode != resident)
+    results = {mode: search(encoder, query, depth, mode, video_ids=video_ids) for mode in order}
+    return {mode: results[mode] for mode in modes}
 
 
 def universal(encoder, query, limit, overrides=None, ranker=None):

@@ -112,3 +112,14 @@ def test_explicit_compiler_through_api(request_text, expected):
     response = client.post("/sequence/compile", json={"query":request_text})
     assert response.status_code == 200, response.text
     assert response.json()["query"] == expected
+
+
+def test_empty_text_skips_context_encoders(monkeypatch):
+    calls = []
+    def search(encoder, question, limit, mode, **options):
+        calls.append(mode)
+        return []
+    monkeypatch.setattr(qa, "search", search)
+    monkeypatch.setattr(qa, "candidates", lambda *args: pytest.fail("unnecessary context inference"))
+    result = client.post("/qa", json={"video_id":str(uuid4()), "query":"Which store is mentioned?"})
+    assert result.json()["abstained"] and calls[0] == "speech" and "ocr" in calls

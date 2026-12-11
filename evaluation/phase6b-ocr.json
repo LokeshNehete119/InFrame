@@ -1,0 +1,334 @@
+{
+  "cal": {
+    "baseline": {
+      "seconds": 0.999629299985827,
+      "rows": [
+        {
+          "ms": 2000,
+          "target": "voice recognition",
+          "recognized": "h. mY",
+          "correct": false
+        },
+        {
+          "ms": 4000,
+          "target": "voice recognition",
+          "recognized": "bh. ibili",
+          "correct": false
+        },
+        {
+          "ms": 8000,
+          "target": null,
+          "recognized": "",
+          "correct": true
+        },
+        {
+          "ms": 12000,
+          "target": null,
+          "recognized": "M4 ink ip \u2014w it ae ia au =",
+          "correct": true
+        },
+        {
+          "ms": 44000,
+          "target": "check out",
+          "recognized": "o o Your Shipping address tne im thre oy Trainer & ete cs cae ee",
+          "correct": false
+        },
+        {
+          "ms": 46000,
+          "target": "check out",
+          "recognized": "6 The Apple Tree: Check ie Ship To S Ite be Shippeg sys",
+          "correct": false
+        }
+      ]
+    },
+    "upscale": {
+      "seconds": 1.2320539000211284,
+      "rows": [
+        {
+          "ms": 2000,
+          "target": "voice recognition",
+          "recognized": "h. 1| rel aCT! Woice Recognition \u00a9",
+          "correct": false
+        },
+        {
+          "ms": 4000,
+          "target": "voice recognition",
+          "recognized": "h. | 2 LJ",
+          "correct": false
+        },
+        {
+          "ms": 8000,
+          "target": null,
+          "recognized": "",
+          "correct": true
+        },
+        {
+          "ms": 12000,
+          "target": null,
+          "recognized": "\\\\ \u2014y nue = RS = i= \u2018 \u2014 Ps 5 @e",
+          "correct": true
+        },
+        {
+          "ms": 44000,
+          "target": "check out",
+          "recognized": "oO a Your Shipping Address Fest Name fmme Last Name Oavis 77 Matias 9 Ory Now York State \u201d 2 Corte",
+          "correct": false
+        },
+        {
+          "ms": 46000,
+          "target": "check out",
+          "recognized": "@ The Apple Tree: Check Out Ship To \u2014, es \u2014) Summary Items to be Shipped A Brieg 1 nt $20.95",
+          "correct": true
+        }
+      ]
+    },
+    "contrast": {
+      "seconds": 1.0143030999897746,
+      "rows": [
+        {
+          "ms": 2000,
+          "target": "voice recognition",
+          "recognized": "oice Recognition",
+          "correct": false
+        },
+        {
+          "ms": 4000,
+          "target": "voice recognition",
+          "recognized": "Voice Recognition",
+          "correct": true
+        },
+        {
+          "ms": 8000,
+          "target": null,
+          "recognized": "%",
+          "correct": true
+        },
+        {
+          "ms": 12000,
+          "target": null,
+          "recognized": ".- ra B- att iy & SS) \u2014N ba a <2 d -s i \u2014",
+          "correct": true
+        },
+        {
+          "ms": 44000,
+          "target": "check out",
+          "recognized": "0 8s Your Shipping Address Fest Name fom Uist Rane 77 Mateianes 9 Now York e <\u2014",
+          "correct": false
+        },
+        {
+          "ms": 46000,
+          "target": "check out",
+          "recognized": "@ The Apple Tree: Check Out Ship To co aa Summar Ne Items to be Shipped A Brief Histo, \u00a5 Of Pas $20.95 Ey",
+          "correct": true
+        }
+      ]
+    },
+    "block": {
+      "seconds": 1.0401586999796564,
+      "rows": [
+        {
+          "ms": 2000,
+          "target": "voice recognition",
+          "recognized": "Web Accessibility Perspectives force Recognition",
+          "correct": false
+        },
+        {
+          "ms": 4000,
+          "target": "voice recognition",
+          "recognized": "Web Accessibility Perspectives Voice Recognition",
+          "correct": true
+        },
+        {
+          "ms": 8000,
+          "target": null,
+          "recognized": "> |",
+          "correct": true
+        },
+        {
+          "ms": 12000,
+          "target": null,
+          "recognized": "I. Mi; i = al \u2014 5 a = i ae : = a",
+          "correct": true
+        },
+        {
+          "ms": 44000,
+          "target": "check out",
+          "recognized": "Os x Your Shipping Address FS Name fom a tres 77 Mateinng m Oy New York State ny a eS",
+          "correct": false
+        },
+        {
+          "ms": 46000,
+          "target": "check out",
+          "recognized": "@ Te Apple Tre: Check Out sl To { crunce J Summary mma Devts Items to be Shipped | A Briet History of pase, es Th a2 mi Ay $20.95 i $3498",
+          "correct": true
+        }
+      ]
+    }
+  },
+  "fresh": {
+    "baseline": {
+      "seconds": 0.8805643000087002,
+      "rows": [
+        {
+          "ms": 2000,
+          "target": "keyboard compatibility",
+          "recognized": "Compatibility",
+          "correct": false
+        },
+        {
+          "ms": 4000,
+          "target": "keyboard compatibility",
+          "recognized": "Keyboard Compatibility",
+          "correct": true
+        },
+        {
+          "ms": 8000,
+          "target": null,
+          "recognized": "",
+          "correct": true
+        },
+        {
+          "ms": 10000,
+          "target": null,
+          "recognized": "",
+          "correct": true
+        },
+        {
+          "ms": 40000,
+          "target": "for tips and information",
+          "recognized": "Visit w3.org/WAI/perspectives for tips and information Keyboard Compatability WSC Web Accessibility",
+          "correct": true
+        },
+        {
+          "ms": 42000,
+          "target": "for tips and information",
+          "recognized": "Visit w3.org/WAI/perspectives for tips and information Keyboard Compatability WSC Web Accessibility",
+          "correct": true
+        }
+      ]
+    },
+    "upscale": {
+      "seconds": 1.1531036000233144,
+      "rows": [
+        {
+          "ms": 2000,
+          "target": "keyboard compatibility",
+          "recognized": "rortbilty",
+          "correct": false
+        },
+        {
+          "ms": 4000,
+          "target": "keyboard compatibility",
+          "recognized": "Keyboard Compatibility",
+          "correct": true
+        },
+        {
+          "ms": 8000,
+          "target": null,
+          "recognized": "",
+          "correct": true
+        },
+        {
+          "ms": 10000,
+          "target": null,
+          "recognized": "all",
+          "correct": true
+        },
+        {
+          "ms": 40000,
+          "target": "for tips and information",
+          "recognized": "Visit w3.org/WAI/perspectives for tips and information Keyboard Compatability WSC Web Accessibility initiative - ow Pen tote",
+          "correct": true
+        },
+        {
+          "ms": 42000,
+          "target": "for tips and information",
+          "recognized": "Visit w3.org/WAI/perspectives for tips and information Keyboard Compatability - OPUACM Ka tedrns",
+          "correct": true
+        }
+      ]
+    },
+    "contrast": {
+      "seconds": 0.9565581000060774,
+      "rows": [
+        {
+          "ms": 2000,
+          "target": "keyboard compatibility",
+          "recognized": "Keyboard - \u2014/ a J ~ atibility",
+          "correct": false
+        },
+        {
+          "ms": 4000,
+          "target": "keyboard compatibility",
+          "recognized": "Keyboard Compatibility",
+          "correct": true
+        },
+        {
+          "ms": 8000,
+          "target": null,
+          "recognized": "",
+          "correct": true
+        },
+        {
+          "ms": 10000,
+          "target": null,
+          "recognized": "\u2014",
+          "correct": true
+        },
+        {
+          "ms": 40000,
+          "target": "for tips and information",
+          "recognized": "Visit w3.org/WAI/perspectives for tips and information Keyboard Compatability a OPURCM Kae tats",
+          "correct": true
+        },
+        {
+          "ms": 42000,
+          "target": "for tips and information",
+          "recognized": "Visit w3.org/WAI/perspectives for tips and information Keyboard Compatability \u2014\u2014, ie A + ORL ERC Kae tater",
+          "correct": true
+        }
+      ]
+    },
+    "block": {
+      "seconds": 1.0765952000074321,
+      "rows": [
+        {
+          "ms": 2000,
+          "target": "keyboard compatibility",
+          "recognized": "Web Accessibility Perspectives Keyboard \u2014 ompatibility",
+          "correct": false
+        },
+        {
+          "ms": 4000,
+          "target": "keyboard compatibility",
+          "recognized": "Web Accessibility Perspectives Keyboard Compatibility",
+          "correct": true
+        },
+        {
+          "ms": 8000,
+          "target": null,
+          "recognized": "=",
+          "correct": true
+        },
+        {
+          "ms": 10000,
+          "target": null,
+          "recognized": "=",
+          "correct": true
+        },
+        {
+          "ms": 40000,
+          "target": "for tips and information",
+          "recognized": "Visit w3.org/WAI/perspectives for tips and information Keyboard Compatability 1:",
+          "correct": true
+        },
+        {
+          "ms": 42000,
+          "target": "for tips and information",
+          "recognized": "Visit w3.org/WAI/perspectives for tips and information Keyboard Compatability 1:",
+          "correct": true
+        }
+      ]
+    }
+  }
+}

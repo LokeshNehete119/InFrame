@@ -94,7 +94,24 @@ def edge(a,b,link):
     return gap if link.bound_ms is None or gap <= link.bound_ms else None
 
 
-def solve(layers, links, k, penalty):
+def occurrence_ids(hits):
+    """Group uninterrupted point evidence, allowing a single missed frame sample."""
+    from .media import INTERVAL_MS
+    ids = {}
+    previous = {}
+    for hit in sorted(hits, key=lambda h: h["timestamp_ms"]):
+        video, stamp = hit["video_id"], hit["timestamp_ms"]
+        last, first = previous.get(video, (None, stamp))
+        # Bin by sampling slot so variable frame-rate jitter does not split a run.
+        slot = stamp // INTERVAL_MS
+        if last is None or slot - last > 2:
+            first = stamp
+        ids[video, stamp] = first
+        previous[video] = slot, first
+    return ids
+
+
+def solve(layers, links, k, penalty, repeated=None):
     # A prefix is (-additive score, tuple of layer-local indices), sorted best first.
     prefixes = [[(-1/rank,(rank-1,))] for rank in range(1,len(layers[0])+1)]
     edges = 0
@@ -106,6 +123,10 @@ def solve(layers, links, k, penalty):
         for j,b in enumerate(layers[i]):
             choices = []
             for prev,a in by_video[b["video_id"]]:
+                if repeated and i in repeated:
+                    runs = repeated[i]
+                    if runs[a["video_id"],a["timestamp_ms"]] == runs[b["video_id"],b["timestamp_ms"]]:
+                        continue
                 gap = edge(a,b,link)
                 if gap is None:
                     continue
@@ -153,7 +174,12 @@ def sequence_search(encoder, source, limit, depth, penalty):
     for branch in dict.fromkeys(branches):
         alternative = branches.index(branch)
         layers = [pools[e] for e in branch.events]
-        paths,edges = solve(layers,branch.links,limit,penalty)
+        repeated = {}
+        for i in range(1, len(branch.events)):
+            left, right = branch.events[i-1:i+1]
+            if left.mode == right.mode and left.mode in ("visual", "ocr") and left.text.casefold() == right.text.casefold():
+                repeated[i] = occurrence_ids(layers[i-1] + layers[i])
+        paths,edges = solve(layers,branch.links,limit,penalty,repeated)
         counts = list(map(len,layers))
         diagnostics.append(dict(counts=counts,edges=edges,status="matched" if paths else
                                 "empty_layer" if not all(counts) else "no_valid_path"))

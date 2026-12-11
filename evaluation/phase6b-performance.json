@@ -1,0 +1,1320 @@
+{
+  "decode": {
+    "separate": {
+      "seconds": 2.233046200009994,
+      "hashes": [
+        "096459430bb257d68abe57cb7d2fc6b587f4341271d5ee4ec1c718c7b0d6fda0",
+        "096459430bb257d68abe57cb7d2fc6b587f4341271d5ee4ec1c718c7b0d6fda0"
+      ]
+    },
+    "shared": {
+      "seconds": 1.1900793999957386,
+      "hashes": [
+        "096459430bb257d68abe57cb7d2fc6b587f4341271d5ee4ec1c718c7b0d6fda0",
+        "096459430bb257d68abe57cb7d2fc6b587f4341271d5ee4ec1c718c7b0d6fda0"
+      ]
+    }
+  },
+  "index": [
+    {
+      "operation": "index",
+      "mode": "visual",
+      "file": "welcome.mp4",
+      "duration": 300.372993,
+      "seconds": 24.881,
+      "peak_mib": 759
+    },
+    {
+      "operation": "index",
+      "mode": "ocr",
+      "file": "welcome.mp4",
+      "duration": 300.372993,
+      "seconds": 31.156,
+      "peak_mib": 422
+    },
+    {
+      "operation": "index",
+      "mode": "speech",
+      "file": "welcome.mp4",
+      "duration": 300.372993,
+      "seconds": 20.068,
+      "peak_mib": 628
+    },
+    {
+      "operation": "index",
+      "mode": "sound",
+      "file": "welcome.mp4",
+      "duration": 300.372993,
+      "seconds": 8.472,
+      "peak_mib": 643
+    },
+    {
+      "operation": "index",
+      "mode": "visual",
+      "file": "voice.mp4",
+      "duration": 70.101043,
+      "seconds": 15.235,
+      "peak_mib": 884
+    },
+    {
+      "operation": "index",
+      "mode": "ocr",
+      "file": "voice.mp4",
+      "duration": 70.101043,
+      "seconds": 25.958,
+      "peak_mib": 540
+    },
+    {
+      "operation": "index",
+      "mode": "speech",
+      "file": "voice.mp4",
+      "duration": 70.101043,
+      "seconds": 8.316,
+      "peak_mib": 665
+    },
+    {
+      "operation": "index",
+      "mode": "sound",
+      "file": "voice.mp4",
+      "duration": 70.101043,
+      "seconds": 2.766,
+      "peak_mib": 644
+    },
+    {
+      "operation": "index",
+      "mode": "visual",
+      "file": "sunbird.mp4",
+      "duration": 15.6,
+      "seconds": 1.917,
+      "peak_mib": 937
+    },
+    {
+      "operation": "index",
+      "mode": "ocr",
+      "file": "sunbird.mp4",
+      "duration": 15.6,
+      "seconds": 1.515,
+      "peak_mib": 601
+    },
+    {
+      "operation": "index",
+      "mode": "speech",
+      "file": "sunbird.mp4",
+      "duration": 15.6,
+      "seconds": 1.469,
+      "peak_mib": 766
+    },
+    {
+      "operation": "index",
+      "mode": "sound",
+      "file": "sunbird.mp4",
+      "duration": 15.6,
+      "seconds": 1.379,
+      "peak_mib": 654
+    },
+    {
+      "operation": "index",
+      "mode": "visual",
+      "file": "5NV2Z.mp4",
+      "duration": 22.383991,
+      "seconds": 3.087,
+      "peak_mib": 946
+    },
+    {
+      "operation": "index",
+      "mode": "ocr",
+      "file": "5NV2Z.mp4",
+      "duration": 22.383991,
+      "seconds": 4.237,
+      "peak_mib": 615
+    },
+    {
+      "operation": "index",
+      "mode": "speech",
+      "file": "5NV2Z.mp4",
+      "duration": 22.383991,
+      "seconds": 2.092,
+      "peak_mib": 753
+    },
+    {
+      "operation": "index",
+      "mode": "sound",
+      "file": "5NV2Z.mp4",
+      "duration": 22.383991,
+      "seconds": 1.646,
+      "peak_mib": 662
+    },
+    {
+      "operation": "index",
+      "mode": "visual",
+      "file": "AKO6M.mp4",
+      "duration": 18.645011,
+      "seconds": 4.447,
+      "peak_mib": 952
+    },
+    {
+      "operation": "index",
+      "mode": "ocr",
+      "file": "AKO6M.mp4",
+      "duration": 18.645011,
+      "seconds": 6.351,
+      "peak_mib": 628
+    },
+    {
+      "operation": "index",
+      "mode": "speech",
+      "file": "AKO6M.mp4",
+      "duration": 18.645011,
+      "seconds": 1.442,
+      "peak_mib": 800
+    },
+    {
+      "operation": "index",
+      "mode": "sound",
+      "file": "AKO6M.mp4",
+      "duration": 18.645011,
+      "seconds": 1.327,
+      "peak_mib": 663
+    },
+    {
+      "operation": "index",
+      "mode": "visual",
+      "file": "KVXJ9.mp4",
+      "duration": 31.068005,
+      "seconds": 4.09,
+      "peak_mib": 947
+    },
+    {
+      "operation": "index",
+      "mode": "ocr",
+      "file": "KVXJ9.mp4",
+      "duration": 31.068005,
+      "seconds": 4.964,
+      "peak_mib": 613
+    },
+    {
+      "operation": "index",
+      "mode": "speech",
+      "file": "KVXJ9.mp4",
+      "duration": 31.068005,
+      "seconds": 3.293,
+      "peak_mib": 811
+    },
+    {
+      "operation": "index",
+      "mode": "sound",
+      "file": "KVXJ9.mp4",
+      "duration": 31.068005,
+      "seconds": 1.831,
+      "peak_mib": 673
+    },
+    {
+      "operation": "index",
+      "mode": "visual",
+      "file": "VXJS4.mp4",
+      "duration": 30.279002,
+      "seconds": 5.494,
+      "peak_mib": 954
+    },
+    {
+      "operation": "index",
+      "mode": "ocr",
+      "file": "VXJS4.mp4",
+      "duration": 30.279002,
+      "seconds": 7.591,
+      "peak_mib": 625
+    },
+    {
+      "operation": "index",
+      "mode": "speech",
+      "file": "VXJS4.mp4",
+      "duration": 30.279002,
+      "seconds": 2.074,
+      "peak_mib": 803
+    },
+    {
+      "operation": "index",
+      "mode": "sound",
+      "file": "VXJS4.mp4",
+      "duration": 30.279002,
+      "seconds": 1.795,
+      "peak_mib": 661
+    }
+  ],
+  "baseline": {
+    "summary": {
+      "uncached": {
+        "first_s": 2.235,
+        "p50_s": 2.3655,
+        "p95_s": 2.46225,
+        "peak_mib": 984,
+        "loads": 24,
+        "load_s": 16.238882599995122,
+        "inference_s": 1.662455800033058,
+        "sql_s": 0.36190339997119736
+      },
+      "cached": {
+        "first_s": 0.101,
+        "p50_s": 0.1125,
+        "p95_s": 0.18280000000000002,
+        "peak_mib": 976,
+        "loads": 0,
+        "load_s": 0.0,
+        "inference_s": 0.0,
+        "sql_s": 0.3131868999626022
+      }
+    },
+    "rows": [
+      {
+        "query": "a person speaking",
+        "phase": "uncached",
+        "loads": 3,
+        "load_s": 1.8800332000100752,
+        "sql_s": 0.04988970000704285,
+        "seconds": 2.235,
+        "peak_mib": 982,
+        "inference_s": 0.2202936999965459,
+        "hits": [
+          [
+            "welcome.mp4",
+            64000
+          ],
+          [
+            "welcome.mp4",
+            134000
+          ],
+          [
+            "welcome.mp4",
+            80000
+          ],
+          [
+            "welcome.mp4",
+            276000
+          ],
+          [
+            "welcome.mp4",
+            244000
+          ]
+        ]
+      },
+      {
+        "query": "a bird",
+        "phase": "uncached",
+        "loads": 3,
+        "load_s": 1.9883322000096086,
+        "sql_s": 0.04350629998953082,
+        "seconds": 2.306,
+        "peak_mib": 982,
+        "inference_s": 0.19760860000678804,
+        "hits": [
+          [
+            "welcome.mp4",
+            282000
+          ],
+          [
+            "sunbird.mp4",
+            14000
+          ],
+          [
+            "welcome.mp4",
+            275330
+          ],
+          [
+            "sunbird.mp4",
+            4000
+          ],
+          [
+            "welcome.mp4",
+            54900
+          ]
+        ]
+      },
+      {
+        "query": "a doorway",
+        "phase": "uncached",
+        "loads": 3,
+        "load_s": 2.053922299979604,
+        "sql_s": 0.03556759998900816,
+        "seconds": 2.371,
+        "peak_mib": 984,
+        "inference_s": 0.19846600003074855,
+        "hits": [
+          [
+            "VXJS4.mp4",
+            4012
+          ],
+          [
+            "KVXJ9.mp4",
+            12000
+          ],
+          [
+            "AKO6M.mp4",
+            14000
+          ],
+          [
+            "welcome.mp4",
+            50000
+          ],
+          [
+            "welcome.mp4",
+            234980
+          ]
+        ]
+      },
+      {
+        "query": "a computer",
+        "phase": "uncached",
+        "loads": 3,
+        "load_s": 2.110450200008927,
+        "sql_s": 0.053665400002500974,
+        "seconds": 2.433,
+        "peak_mib": 984,
+        "inference_s": 0.20186449999164324,
+        "hits": [
+          [
+            "welcome.mp4",
+            254000
+          ],
+          [
+            "welcome.mp4",
+            242000
+          ],
+          [
+            "voice.mp4",
+            62000
+          ],
+          [
+            "voice.mp4",
+            34000
+          ],
+          [
+            "welcome.mp4",
+            214000
+          ]
+        ]
+      },
+      {
+        "query": "walking outside",
+        "phase": "uncached",
+        "loads": 3,
+        "load_s": 2.064060499993502,
+        "sql_s": 0.03642350001609884,
+        "seconds": 2.372,
+        "peak_mib": 984,
+        "inference_s": 0.1925595000211615,
+        "hits": [
+          [
+            "welcome.mp4",
+            286000
+          ],
+          [
+            "welcome.mp4",
+            228000
+          ],
+          [
+            "welcome.mp4",
+            178000
+          ],
+          [
+            "welcome.mp4",
+            184000
+          ],
+          [
+            "welcome.mp4",
+            90000
+          ]
+        ]
+      },
+      {
+        "query": "a man sitting",
+        "phase": "uncached",
+        "loads": 3,
+        "load_s": 2.010441299993545,
+        "sql_s": 0.04991409998910967,
+        "seconds": 2.345,
+        "peak_mib": 983,
+        "inference_s": 0.21245679999992717,
+        "hits": [
+          [
+            "voice.mp4",
+            18000
+          ],
+          [
+            "welcome.mp4",
+            282000
+          ],
+          [
+            "AKO6M.mp4",
+            14000
+          ],
+          [
+            "voice.mp4",
+            32000
+          ],
+          [
+            "welcome.mp4",
+            54900
+          ]
+        ]
+      },
+      {
+        "query": "typing a message",
+        "phase": "uncached",
+        "loads": 3,
+        "load_s": 1.9928768999961903,
+        "sql_s": 0.05294639998464845,
+        "seconds": 2.36,
+        "peak_mib": 975,
+        "inference_s": 0.22734930001024622,
+        "hits": [
+          [
+            "welcome.mp4",
+            286000
+          ],
+          [
+            "voice.mp4",
+            22000
+          ],
+          [
+            "VXJS4.mp4",
+            30025
+          ],
+          [
+            "welcome.mp4",
+            127190
+          ],
+          [
+            "welcome.mp4",
+            240000
+          ]
+        ]
+      },
+      {
+        "query": "someone talking",
+        "phase": "uncached",
+        "loads": 3,
+        "load_s": 2.1387660000036703,
+        "sql_s": 0.0399903999932576,
+        "seconds": 2.478,
+        "peak_mib": 976,
+        "inference_s": 0.2118573999759974,
+        "hits": [
+          [
+            "welcome.mp4",
+            136000
+          ],
+          [
+            "welcome.mp4",
+            66000
+          ],
+          [
+            "welcome.mp4",
+            80000
+          ],
+          [
+            "welcome.mp4",
+            276000
+          ],
+          [
+            "voice.mp4",
+            54000
+          ]
+        ]
+      },
+      {
+        "query": "a person speaking",
+        "phase": "cached",
+        "loads": 0,
+        "load_s": 0.0,
+        "sql_s": 0.03025240001443308,
+        "seconds": 0.101,
+        "peak_mib": 976,
+        "inference_s": 0.0,
+        "hits": [
+          [
+            "welcome.mp4",
+            64000
+          ],
+          [
+            "welcome.mp4",
+            134000
+          ],
+          [
+            "welcome.mp4",
+            80000
+          ],
+          [
+            "welcome.mp4",
+            276000
+          ],
+          [
+            "welcome.mp4",
+            244000
+          ]
+        ]
+      },
+      {
+        "query": "a bird",
+        "phase": "cached",
+        "loads": 0,
+        "load_s": 0.0,
+        "sql_s": 0.035012499982258305,
+        "seconds": 0.11,
+        "peak_mib": 976,
+        "inference_s": 0.0,
+        "hits": [
+          [
+            "welcome.mp4",
+            282000
+          ],
+          [
+            "sunbird.mp4",
+            14000
+          ],
+          [
+            "welcome.mp4",
+            275330
+          ],
+          [
+            "sunbird.mp4",
+            4000
+          ],
+          [
+            "welcome.mp4",
+            54900
+          ]
+        ]
+      },
+      {
+        "query": "a doorway",
+        "phase": "cached",
+        "loads": 0,
+        "load_s": 0.0,
+        "sql_s": 0.06355279998388141,
+        "seconds": 0.175,
+        "peak_mib": 976,
+        "inference_s": 0.0,
+        "hits": [
+          [
+            "VXJS4.mp4",
+            4012
+          ],
+          [
+            "KVXJ9.mp4",
+            12000
+          ],
+          [
+            "AKO6M.mp4",
+            14000
+          ],
+          [
+            "welcome.mp4",
+            50000
+          ],
+          [
+            "welcome.mp4",
+            234980
+          ]
+        ]
+      },
+      {
+        "query": "a computer",
+        "phase": "cached",
+        "loads": 0,
+        "load_s": 0.0,
+        "sql_s": 0.05759389998274855,
+        "seconds": 0.187,
+        "peak_mib": 976,
+        "inference_s": 0.0,
+        "hits": [
+          [
+            "welcome.mp4",
+            254000
+          ],
+          [
+            "welcome.mp4",
+            242000
+          ],
+          [
+            "voice.mp4",
+            62000
+          ],
+          [
+            "voice.mp4",
+            34000
+          ],
+          [
+            "welcome.mp4",
+            214000
+          ]
+        ]
+      },
+      {
+        "query": "walking outside",
+        "phase": "cached",
+        "loads": 0,
+        "load_s": 0.0,
+        "sql_s": 0.03394230001140386,
+        "seconds": 0.112,
+        "peak_mib": 976,
+        "inference_s": 0.0,
+        "hits": [
+          [
+            "welcome.mp4",
+            286000
+          ],
+          [
+            "welcome.mp4",
+            228000
+          ],
+          [
+            "welcome.mp4",
+            178000
+          ],
+          [
+            "welcome.mp4",
+            184000
+          ],
+          [
+            "welcome.mp4",
+            90000
+          ]
+        ]
+      },
+      {
+        "query": "a man sitting",
+        "phase": "cached",
+        "loads": 0,
+        "load_s": 0.0,
+        "sql_s": 0.027937100021517836,
+        "seconds": 0.092,
+        "peak_mib": 976,
+        "inference_s": 0.0,
+        "hits": [
+          [
+            "voice.mp4",
+            18000
+          ],
+          [
+            "welcome.mp4",
+            282000
+          ],
+          [
+            "AKO6M.mp4",
+            14000
+          ],
+          [
+            "voice.mp4",
+            32000
+          ],
+          [
+            "welcome.mp4",
+            54900
+          ]
+        ]
+      },
+      {
+        "query": "typing a message",
+        "phase": "cached",
+        "loads": 0,
+        "load_s": 0.0,
+        "sql_s": 0.03353509998123627,
+        "seconds": 0.155,
+        "peak_mib": 976,
+        "inference_s": 0.0,
+        "hits": [
+          [
+            "welcome.mp4",
+            286000
+          ],
+          [
+            "voice.mp4",
+            22000
+          ],
+          [
+            "VXJS4.mp4",
+            30025
+          ],
+          [
+            "welcome.mp4",
+            127190
+          ],
+          [
+            "welcome.mp4",
+            240000
+          ]
+        ]
+      },
+      {
+        "query": "someone talking",
+        "phase": "cached",
+        "loads": 0,
+        "load_s": 0.0,
+        "sql_s": 0.03136079998512287,
+        "seconds": 0.113,
+        "peak_mib": 976,
+        "inference_s": 0.0,
+        "hits": [
+          [
+            "welcome.mp4",
+            136000
+          ],
+          [
+            "welcome.mp4",
+            66000
+          ],
+          [
+            "welcome.mp4",
+            80000
+          ],
+          [
+            "welcome.mp4",
+            276000
+          ],
+          [
+            "voice.mp4",
+            54000
+          ]
+        ]
+      }
+    ]
+  },
+  "resident_first": {
+    "summary": {
+      "uncached": {
+        "first_s": 2.77,
+        "p50_s": 2.07,
+        "p95_s": 2.6772500000000004,
+        "peak_mib": 985,
+        "loads": 17,
+        "load_s": 14.480657299995073,
+        "inference_s": 1.332677499987767,
+        "sql_s": 0.3118748999258969
+      },
+      "cached": {
+        "first_s": 0.145,
+        "p50_s": 0.1295,
+        "p95_s": 0.14695,
+        "peak_mib": 528,
+        "loads": 0,
+        "load_s": 0.0,
+        "inference_s": 0.0,
+        "sql_s": 0.27388940000673756
+      }
+    },
+    "rows": [
+      {
+        "query": "a person speaking",
+        "phase": "uncached",
+        "loads": 3,
+        "load_s": 2.44467430000077,
+        "sql_s": 0.04918990000442136,
+        "seconds": 2.77,
+        "peak_mib": 974,
+        "inference_s": 0.20050440001068637,
+        "hits": [
+          [
+            "welcome.mp4",
+            64000
+          ],
+          [
+            "welcome.mp4",
+            134000
+          ],
+          [
+            "welcome.mp4",
+            80000
+          ],
+          [
+            "welcome.mp4",
+            276000
+          ],
+          [
+            "welcome.mp4",
+            244000
+          ]
+        ]
+      },
+      {
+        "query": "a bird",
+        "phase": "uncached",
+        "loads": 2,
+        "load_s": 1.3463318000140134,
+        "sql_s": 0.0435546999797225,
+        "seconds": 1.62,
+        "peak_mib": 975,
+        "inference_s": 0.13563119996979367,
+        "hits": [
+          [
+            "welcome.mp4",
+            282000
+          ],
+          [
+            "sunbird.mp4",
+            14000
+          ],
+          [
+            "welcome.mp4",
+            275330
+          ],
+          [
+            "sunbird.mp4",
+            4000
+          ],
+          [
+            "welcome.mp4",
+            54900
+          ]
+        ]
+      },
+      {
+        "query": "a doorway",
+        "phase": "uncached",
+        "loads": 2,
+        "load_s": 2.155517199993483,
+        "sql_s": 0.035073500010184944,
+        "seconds": 2.483,
+        "peak_mib": 985,
+        "inference_s": 0.18800419999752194,
+        "hits": [
+          [
+            "VXJS4.mp4",
+            4012
+          ],
+          [
+            "KVXJ9.mp4",
+            12000
+          ],
+          [
+            "AKO6M.mp4",
+            14000
+          ],
+          [
+            "welcome.mp4",
+            50000
+          ],
+          [
+            "welcome.mp4",
+            234980
+          ]
+        ]
+      },
+      {
+        "query": "a computer",
+        "phase": "uncached",
+        "loads": 2,
+        "load_s": 1.4581774999969639,
+        "sql_s": 0.03421169999637641,
+        "seconds": 1.723,
+        "peak_mib": 985,
+        "inference_s": 0.1508913000288885,
+        "hits": [
+          [
+            "welcome.mp4",
+            254000
+          ],
+          [
+            "welcome.mp4",
+            242000
+          ],
+          [
+            "voice.mp4",
+            62000
+          ],
+          [
+            "voice.mp4",
+            34000
+          ],
+          [
+            "welcome.mp4",
+            214000
+          ]
+        ]
+      },
+      {
+        "query": "walking outside",
+        "phase": "uncached",
+        "loads": 2,
+        "load_s": 2.2005697000131477,
+        "sql_s": 0.03855129997828044,
+        "seconds": 2.505,
+        "peak_mib": 953,
+        "inference_s": 0.19737529997655656,
+        "hits": [
+          [
+            "welcome.mp4",
+            286000
+          ],
+          [
+            "welcome.mp4",
+            228000
+          ],
+          [
+            "welcome.mp4",
+            178000
+          ],
+          [
+            "welcome.mp4",
+            184000
+          ],
+          [
+            "welcome.mp4",
+            90000
+          ]
+        ]
+      },
+      {
+        "query": "a man sitting",
+        "phase": "uncached",
+        "loads": 2,
+        "load_s": 1.4541023000056157,
+        "sql_s": 0.03664159998879768,
+        "seconds": 1.721,
+        "peak_mib": 976,
+        "inference_s": 0.13856490000034682,
+        "hits": [
+          [
+            "voice.mp4",
+            18000
+          ],
+          [
+            "welcome.mp4",
+            282000
+          ],
+          [
+            "AKO6M.mp4",
+            14000
+          ],
+          [
+            "voice.mp4",
+            32000
+          ],
+          [
+            "welcome.mp4",
+            54900
+          ]
+        ]
+      },
+      {
+        "query": "typing a message",
+        "phase": "uncached",
+        "loads": 2,
+        "load_s": 2.0689094999834197,
+        "sql_s": 0.03808249997382518,
+        "seconds": 2.417,
+        "peak_mib": 976,
+        "inference_s": 0.1928468999976758,
+        "hits": [
+          [
+            "welcome.mp4",
+            286000
+          ],
+          [
+            "voice.mp4",
+            22000
+          ],
+          [
+            "VXJS4.mp4",
+            30025
+          ],
+          [
+            "welcome.mp4",
+            127190
+          ],
+          [
+            "welcome.mp4",
+            240000
+          ]
+        ]
+      },
+      {
+        "query": "someone talking",
+        "phase": "uncached",
+        "loads": 2,
+        "load_s": 1.35237499998766,
+        "sql_s": 0.036569699994288385,
+        "seconds": 1.595,
+        "peak_mib": 976,
+        "inference_s": 0.12885930000629742,
+        "hits": [
+          [
+            "welcome.mp4",
+            136000
+          ],
+          [
+            "welcome.mp4",
+            66000
+          ],
+          [
+            "welcome.mp4",
+            80000
+          ],
+          [
+            "welcome.mp4",
+            276000
+          ],
+          [
+            "voice.mp4",
+            54000
+          ]
+        ]
+      },
+      {
+        "query": "a person speaking",
+        "phase": "cached",
+        "loads": 0,
+        "load_s": 0.0,
+        "sql_s": 0.04482040001312271,
+        "seconds": 0.145,
+        "peak_mib": 528,
+        "inference_s": 0.0,
+        "hits": [
+          [
+            "welcome.mp4",
+            64000
+          ],
+          [
+            "welcome.mp4",
+            134000
+          ],
+          [
+            "welcome.mp4",
+            80000
+          ],
+          [
+            "welcome.mp4",
+            276000
+          ],
+          [
+            "welcome.mp4",
+            244000
+          ]
+        ]
+      },
+      {
+        "query": "a bird",
+        "phase": "cached",
+        "loads": 0,
+        "load_s": 0.0,
+        "sql_s": 0.036805199997616,
+        "seconds": 0.142,
+        "peak_mib": 528,
+        "inference_s": 0.0,
+        "hits": [
+          [
+            "welcome.mp4",
+            282000
+          ],
+          [
+            "sunbird.mp4",
+            14000
+          ],
+          [
+            "welcome.mp4",
+            275330
+          ],
+          [
+            "sunbird.mp4",
+            4000
+          ],
+          [
+            "welcome.mp4",
+            54900
+          ]
+        ]
+      },
+      {
+        "query": "a doorway",
+        "phase": "cached",
+        "loads": 0,
+        "load_s": 0.0,
+        "sql_s": 0.0449015999911353,
+        "seconds": 0.127,
+        "peak_mib": 528,
+        "inference_s": 0.0,
+        "hits": [
+          [
+            "VXJS4.mp4",
+            4012
+          ],
+          [
+            "KVXJ9.mp4",
+            12000
+          ],
+          [
+            "AKO6M.mp4",
+            14000
+          ],
+          [
+            "welcome.mp4",
+            50000
+          ],
+          [
+            "welcome.mp4",
+            234980
+          ]
+        ]
+      },
+      {
+        "query": "a computer",
+        "phase": "cached",
+        "loads": 0,
+        "load_s": 0.0,
+        "sql_s": 0.030017199998837896,
+        "seconds": 0.113,
+        "peak_mib": 528,
+        "inference_s": 0.0,
+        "hits": [
+          [
+            "welcome.mp4",
+            254000
+          ],
+          [
+            "welcome.mp4",
+            242000
+          ],
+          [
+            "voice.mp4",
+            62000
+          ],
+          [
+            "voice.mp4",
+            34000
+          ],
+          [
+            "welcome.mp4",
+            214000
+          ]
+        ]
+      },
+      {
+        "query": "walking outside",
+        "phase": "cached",
+        "loads": 0,
+        "load_s": 0.0,
+        "sql_s": 0.027715199976228178,
+        "seconds": 0.108,
+        "peak_mib": 528,
+        "inference_s": 0.0,
+        "hits": [
+          [
+            "welcome.mp4",
+            286000
+          ],
+          [
+            "welcome.mp4",
+            228000
+          ],
+          [
+            "welcome.mp4",
+            178000
+          ],
+          [
+            "welcome.mp4",
+            184000
+          ],
+          [
+            "welcome.mp4",
+            90000
+          ]
+        ]
+      },
+      {
+        "query": "a man sitting",
+        "phase": "cached",
+        "loads": 0,
+        "load_s": 0.0,
+        "sql_s": 0.028304200008278713,
+        "seconds": 0.094,
+        "peak_mib": 528,
+        "inference_s": 0.0,
+        "hits": [
+          [
+            "voice.mp4",
+            18000
+          ],
+          [
+            "welcome.mp4",
+            282000
+          ],
+          [
+            "AKO6M.mp4",
+            14000
+          ],
+          [
+            "voice.mp4",
+            32000
+          ],
+          [
+            "welcome.mp4",
+            54900
+          ]
+        ]
+      },
+      {
+        "query": "typing a message",
+        "phase": "cached",
+        "loads": 0,
+        "load_s": 0.0,
+        "sql_s": 0.03442170000926126,
+        "seconds": 0.148,
+        "peak_mib": 528,
+        "inference_s": 0.0,
+        "hits": [
+          [
+            "welcome.mp4",
+            286000
+          ],
+          [
+            "voice.mp4",
+            22000
+          ],
+          [
+            "VXJS4.mp4",
+            30025
+          ],
+          [
+            "welcome.mp4",
+            127190
+          ],
+          [
+            "welcome.mp4",
+            240000
+          ]
+        ]
+      },
+      {
+        "query": "someone talking",
+        "phase": "cached",
+        "loads": 0,
+        "load_s": 0.0,
+        "sql_s": 0.02690390001225751,
+        "seconds": 0.132,
+        "peak_mib": 528,
+        "inference_s": 0.0,
+        "hits": [
+          [
+            "welcome.mp4",
+            136000
+          ],
+          [
+            "welcome.mp4",
+            66000
+          ],
+          [
+            "welcome.mp4",
+            80000
+          ],
+          [
+            "welcome.mp4",
+            276000
+          ],
+          [
+            "voice.mp4",
+            54000
+          ]
+        ]
+      }
+    ]
+  }
+}

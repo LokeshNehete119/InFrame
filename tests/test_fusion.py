@@ -93,3 +93,16 @@ def test_release_ranker_is_disjoint_from_reference_test():
     counts = artifact["training_counts"]
     assert min(counts["positive"],counts["negative"],counts["queries"]) >= 20
     assert any(ranker.coef)
+
+
+def test_candidates_visit_resident_model_first_and_keep_public_order(monkeypatch):
+    from types import SimpleNamespace
+    from backend import retrieval
+    calls = []
+    def search(encoder, query, depth, mode, video_ids=None):
+        calls.append(mode)
+        return [mode]
+    monkeypatch.setattr(retrieval, "search", search)
+    rows = retrieval.candidates(SimpleNamespace(kind="sound"), "waves", 5, {"visual":1,"speech":1,"sound":1,"ocr":0})
+    assert calls == ["sound","visual","speech"]
+    assert list(rows) == ["visual","speech","sound"]

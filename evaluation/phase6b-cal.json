@@ -1,0 +1,331 @@
+{
+  "speech": [
+    {
+      "query": "talking can be simpler than writing",
+      "semantic": {
+        "top": "Sometimes it's just easier to speak.",
+        "ranking": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "localized": 1
+        },
+        "gated": {
+          "recall": 0.0,
+          "mrr": 0.0,
+          "localized": 0
+        }
+      },
+      "hybrid": {
+        "top": "Web Accessibility Perspectives. Voice Recognition. Imagine if you could only communicate with your family by writing.",
+        "ranking": {
+          "recall": 1.0,
+          "mrr": 0.5,
+          "localized": 0
+        },
+        "gated": {
+          "recall": 0.0,
+          "mrr": 0.0,
+          "localized": 0
+        }
+      }
+    },
+    {
+      "query": "using handwriting to talk to relatives",
+      "semantic": {
+        "top": "Web Accessibility Perspectives. Voice Recognition. Imagine if you could only communicate with your family by writing.",
+        "ranking": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "localized": 0
+        },
+        "gated": {
+          "recall": 0.0,
+          "mrr": 0.0,
+          "localized": 0
+        }
+      },
+      "hybrid": {
+        "top": "Web Accessibility Perspectives. Voice Recognition. Imagine if you could only communicate with your family by writing.",
+        "ranking": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "localized": 0
+        },
+        "gated": {
+          "recall": 0.0,
+          "mrr": 0.0,
+          "localized": 0
+        }
+      }
+    },
+    {
+      "query": "compose a message for Jack",
+      "semantic": {
+        "top": "Send email to Jack Hardy",
+        "ranking": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "localized": 1
+        },
+        "gated": {
+          "recall": 0.0,
+          "mrr": 0.0,
+          "localized": 0
+        }
+      },
+      "hybrid": {
+        "top": "Send email to Jack Hardy",
+        "ranking": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "localized": 1
+        },
+        "gated": {
+          "recall": 0.0,
+          "mrr": 0.0,
+          "localized": 0
+        }
+      }
+    },
+    {
+      "query": "giving directions through a navigation application",
+      "semantic": {
+        "top": "or controlling your navigation app.",
+        "ranking": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "localized": 1
+        },
+        "gated": {
+          "recall": 0.0,
+          "mrr": 0.0,
+          "localized": 0
+        }
+      },
+      "hybrid": {
+        "top": "or controlling your navigation app.",
+        "ranking": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "localized": 1
+        },
+        "gated": {
+          "recall": 0.0,
+          "mrr": 0.0,
+          "localized": 0
+        }
+      }
+    },
+    {
+      "query": "submit the purchase",
+      "semantic": {
+        "top": "Send email to Jack Hardy",
+        "ranking": {
+          "recall": 0.0,
+          "mrr": 0.0,
+          "localized": 0
+        },
+        "gated": {
+          "recall": 0.0,
+          "mrr": 0.0,
+          "localized": 0
+        }
+      },
+      "hybrid": {
+        "top": "Send email to Jack Hardy",
+        "ranking": {
+          "recall": 0.0,
+          "mrr": 0.0,
+          "localized": 0
+        },
+        "gated": {
+          "recall": 0.0,
+          "mrr": 0.0,
+          "localized": 0
+        }
+      }
+    },
+    {
+      "query": "delete the message from Jack",
+      "semantic": {
+        "top": "Send email to Jack Hardy",
+        "ranking": {
+          "false_return": 1
+        },
+        "gated": {
+          "false_return": 0
+        }
+      },
+      "hybrid": {
+        "top": "Send email to Jack Hardy",
+        "ranking": {
+          "false_return": 1
+        },
+        "gated": {
+          "false_return": 0
+        }
+      }
+    },
+    {
+      "query": "printing handwritten letters on a computer",
+      "semantic": {
+        "top": "People with physical disabilities rely on voice recognition to use the computer.",
+        "ranking": {
+          "false_return": 1
+        },
+        "gated": {
+          "false_return": 0
+        }
+      },
+      "hybrid": {
+        "top": "People with physical disabilities rely on voice recognition to use the computer.",
+        "ranking": {
+          "false_return": 1
+        },
+        "gated": {
+          "false_return": 0
+        }
+      }
+    },
+    {
+      "query": "where to buy airline tickets",
+      "semantic": {
+        "top": "Send email to Jack Hardy",
+        "ranking": {
+          "false_return": 1
+        },
+        "gated": {
+          "false_return": 0
+        }
+      },
+      "hybrid": {
+        "top": "Send email to Jack Hardy",
+        "ranking": {
+          "false_return": 1
+        },
+        "gated": {
+          "false_return": 0
+        }
+      }
+    }
+  ],
+  "repeat": [
+    {
+      "query": "ocr:\"Voice Recognition\" BEFORE ocr:\"Voice Recognition\"",
+      "video": "voice.mp4",
+      "spans": [],
+      "baseline": {
+        "stamps": [],
+        "correct": true
+      },
+      "distinct": {
+        "stamps": [],
+        "correct": true
+      }
+    }
+  ],
+  "empty_qa": {
+    "eager": {
+      "seconds": 1.766822499994305,
+      "encodings": 1
+    },
+    "text_first": {
+      "seconds": 0.13301879999926314,
+      "encodings": 0
+    }
+  },
+  "asr": {
+    "1": [
+      [
+        20,
+        "Web Accessibility Perspectives. Voice Recognition. Imagine if you could only communicate with your family by writing."
+      ],
+      [
+        9020,
+        "Sometimes it's just easier to speak."
+      ],
+      [
+        13020,
+        "One of the advances of technology is voice recognition. Whether it's searching the web,"
+      ],
+      [
+        18020,
+        "19th century architecture, dictating emails,"
+      ],
+      [
+        21020,
+        "Send email to Jack Hardy"
+      ],
+      [
+        25020,
+        "or controlling your navigation app."
+      ],
+      [
+        30000,
+        "People with physical disabilities rely on voice recognition to use the computer."
+      ],
+      [
+        34000,
+        "But for that to happen, websites and apps need to be properly coded."
+      ],
+      [
+        39000,
+        "Go!"
+      ],
+      [
+        41000,
+        "Cancer?"
+      ],
+      [
+        42000,
+        "Voice recognition can help lots of other people with temporary limitations too, like an injured arm."
+      ],
+      [
+        48000,
+        "It can also prevent injuries becoming worse, like RSI, repetitive"
+      ]
+    ],
+    "5": [
+      [
+        20,
+        "Web accessibility perspectives. Voice recognition. Imagine if you could only communicate with your family by writing."
+      ],
+      [
+        9020,
+        "Sometimes it's just easier to speak."
+      ],
+      [
+        13020,
+        "One of the advances of technology is voice recognition. Whether it's searching the web."
+      ],
+      [
+        18020,
+        "19th century architecture. Dictating emails."
+      ],
+      [
+        21020,
+        "Send email to Jack Hardy."
+      ],
+      [
+        25020,
+        "or controlling your navigation app."
+      ],
+      [
+        30000,
+        "Most people with physical disabilities rely on voice recognition to use the computer."
+      ],
+      [
+        35000,
+        "But for that to happen, websites and apps need to be properly coded."
+      ],
+      [
+        42000,
+        "Voice recognition can help lots of other people with temporary limitations too, like an injured arm."
+      ],
+      [
+        49000,
+        "also prevent injuries becoming worse, like RSI, repetitive"
+      ]
+    ]
+  }
+}

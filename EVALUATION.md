@@ -301,3 +301,72 @@ $env:INFRAME_EVAL_MEDIA = (Resolve-Path .cache).Path
 .\.venv\Scripts\python -m pytest -q
 ```
 A final offline replay from the rebuilt fixtures matched the full recorded report, including calibration, held-out predictions, secondary QA judgments and clip hashes.
+
+## Phase 6B quality and performance
+
+The development split uses the Phase 6A calibration recordings. The new validation recordings are W3C WAI's *Keyboard Compatibility* and Charades-STA E6DLK from the pinned research corpus. The film's published caption intervals define the speech references. Review of the source frames established where the title, end card and seated person appear. These are benchmark-author judgments without independent human ratings. W3C's two different source films share a series and title design. The old VOA held-out lesson is used solely to trace the two reported QA failures. Performance uses a separate workload and makes no relevance judgments. [W3C film and credits](https://www.w3.org/WAI/perspective-videos/keyboard/) · [Publisher captions](https://www.w3.org/WAI/wai-videos/perspectives/en/perspectives_keyboard.en.vtt) · [Charades-STA reference](https://huggingface.co/datasets/jwnt4/charades-sta-test/blob/64f4545c5c6d15e0983ca50d7af0ec3282b79e33/charades_sta_test.txt)
+
+Use the Phase 6A Windows environment, fixtures, model weights and local services. From the repository root, the following commands reproduce the experiments. The profile runner rebuilds seven disposable video indexes. Run one experiment at a time.
+
+```powershell
+docker compose up -d --wait db
+Remove-Item Env:HF_HUB_OFFLINE -ErrorAction SilentlyContinue
+.\.venv\Scripts\python -m evaluation.phase6b_prepare
+$env:HF_HUB_OFFLINE = '1'
+.\.venv\Scripts\python -m evaluation.phase6b_ocr cal
+.\.venv\Scripts\python -m evaluation.phase6b_ocr fresh
+.\.venv\Scripts\python -m evaluation.phase6b_quality cal
+.\.venv\Scripts\python -m evaluation.phase6b_quality fresh
+.\.venv\Scripts\python -m evaluation.phase6b_quality diagnosis
+.\.venv\Scripts\python -m evaluation.phase6b_perf
+.\.venv\Scripts\python -m evaluation.phase6b_scale
+```
+
+### OCR and decoding
+
+Each OCR split has four positive phrase/frame judgments and two absent controls, all at 240 lines. Calibration exact phrase hits were 0/4 with sparse-text recognition, 1/4 with 2× Lanczos upscaling, and 2/4 with upscaling and grayscale autocontrast. Switching the latter to single-block recognition also gave 2/4. All four methods rejected both absent controls. The selected contrast variant and the baseline each recovered 3/4 fresh positives and rejected 2/2 absent controls. Production keeps sparse-text recognition on the original sample. Repeated frames of the same titles limit generalization. [Recognized strings and timings](evaluation/phase6b-ocr.json)
+
+On the 300.37-second VOA original, decoding both frame sizes in one pass took 1.19 s versus 2.23 s separately, including pixel hashing. The independent checks produced identical pixel hashes. This low-resolution source already fits both size limits. The saving was 1.04 s on the longest file. Visual and OCR jobs retain independent retry cursors and error states. Shipping the prototype would require combining jobs or caching larger samples between them.
+
+### Search and indexing performance
+
+Seven real files totaling 488.45 media seconds, with a maximum of 300.37 s, took 198.89 s in the measured indexing stages, or **2.46 media seconds per wall second**. CLIP indexing took 59.15 s, OCR 81.77 s, speech 38.75 s and CLAP 19.22 s. Peak sampled process-tree RSS during indexing was 954 MiB. These stages use the same indexing implementation before and after. Times include each stage's model startup, computation, decoding and writes. They exclude schema creation and fixture copying.
+
+| Seven-video search | Previous order | Resident model first |
+| --- | ---: | ---: |
+| First query, empty encoder and vector cache | 2.235 s | 2.770 s |
+| Eight distinct queries, p50 / p95 | 2.366 / 2.462 s | 2.070 / 2.677 s |
+| Same eight queries repeated, p50 / p95 | .113 / .183 s | .130 / .147 s |
+| Model loads / total loading time, distinct queries | 24 / 16.24 s | 17 / 14.48 s |
+| Text inference excluding loading, distinct queries | 1.66 s | 1.33 s |
+| Database execute time, distinct queries | .36 s | .31 s |
+| Peak process-tree RSS, distinct / repeated | 984 / 976 MiB | 985 / 528 MiB |
+
+The optimized order reduced model loads by seven and median distinct-query latency by 12.5%. The top five video IDs (represented in the report by unique filenames) and timestamps matched on every query. First-query time and distinct-query p95 increased in this run. Eight timing observations per condition are inadequate to characterize tail latency reliably. Both implementations avoided inference on the repeated queries. Model loading includes disposal of the previous model. SQL timing measures execute calls, excluding connection setup, Python row handling and fusion. The process already indexed the corpus, so OS caches can be warm. RSS includes the Python process and children, sampled at 50 ms, and excludes the PostgreSQL container. [Per-query and per-stage measurements](evaluation/phase6b-performance.json)
+
+### Speech, QA and transcription
+
+The speech prototype builds an independent English stop-word-filtered TF-IDF list across all available transcript segments, then fuses its nonzero ranks with semantic ranks using equal-weight RRF (k=60). Its optional lexical gate admits segments containing all of at least two substantive query terms. The primary MRR@5 fell from .800 to .700 on five calibration paraphrases, and from .625 to .438 on four fresh paraphrases. Recall@5 was .800 on calibration and .625 on fresh footage for both methods. Neither variant recovered a gated top-one positive on either split. Both rejected all three calibration and two fresh absent queries at the gate. The prototype would add computation without demonstrating a paraphrase benefit. Production retains semantic and exact-phrase speech modes. [Calibration results](evaluation/phase6b-cal.json) · [Fresh results](evaluation/phase6b-fresh.json)
+
+| Previous held-out question | Stored and retrieved evidence | Extraction | Support decision |
+| --- | --- | --- | --- |
+| Man's name | The first retrieved transcript segment, starting at 35.42 s, includes Pete's introduction. Whisper merged both speakers into one segment. | Selected a verbatim introduction containing Pete. | Rejected the quote. The observed failure occurred at verification. This trace cannot determine the verifier's internal reason. |
+| Lesson title | Samples at 22–28 s include fragments such as “Wel.” The complete target word “Welcome” is missing at the title interval. The retrieved OCR excerpt contains “English” and “Lesson 1.” | Proposed “English,” which does not answer the question. | Correctly rejected the wrong word. The upstream OCR miss left retrieval without the required evidence. |
+
+On the fresh keyboard film, the selector retrieved and quoted the sentence identifying a keyboard as the navigation method. Verification rejected it. The verifier also rejected an unrelated compatibility quote for the unsupported brand question. We preserved the citation and verification rules. With a silent calibration clip and no matching OCR terms, checking for text before requesting contextual vectors reduced one cold QA retrieval probe from 1.767 s and one encoding to .133 s and zero encodings, with the same empty evidence. This timing covers retrieval only. [Held-out fault traces](evaluation/phase6b-diagnosis.json)
+
+Beam widths one and five both transcribed the reference surname Harding as Hardy on the calibration film. The wider beam omitted a short utterance for which the default decoder produced “Cancer?” instead of the publisher's “Cancel?” On the fresh film both widths recovered the core keyboard-navigation statement. Width five split more utterances and rendered “some” correctly where width one wrote “Sum.” These probes do not estimate corpus-wide word error rate, and neither supports an automatic name correction. The default decoder and existing transcript rows are preserved.
+
+### Repeated occurrences
+
+Three new source-scoped queries ran through the production candidate fetch and graph solver. In the previous version the same sustained end card counted twice at 40 and 42 s, and the same seated activity counted twice at 6.006 and 8.008 s. The occurrence-aware transitions rejected both. The planned positive query for “Compatibility” had an incorrect reference. Full-resolution review shows the end card actually spells it “Compatability.” Both systems correctly returned no repeated literal, and this case is excluded from the primary denominator. Across the two valid prespecified absent queries, false returns fell from 2/2 to 0/2. The primary set has no valid positive recall denominator. A separately reported, post-review query for the literal “Keyboard” returned both genuine occurrences at 4 and 38 s under both solvers. On calibration, neither version returned a false path for the single opening title. A regression test checks that a valid bounded path can still select boundary frames from two distinct runs. The small validation set gives evidence for suppressing duplicate returns only. [Query-level paths and windows](evaluation/phase6b-fresh.json)
+
+### Library scale and process startup
+
+A separate database stress run copied one genuinely indexed 53-second recording to 100 distinct video IDs inside a disposable schema. All copies used identical vectors and text. This isolates row-count effects from additional encoding work. At 100 IDs the tables contained 2,700 visual frames, 1,200 speech segments, 600 sound windows and 2,500 OCR rows. Across 20 repeated searches with cached query vectors, median / p95 latency rose from **110 / 127 ms** at one video to **134 / 163 ms** at 100. The separate seven-file profile above measures natural content diversity and longer media. The replica experiment establishes neither relevance nor performance on 100 unique long recordings.
+
+On the 100-ID schema, a fresh Python process took 14.21 s with the baseline and 13.74 s with resident-first ordering, including imports and the first unified search. From encoder creation to result the times were 9.33 and 9.00 s. Each strategy had one process-cold observation, with previously accessed model files and database pages. Both began without a resident neural model, so the difference does not establish a startup improvement. [Scale timings and row counts](evaluation/phase6b-scale.json)
+
+### Verification
+
+The full Windows regression suite with real media, PostgreSQL, CPU retrieval and local Ollama enabled passed **64 tests in 99.32 s**, with zero failures, zero skips and one Starlette deprecation warning. Use the Phase 6A regression command above. The six production library table fingerprints matched before and after Phase 6B. RRF remains the default and SmolVLM remains evaluation-only.

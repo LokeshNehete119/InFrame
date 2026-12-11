@@ -75,3 +75,13 @@ def test_known_repeated_sequence_multiple_paths():
     assert [path for _,path in solve(layers,links,5,0)[0]] == [(0,1,2)]
     assert len(solve(layers[:2],links[:1],5,0)[0]) == 2
     assert solve([[node(1000)],[node(0)]],[Link("BEFORE",None)],3,0)[0] == []
+
+
+def test_repeat_uses_distinct_occurrences_and_preserves_boundary_frames(monkeypatch):
+    from backend import temporal
+    rows = [node(ms) for ms in (0, 2000, 6000, 12000, 14000)]
+    monkeypatch.setattr(temporal, "event_hits", lambda *args: rows)
+    result = temporal.sequence_search(None, 'visual:"bus" BEFORE WITHIN 6 SECONDS visual:"bus"', 5, 50, .01)
+    assert [[e["timestamp_ms"] for e in path["events"]] for path in result["matches"]] == [[6000,12000]]
+    different = temporal.sequence_search(None, 'visual:"bus" BEFORE visual:"passenger"', 1, 50, .01)
+    assert different["matches"][0]["events"][1]["timestamp_ms"] == 2000

@@ -1,0 +1,717 @@
+{
+  "speech": [
+    {
+      "query": "using a keyboard to move around a website",
+      "semantic": {
+        "top": "Websites and apps need to be operable by keyboard.",
+        "ranking": {
+          "recall": 1.0,
+          "mrr": 0.5,
+          "localized": 0
+        },
+        "gated": {
+          "recall": 0.0,
+          "mrr": 0.0,
+          "localized": 0
+        }
+      },
+      "hybrid": {
+        "top": "Websites and apps need to be operable by keyboard.",
+        "ranking": {
+          "recall": 1.0,
+          "mrr": 0.25,
+          "localized": 0
+        },
+        "gated": {
+          "recall": 0.0,
+          "mrr": 0.0,
+          "localized": 0
+        }
+      }
+    },
+    {
+      "query": "short term problems moving",
+      "semantic": {
+        "top": "Whether it's temporarily limited mobility, a permanent physical disability, or simply a broken mouse, the result is the same.",
+        "ranking": {
+          "recall": 0.0,
+          "mrr": 0.0,
+          "localized": 0
+        },
+        "gated": {
+          "recall": 0.0,
+          "mrr": 0.0,
+          "localized": 0
+        }
+      },
+      "hybrid": {
+        "top": "Whether it's temporarily limited mobility, a permanent physical disability, or simply a broken mouse, the result is the same.",
+        "ranking": {
+          "recall": 0.0,
+          "mrr": 0.0,
+          "localized": 0
+        },
+        "gated": {
+          "recall": 0.0,
+          "mrr": 0.0,
+          "localized": 0
+        }
+      }
+    },
+    {
+      "query": "a mouse that has stopped working",
+      "semantic": {
+        "top": "Not being able to use your computer because your mouse doesn't work is frustrating.",
+        "ranking": {
+          "recall": 0.5,
+          "mrr": 1.0,
+          "localized": 1
+        },
+        "gated": {
+          "recall": 0.0,
+          "mrr": 0.0,
+          "localized": 0
+        }
+      },
+      "hybrid": {
+        "top": "Not being able to use your computer because your mouse doesn't work is frustrating.",
+        "ranking": {
+          "recall": 0.5,
+          "mrr": 1.0,
+          "localized": 1
+        },
+        "gated": {
+          "recall": 0.0,
+          "mrr": 0.0,
+          "localized": 0
+        }
+      }
+    },
+    {
+      "query": "software must work using keys",
+      "semantic": {
+        "top": "Websites and apps need to be operable by keyboard.",
+        "ranking": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "localized": 1
+        },
+        "gated": {
+          "recall": 0.0,
+          "mrr": 0.0,
+          "localized": 0
+        }
+      },
+      "hybrid": {
+        "top": "Not being able to use your computer because your mouse doesn't work is frustrating.",
+        "ranking": {
+          "recall": 1.0,
+          "mrr": 0.5,
+          "localized": 0
+        },
+        "gated": {
+          "recall": 0.0,
+          "mrr": 0.0,
+          "localized": 0
+        }
+      }
+    },
+    {
+      "query": "repairing a wireless keyboard",
+      "semantic": {
+        "top": "For more information on keyboard compatibility.",
+        "ranking": {
+          "false_return": 1
+        },
+        "gated": {
+          "false_return": 0
+        }
+      },
+      "hybrid": {
+        "top": "For more information on keyboard compatibility.",
+        "ranking": {
+          "false_return": 1
+        },
+        "gated": {
+          "false_return": 0
+        }
+      }
+    },
+    {
+      "query": "where can I buy a mouse",
+      "semantic": {
+        "top": "Not being able to use your computer because your mouse doesn't work is frustrating.",
+        "ranking": {
+          "false_return": 1
+        },
+        "gated": {
+          "false_return": 0
+        }
+      },
+      "hybrid": {
+        "top": "Not being able to use your computer because your mouse doesn't work is frustrating.",
+        "ranking": {
+          "false_return": 1
+        },
+        "gated": {
+          "false_return": 0
+        }
+      }
+    }
+  ],
+  "repeat": [
+    {
+      "query": "ocr:\"Compatibility\" BEFORE ocr:\"Compatibility\"",
+      "video": "keyboard.mp4",
+      "spans": [],
+      "baseline": {
+        "stamps": [],
+        "correct": true
+      },
+      "distinct": {
+        "stamps": [],
+        "correct": true
+      },
+      "annotation_review": "Excluded from primary metrics. Original reference expected two occurrences. Full-resolution review shows Compatibility on the title and Compatability on the end card."
+    },
+    {
+      "query": "ocr:\"Keyboard\" BEFORE ocr:\"Keyboard\"",
+      "video": "keyboard.mp4",
+      "spans": [
+        [
+          1000,
+          5000
+        ],
+        [
+          37000,
+          48000
+        ]
+      ],
+      "baseline": {
+        "stamps": [
+          4000,
+          38000
+        ],
+        "correct": true
+      },
+      "distinct": {
+        "stamps": [
+          4000,
+          38000
+        ],
+        "correct": true
+      },
+      "annotation_review": "Supplementary post-review literal present on both cards. Excluded from primary metrics."
+    },
+    {
+      "query": "ocr:\"for tips and information\" BEFORE ocr:\"for tips and information\"",
+      "video": "keyboard.mp4",
+      "spans": [],
+      "baseline": {
+        "stamps": [
+          40000,
+          42000
+        ],
+        "correct": false
+      },
+      "distinct": {
+        "stamps": [],
+        "correct": true
+      }
+    },
+    {
+      "query": "visual:\"a person sitting in a chair\" BEFORE visual:\"a person sitting in a chair\"",
+      "video": "E6DLK.mp4",
+      "spans": [],
+      "baseline": {
+        "stamps": [
+          6006,
+          8008
+        ],
+        "correct": false
+      },
+      "distinct": {
+        "stamps": [],
+        "correct": true
+      }
+    }
+  ],
+  "qa": [
+    {
+      "question": "What do many people use to navigate websites?",
+      "stored": {
+        "speech": [
+          {
+            "timestamp_ms": 0,
+            "evidence": "Web accessibility perspectives, keyboard compatibility."
+          },
+          {
+            "timestamp_ms": 5000,
+            "evidence": "Not being able to use your computer because your mouse doesn't work is frustrating."
+          },
+          {
+            "timestamp_ms": 10000,
+            "evidence": "Many people use only the keyboard to navigate websites, either through preference or circumstance."
+          },
+          {
+            "timestamp_ms": 17000,
+            "evidence": "Whether it's temporarily limited mobility, a permanent physical disability, or simply a broken mouse, the result is the same."
+          },
+          {
+            "timestamp_ms": 26000,
+            "evidence": "Websites and apps need to be operable by keyboard."
+          },
+          {
+            "timestamp_ms": 31680,
+            "evidence": "Web Accessibility, Essential for Sum, Useful for All."
+          },
+          {
+            "timestamp_ms": 37680,
+            "evidence": "Visit w3.org slash wai slash perspectives."
+          },
+          {
+            "timestamp_ms": 43680,
+            "evidence": "For more information on keyboard compatibility."
+          }
+        ],
+        "ocr": [
+          {
+            "timestamp_ms": 0,
+            "evidence": "nm"
+          },
+          {
+            "timestamp_ms": 2000,
+            "evidence": "Web Accessibility Perspectives oopattbility"
+          },
+          {
+            "timestamp_ms": 4000,
+            "evidence": "Keyboard Compatibility"
+          },
+          {
+            "timestamp_ms": 6000,
+            "evidence": "ey | \u2014 | iit he | \u2014"
+          },
+          {
+            "timestamp_ms": 12000,
+            "evidence": "= | ut Zs - \u2018oo a --4 \u2014 \u2014 ="
+          },
+          {
+            "timestamp_ms": 14000,
+            "evidence": "+2 | sat \u00a5 Vf Hoe ley eh. AF = \u2014 \u2014)"
+          },
+          {
+            "timestamp_ms": 16000,
+            "evidence": "g 4) ff e* * \u2014 | ay Wy AN \u2014_"
+          },
+          {
+            "timestamp_ms": 18000,
+            "evidence": "aS - << - NS ~ \u2014\u2014< PO <a> Ss a YD Pa ~ > oS SS > SP"
+          },
+          {
+            "timestamp_ms": 20000,
+            "evidence": "* ee Ce Ne Y \u2014 W \u2014 \u2014\u2014s _ \u2014_ ."
+          },
+          {
+            "timestamp_ms": 22000,
+            "evidence": "a hie, y aN YY, / \u2018i \u2014\u2014 yl aa \u2014\u2014\u2014\u2014 q | io eo"
+          },
+          {
+            "timestamp_ms": 24000,
+            "evidence": "$44 may see!) \u00bb OF iF ttre att ites UP a 14 NEY S TEES 7 Lif S\u20ac your Ouse to cli turn iN _fetum | Ck ong date jn the cay, \u20acnd, vung ung UOT ea TS (Requireg %) From + Passworg London To Depart \u00ab Hawaii Passeng, ie) Return \u00b0\u00b0"
+          },
+          {
+            "timestamp_ms": 26000,
+            "evidence": "met? fi ene {ae Min Bo Vee, a iF S a => Hi / i we! <4 Use your MOuse to cli al turn Ck o ad, Ltstum | ate jn the Caleng \u2014\u2014 Wurng UC ea MWgiig (Requireg 9) From * P8ssworg London To* Depart oi Hawaii * Passeng gers Return \u00ab"
+          },
+          {
+            "timestamp_ms": 28000,
+            "evidence": "~ eb, i 4y / i a"
+          },
+          {
+            "timestamp_ms": 30000,
+            "evidence": "mN YY, /: 4y \u2014 ie a\u201d a>"
+          },
+          {
+            "timestamp_ms": 34000,
+            "evidence": "Policy Type a, lon \u2018Mo \u00a9 pp9 ate Of Claim J MM) D/ yyy, = April \u2014 10 \"8 4"
+          },
+          {
+            "timestamp_ms": 36000,
+            "evidence": "gl"
+          },
+          {
+            "timestamp_ms": 38000,
+            "evidence": "w3.org/WAI/perspectives Keyboard Compatability ala} Web Accessibility| | S_jnitiative| Beihang)"
+          },
+          {
+            "timestamp_ms": 40000,
+            "evidence": "Visit w3.org/WAI/perspectives for tips and information Keyboard Compatability Copyright\u00ae 2016 W3C\u00ae (MIT, ERCIM, Keio, Beihang)"
+          },
+          {
+            "timestamp_ms": 42000,
+            "evidence": "Visit w3.org/WAI/perspectives for tips and information Keyboard Compatability 1 Copyright\u00ae 2016 W3C\u00ae (MIT, ERCIM, Keio, Beihang)"
+          },
+          {
+            "timestamp_ms": 44000,
+            "evidence": "Visit w3.org/WAI/perspectives for tips and information Keyboard Compatability 1 Copyright\u00ae 2016 W3C\u00ae (MIT, ERCIM, Keio, Beihang)"
+          },
+          {
+            "timestamp_ms": 46000,
+            "evidence": "Visit w3.org/WAI/perspectives for tips and information Keyboard Compatability 1 Copyright\u00ae 2016 W3C\u00ae (MIT, ERCIM, Keio, Beihang)"
+          }
+        ]
+      },
+      "calls": [
+        {
+          "stage": "Selection",
+          "inputs": {
+            "question": "What do many people use to navigate websites?",
+            "excerpts": [
+              {
+                "id": 1,
+                "source": "ocr",
+                "text": "$44 may see!) \u00bb OF iF ttre att ites UP a 14 NEY S TEES 7 Lif S\u20ac your Ouse to cli turn iN _fetum | Ck ong date jn the cay, \u20acnd, vung ung UOT ea TS (Requireg %) From + Passworg London To Depart \u00ab Hawaii Passeng, ie) Return \u00b0\u00b0"
+              },
+              {
+                "id": 2,
+                "source": "ocr",
+                "text": "met? fi ene {ae Min Bo Vee, a iF S a => Hi / i we! <4 Use your MOuse to cli al turn Ck o ad, Ltstum | ate jn the Caleng \u2014\u2014 Wurng UC ea MWgiig (Requireg 9) From * P8ssworg London To* Depart oi Hawaii * Passeng gers Return \u00ab"
+              },
+              {
+                "id": 3,
+                "source": "speech",
+                "text": "Whether it's temporarily limited mobility, a permanent physical disability, or simply a broken mouse, the result is the same."
+              },
+              {
+                "id": 4,
+                "source": "speech",
+                "text": "Web Accessibility, Essential for Sum, Useful for All."
+              },
+              {
+                "id": 5,
+                "source": "speech",
+                "text": "Web accessibility perspectives, keyboard compatibility."
+              },
+              {
+                "id": 6,
+                "source": "speech",
+                "text": "Visit w3.org slash wai slash perspectives."
+              },
+              {
+                "id": 7,
+                "source": "speech",
+                "text": "Many people use only the keyboard to navigate websites, either through preference or circumstance."
+              },
+              {
+                "id": 8,
+                "source": "speech",
+                "text": "For more information on keyboard compatibility."
+              }
+            ]
+          },
+          "output": {
+            "source": 7,
+            "answer": "Many people use only the keyboard to navigate websites, either through preference or circumstance."
+          }
+        },
+        {
+          "stage": "Support",
+          "inputs": {
+            "question": "What do many people use to navigate websites?",
+            "excerpt": "Many people use only the keyboard to navigate websites, either through preference or circumstance.",
+            "answer": "Many people use only the keyboard to navigate websites, either through preference or circumstance."
+          },
+          "output": {
+            "supported": false
+          }
+        }
+      ],
+      "result": {
+        "abstained": true,
+        "answer": "The indexed evidence is insufficient to answer this question.",
+        "citations": []
+      }
+    },
+    {
+      "question": "What brand of keyboard is recommended?",
+      "stored": {
+        "speech": [
+          {
+            "timestamp_ms": 0,
+            "evidence": "Web accessibility perspectives, keyboard compatibility."
+          },
+          {
+            "timestamp_ms": 5000,
+            "evidence": "Not being able to use your computer because your mouse doesn't work is frustrating."
+          },
+          {
+            "timestamp_ms": 10000,
+            "evidence": "Many people use only the keyboard to navigate websites, either through preference or circumstance."
+          },
+          {
+            "timestamp_ms": 17000,
+            "evidence": "Whether it's temporarily limited mobility, a permanent physical disability, or simply a broken mouse, the result is the same."
+          },
+          {
+            "timestamp_ms": 26000,
+            "evidence": "Websites and apps need to be operable by keyboard."
+          },
+          {
+            "timestamp_ms": 31680,
+            "evidence": "Web Accessibility, Essential for Sum, Useful for All."
+          },
+          {
+            "timestamp_ms": 37680,
+            "evidence": "Visit w3.org slash wai slash perspectives."
+          },
+          {
+            "timestamp_ms": 43680,
+            "evidence": "For more information on keyboard compatibility."
+          }
+        ],
+        "ocr": [
+          {
+            "timestamp_ms": 0,
+            "evidence": "nm"
+          },
+          {
+            "timestamp_ms": 2000,
+            "evidence": "Web Accessibility Perspectives oopattbility"
+          },
+          {
+            "timestamp_ms": 4000,
+            "evidence": "Keyboard Compatibility"
+          },
+          {
+            "timestamp_ms": 6000,
+            "evidence": "ey | \u2014 | iit he | \u2014"
+          },
+          {
+            "timestamp_ms": 12000,
+            "evidence": "= | ut Zs - \u2018oo a --4 \u2014 \u2014 ="
+          },
+          {
+            "timestamp_ms": 14000,
+            "evidence": "+2 | sat \u00a5 Vf Hoe ley eh. AF = \u2014 \u2014)"
+          },
+          {
+            "timestamp_ms": 16000,
+            "evidence": "g 4) ff e* * \u2014 | ay Wy AN \u2014_"
+          },
+          {
+            "timestamp_ms": 18000,
+            "evidence": "aS - << - NS ~ \u2014\u2014< PO <a> Ss a YD Pa ~ > oS SS > SP"
+          },
+          {
+            "timestamp_ms": 20000,
+            "evidence": "* ee Ce Ne Y \u2014 W \u2014 \u2014\u2014s _ \u2014_ ."
+          },
+          {
+            "timestamp_ms": 22000,
+            "evidence": "a hie, y aN YY, / \u2018i \u2014\u2014 yl aa \u2014\u2014\u2014\u2014 q | io eo"
+          },
+          {
+            "timestamp_ms": 24000,
+            "evidence": "$44 may see!) \u00bb OF iF ttre att ites UP a 14 NEY S TEES 7 Lif S\u20ac your Ouse to cli turn iN _fetum | Ck ong date jn the cay, \u20acnd, vung ung UOT ea TS (Requireg %) From + Passworg London To Depart \u00ab Hawaii Passeng, ie) Return \u00b0\u00b0"
+          },
+          {
+            "timestamp_ms": 26000,
+            "evidence": "met? fi ene {ae Min Bo Vee, a iF S a => Hi / i we! <4 Use your MOuse to cli al turn Ck o ad, Ltstum | ate jn the Caleng \u2014\u2014 Wurng UC ea MWgiig (Requireg 9) From * P8ssworg London To* Depart oi Hawaii * Passeng gers Return \u00ab"
+          },
+          {
+            "timestamp_ms": 28000,
+            "evidence": "~ eb, i 4y / i a"
+          },
+          {
+            "timestamp_ms": 30000,
+            "evidence": "mN YY, /: 4y \u2014 ie a\u201d a>"
+          },
+          {
+            "timestamp_ms": 34000,
+            "evidence": "Policy Type a, lon \u2018Mo \u00a9 pp9 ate Of Claim J MM) D/ yyy, = April \u2014 10 \"8 4"
+          },
+          {
+            "timestamp_ms": 36000,
+            "evidence": "gl"
+          },
+          {
+            "timestamp_ms": 38000,
+            "evidence": "w3.org/WAI/perspectives Keyboard Compatability ala} Web Accessibility| | S_jnitiative| Beihang)"
+          },
+          {
+            "timestamp_ms": 40000,
+            "evidence": "Visit w3.org/WAI/perspectives for tips and information Keyboard Compatability Copyright\u00ae 2016 W3C\u00ae (MIT, ERCIM, Keio, Beihang)"
+          },
+          {
+            "timestamp_ms": 42000,
+            "evidence": "Visit w3.org/WAI/perspectives for tips and information Keyboard Compatability 1 Copyright\u00ae 2016 W3C\u00ae (MIT, ERCIM, Keio, Beihang)"
+          },
+          {
+            "timestamp_ms": 44000,
+            "evidence": "Visit w3.org/WAI/perspectives for tips and information Keyboard Compatability 1 Copyright\u00ae 2016 W3C\u00ae (MIT, ERCIM, Keio, Beihang)"
+          },
+          {
+            "timestamp_ms": 46000,
+            "evidence": "Visit w3.org/WAI/perspectives for tips and information Keyboard Compatability 1 Copyright\u00ae 2016 W3C\u00ae (MIT, ERCIM, Keio, Beihang)"
+          }
+        ]
+      },
+      "calls": [
+        {
+          "stage": "Selection",
+          "inputs": {
+            "question": "What brand of keyboard is recommended?",
+            "excerpts": [
+              {
+                "id": 1,
+                "source": "ocr",
+                "text": "Keyboard Compatibility"
+              },
+              {
+                "id": 2,
+                "source": "speech",
+                "text": "Web accessibility perspectives, keyboard compatibility."
+              },
+              {
+                "id": 3,
+                "source": "ocr",
+                "text": "Visit w3.org/WAI/perspectives for tips and information Keyboard Compatability 1 Copyright\u00ae 2016 W3C\u00ae (MIT, ERCIM, Keio, Beihang)"
+              },
+              {
+                "id": 4,
+                "source": "speech",
+                "text": "Visit w3.org slash wai slash perspectives."
+              },
+              {
+                "id": 5,
+                "source": "speech",
+                "text": "Web Accessibility, Essential for Sum, Useful for All."
+              },
+              {
+                "id": 6,
+                "source": "speech",
+                "text": "For more information on keyboard compatibility."
+              },
+              {
+                "id": 7,
+                "source": "speech",
+                "text": "Whether it's temporarily limited mobility, a permanent physical disability, or simply a broken mouse, the result is the same."
+              },
+              {
+                "id": 8,
+                "source": "ocr",
+                "text": "w3.org/WAI/perspectives Keyboard Compatability ala} Web Accessibility| | S_jnitiative| Beihang)"
+              }
+            ]
+          },
+          "output": {
+            "source": 6,
+            "answer": "For more information on keyboard compatibility."
+          }
+        },
+        {
+          "stage": "Support",
+          "inputs": {
+            "question": "What brand of keyboard is recommended?",
+            "excerpt": "For more information on keyboard compatibility.",
+            "answer": "For more information on keyboard compatibility."
+          },
+          "output": {
+            "supported": false
+          }
+        }
+      ],
+      "result": {
+        "abstained": true,
+        "answer": "The indexed evidence is insufficient to answer this question.",
+        "citations": []
+      }
+    }
+  ],
+  "asr": {
+    "1": [
+      [
+        0,
+        "Web accessibility perspectives, keyboard compatibility."
+      ],
+      [
+        5000,
+        "Not being able to use your computer because your mouse doesn't work is frustrating."
+      ],
+      [
+        10000,
+        "Many people use only the keyboard to navigate websites, either through preference or circumstance."
+      ],
+      [
+        17000,
+        "Whether it's temporarily limited mobility, a permanent physical disability, or simply a broken mouse, the result is the same."
+      ],
+      [
+        26000,
+        "Websites and apps need to be operable by keyboard."
+      ],
+      [
+        31680,
+        "Web Accessibility, Essential for Sum, Useful for All."
+      ],
+      [
+        37680,
+        "Visit w3.org slash wai slash perspectives."
+      ],
+      [
+        43680,
+        "For more information on keyboard compatibility."
+      ]
+    ],
+    "5": [
+      [
+        0,
+        "Web accessibility perspectives, keyboard compatibility."
+      ],
+      [
+        5000,
+        "Not being able to use your computer"
+      ],
+      [
+        7000,
+        "because your mouse doesn't work is frustrating."
+      ],
+      [
+        10000,
+        "Many people use only the keyboard to navigate websites,"
+      ],
+      [
+        13000,
+        "either through preference or circumstance."
+      ],
+      [
+        17000,
+        "Whether it's temporarily limited mobility,"
+      ],
+      [
+        20000,
+        "a permanent physical disability,"
+      ],
+      [
+        22000,
+        "or simply a broken mouse, the result is the same."
+      ],
+      [
+        26000,
+        "Websites and apps need to be operable by keyboard."
+      ],
+      [
+        31680,
+        "web accessibility, essential for some, useful for all."
+      ],
+      [
+        37680,
+        "Visit w3.org slash wai slash perspectives"
+      ],
+      [
+        43680,
+        "for more information on keyboard compatibility."
+      ]
+    ]
+  }
+}

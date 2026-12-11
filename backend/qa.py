@@ -27,7 +27,7 @@ STOP = set("what which where who when does how why are the did and for was that 
 
 def retrieve(encoder, question, video_id):
     videos = [video_id]
-    lists = candidates(encoder, question, 12, dict.fromkeys(("speech","visual","sound"), 1), videos)
+    speech = search(encoder, question, 12, "speech", video_ids=videos)
     # OCR searches literals. Rank frames by distinct question terms matched, then time.
     words = [w for w in dict.fromkeys(re.findall(r"\w+", question.lower())) if len(w)>2 and w not in STOP]
     counts, frames = Counter(), {}
@@ -36,6 +36,10 @@ def retrieve(encoder, question, video_id):
             key = hit["timestamp_ms"]
             counts[key] += 1
             frames[key] = hit
+    if not speech and not frames:
+        return []
+    lists = {"speech": speech}
+    lists.update(candidates(encoder, question, 12, {"visual":1, "sound":1}, videos))
     lists["ocr"] = [frames[t] for t in sorted(frames, key=lambda t: (-counts[t],t))]
     evidence, seen = [], set()
     for moment in fuse(lists):
