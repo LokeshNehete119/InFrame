@@ -78,6 +78,7 @@ async def upload(request: Request, name: str = Query(min_length=1, max_length=24
 def library():
     with connect() as conn:
         return conn.execute("""SELECT id,name,duration,status,progress,error,
+            (SELECT min(timestamp_ms) FROM frames WHERE video_id=v.id) AS thumbnail_ms,
             (SELECT jsonb_object_agg(mode, jsonb_build_object('status',state,'progress',j.progress,'error',j.error))
              FROM modality_jobs j WHERE j.video_id=v.id) AS modalities
             FROM videos v ORDER BY created_at DESC""").fetchall()

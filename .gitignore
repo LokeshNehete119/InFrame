@@ -28,3 +28,28 @@ credentials*.json
 dist/
 build/
 *.log
+
+# Local recordings, alternative model formats and developer credentials
+*.avi
+*.mkv
+*.m4v
+*.flac
+*.ogg
+*.gguf
+*.ckpt
+*.pth.tar
+*.p12
+*.pfx
+.npmrc
+# Only reviewed public release screenshots may be tracked.
+!docs/screenshots/search.png
+!docs/screenshots/sequence.png
+*.jpeg
+*.webp
+*.m4a
+*.mpg
+*.mpeg
+*.flv
+*.onnx_data
+*.npz
+*.sqlite*

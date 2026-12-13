@@ -370,3 +370,11 @@ On the 100-ID schema, a fresh Python process took 14.21 s with the baseline and 
 ### Verification
 
 The full Windows regression suite with real media, PostgreSQL, CPU retrieval and local Ollama enabled passed **64 tests in 99.32 s**, with zero failures, zero skips and one Starlette deprecation warning. Use the Phase 6A regression command above. The six production library table fingerprints matched before and after Phase 6B. RRF remains the default and SmolVLM remains evaluation-only.
+
+## Phase 6C release verification
+
+On the configured Windows laptop, the complete backend suite with real integrations passed 64 tests in 112.55 seconds, with zero failures, zero skips and one Starlette deprecation warning. The production Next.js build passed compilation, TypeScript checking and static page generation. All six production library table fingerprints matched the saved reference after testing.
+
+The Edge browser suite used four real videos in an isolated test library. It exercised upload validation, indexing progress, an OCR failure and retry, missing audio, filtering, sorting, playback, all five retrieval modes, expandable evidence, ranking controls and a mobile viewport. Sequence tests covered query building, interpretation and editing, parser errors, empty paths and seeking to individual events. QA tests covered playback from citations, abstention and recovery after a service failure. See the [reproduction instructions](docs/reproduce.md).
+
+Windows setup, startup and shutdown were exercised on a machine with prerequisites already installed. Fresh-machine installation, physical mobile devices and screen-reader behavior remain unverified. The release changes presentation and local operation. The Phase 6B measurements above remain the retrieval-quality baseline.
