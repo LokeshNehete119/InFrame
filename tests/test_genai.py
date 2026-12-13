@@ -8,6 +8,22 @@ from backend import api, local_llm, qa
 client = TestClient(api.app)
 
 
+@pytest.mark.parametrize("error,detail", [
+    (local_llm.ModelUnavailable("Check Ollama"), "Check Ollama"),
+    (OSError("private resource path"), "local QA resources"),
+])
+def test_qa_reports_failing_service(monkeypatch, caplog, error, detail):
+    def unavailable(*args):
+        raise error
+
+    monkeypatch.setattr(qa, "answer", unavailable)
+    response = client.post("/qa", json={"video_id": str(uuid4()), "query": "What was said?"})
+    assert response.status_code == 503
+    assert detail in response.json()["detail"]
+    assert "private resource path" not in response.text
+    assert any(record.exc_info for record in caplog.records)
+
+
 def test_compile_requires_parser_valid_output(monkeypatch):
     plan = local_llm.Plan(events=[{"mode":"ocr","text":"EXIT"},{"mode":"visual","text":"door opens"}],
                           links=[{"op":"OR"}])

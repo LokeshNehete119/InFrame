@@ -1,4 +1,5 @@
 from contextlib import asynccontextmanager
+import logging
 import os
 from pathlib import Path
 from shutil import rmtree
@@ -204,5 +205,9 @@ def question(body: Question):
     from .local_llm import ModelUnavailable
     try:
         return answer(encoder, body.query, body.video_id)
-    except (ModelUnavailable, OSError) as exc:
-        raise HTTPException(503, "Local models unavailable. Check Ollama and the indexed retrieval models.") from exc
+    except ModelUnavailable as exc:
+        logging.getLogger(__name__).exception("Local Ollama request failed during video QA")
+        raise HTTPException(503, str(exc)) from exc
+    except OSError as exc:
+        logging.getLogger(__name__).exception("Local I/O failed during video QA")
+        raise HTTPException(503, "Could not access local QA resources. Check the backend log for details.") from exc
