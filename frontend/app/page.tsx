@@ -1,7 +1,6 @@
 "use client";
 import { FormEvent, useEffect, useRef, useState } from "react";
 
-import Sequence from "./sequence";
 import Questions from "./questions";
 import { Icon } from "./icons";
 
@@ -64,20 +63,12 @@ async function checked(response: Response) {
 export default function Studio() {
   const [videos, setVideos] = useState<Video[]>([]);
   const [offline, setOffline] = useState(false);
-  const [panel, setPanel] = useState<"search" | "sequence" | "qa" | "library">(
+  const [panel, setPanel] = useState<"search" | "qa" | "library">(
     "search",
   );
   const [query, setQuery] = useState("");
   const [mode, setMode] = useState<Mode>("all");
-  const [weights, setWeights] = useState({
-    visual: 1,
-    speech: 1,
-    sound: 1,
-    ocr: 1,
-  });
   const [exact, setExact] = useState(false);
-  const [learnedAvailable, setLearnedAvailable] = useState(false);
-  const [ranking, setRanking] = useState("rrf");
   const [hits, setHits] = useState<Hit[] | null>(null);
   const [busy, setBusy] = useState(false);
   const [sending, setSending] = useState(false);
@@ -111,12 +102,6 @@ export default function Studio() {
   }
   useEffect(() => {
     const controller = new AbortController();
-    fetch(api + "/search/options", { signal: controller.signal })
-      .then(checked)
-      .then((options) => {
-        if (!controller.signal.aborted) setLearnedAvailable(options.learned);
-      })
-      .catch(() => {});
     let timer: ReturnType<typeof setTimeout>;
     async function poll() {
       try {
@@ -195,8 +180,6 @@ export default function Studio() {
             body: JSON.stringify({
               query,
               mode,
-              ranking: mode === "all" ? ranking : "rrf",
-              weights: mode === "all" ? weights : undefined,
               exact: mode === "speech" && exact,
             }),
           }),
@@ -209,10 +192,9 @@ export default function Studio() {
     }
   }
   const pages = {
-    search: "Search moments",
-    sequence: "Sequence",
-    qa: "Ask a video",
-    library: "Video library",
+    search: "Search Videos",
+    qa: "Chat with Video",
+    library: "Video Library",
   } as const;
   const shown = videos.filter((v) =>
     v.name.toLowerCase().includes(filter.toLowerCase()),
@@ -374,17 +356,13 @@ export default function Studio() {
           <h1>
             {panel === "search"
               ? "Find a moment."
-              : panel === "sequence"
-                ? "Build a sequence."
                 : panel === "qa"
-                  ? "Ask a video."
-                  : "Video library."}
+                  ? "Chat with Video."
+                  : "Video Library."}
           </h1>
           <p className="intro">
             {panel === "search"
               ? "Search your footage by scene, dialogue, sound or on-screen text."
-              : panel === "sequence"
-                ? "Connect events and play the moments that match."
                 : panel === "qa"
                   ? "Ask a question and check the answer against timestamped evidence."
                   : "Browse originals, play footage and check indexing progress."}
@@ -392,7 +370,6 @@ export default function Studio() {
           {panel === "qa" && (
             <Questions api={api} videos={videos} play={playMoment} />
           )}
-          {panel === "sequence" && <Sequence api={api} play={playMoment} />}
           {panel === "search" && (
             <>
               <section className="querybox">
@@ -411,8 +388,7 @@ export default function Studio() {
                     disabled={
                       busy ||
                       !query.trim() ||
-                      offline ||
-                      (mode === "all" && !Object.values(weights).some(Boolean))
+                      offline
                     }
                   >
                     {busy ? "Searching…" : "Search"}
@@ -436,52 +412,6 @@ export default function Studio() {
                     ))}
                   </div>
                 </div>
-                {mode === "all" && (
-                  <details className="settings">
-                    <summary>
-                      <Icon name="options" size={16} /> Search settings
-                    </summary>
-                    <fieldset disabled={busy}>
-                      {learnedAvailable && (
-                        <label>
-                          Ranking
-                          <select
-                            value={ranking}
-                            onChange={(e) => {
-                              setRanking(e.target.value);
-                              setHits(null);
-                            }}
-                          >
-                            <option value="rrf">Reciprocal rank fusion</option>
-                            <option value="learned">Learned reranker</option>
-                          </select>
-                        </label>
-                      )}
-                      {sources.map((m) => (
-                        <label key={m}>
-                          {labels[m]} weight
-                          <input
-                            type="number"
-                            min="0"
-                            max="100"
-                            step=".25"
-                            value={weights[m]}
-                            onChange={(e) => {
-                              setWeights({
-                                ...weights,
-                                [m]: Math.max(
-                                  0,
-                                  Math.min(100, Number(e.target.value)),
-                                ),
-                              });
-                              setHits(null);
-                            }}
-                          />
-                        </label>
-                      ))}
-                    </fieldset>
-                  </details>
-                )}
                 {mode === "speech" && (
                   <label className="exact">
                     <input

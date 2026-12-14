@@ -15,7 +15,7 @@ const assert = require("node:assert/strict");
     const library = () =>
       page
         .getByRole("navigation")
-        .getByRole("button", { name: /Video library/ })
+        .getByRole("button", { name: /Video Library/ })
         .click();
     const upload = async (name, path) => {
       const promised = page.waitForEvent("filechooser");
@@ -39,7 +39,7 @@ const assert = require("node:assert/strict");
       });
     };
     const select = async (mode, q) => {
-      await button("Search moments").click();
+      await button("Search Videos").click();
       await button(mode).click();
       await page.getByRole("textbox", { name: mode + " description" }).fill(q);
       await button("Search").click();
@@ -52,12 +52,6 @@ const assert = require("node:assert/strict");
             Array.from(document.images).map((i) => i.decode().catch(() => {})),
           ),
         );
-        if (name === "sequence")
-          await page
-            .locator(".path")
-            .first()
-            .screenshot({ path: "docs/screenshots/sequence.png" });
-        else
           await page.screenshot({ path: "docs/screenshots/" + name + ".png" });
       }
     };
@@ -133,12 +127,6 @@ const assert = require("node:assert/strict");
     await page.locator(".card .stamp").first().click();
     await playback();
     await close();
-    await page.getByText("Search settings", { exact: true }).click();
-    await page.getByLabel("Visual weight").fill("0.5");
-    await page.getByLabel("Ranking").selectOption("learned");
-    await button("Search").click();
-    await page.locator(".card").first().waitFor();
-    await page.getByLabel("Ranking").selectOption("rrf");
     await page.setViewportSize({ width: 390, height: 844 });
     assert(
       await page.evaluate(
@@ -154,7 +142,7 @@ const assert = require("node:assert/strict");
     );
     await page.setViewportSize({ width: 1440, height: 960 });
     console.log(
-      "Verified five search modes, phrase miss, evidence playback, weights, ranking and mobile layout.",
+      "Verified five search modes, phrase miss, evidence playback, and mobile layout.",
     );
     await upload("Video captions.mp4", ".cache/wai-captions.mp4");
     await page.waitForFunction(
@@ -164,48 +152,7 @@ const assert = require("node:assert/strict");
           ".stage.processing,.stage.queued,.stage.failed",
         ),
     );
-    await button("Sequence").click();
-    await page.getByLabel("Event modality 1").selectOption("phrase");
-    await page.getByLabel("Event 1", { exact: true }).fill("accessible");
-    await page.getByLabel("Event modality 2").selectOption("ocr");
-    await page.getByLabel("Event 2", { exact: true }).fill("more information");
-    await page.getByLabel("Maximum gap in seconds 1").fill("30");
-    await button("Add event").click();
-    await button("Remove event 3").click();
-    await button("Find sequences").click();
-    await page.locator(".timeline").first().waitFor();
-    await page.locator(".track").nth(1).click();
-    await playback();
-    assert(await page.locator("video").evaluate((v) => v.currentTime >= 30));
-    await close();
-    await page
-      .getByLabel("Describe a sequence")
-      .fill(
-        "Find hearing a shutter followed within 0.375 seconds by seeing a flash.",
-      );
-    await button("Interpret query").click();
-    const raw = page.getByLabel("Review or edit the structured query");
-    assert.match(await raw.inputValue(), /WITHIN 0\.375 SECONDS/);
-    await raw.fill("invalid");
-    await button("Find sequences").click();
-    await page.locator("main [role=alert]").waitFor();
-    await raw.fill('phrase:"zxzx" BEFORE ocr:"zzzz"');
-    await button("Find sequences").click();
-    await page.getByText(/no candidates/i).waitFor();
-    await raw.fill('phrase:"learn English" BEFORE phrase:"I am Pete"');
-    await button("Find sequences").click();
-    await page.locator(".timeline").first().waitFor();
-    await page.setViewportSize({ width: 390, height: 844 });
-    assert(
-      await page.evaluate(
-        () => document.documentElement.scrollWidth <= innerWidth,
-      ),
-    );
-    await page.setViewportSize({ width: 1440, height: 960 });
-    await shot("sequence");
-    await button("Restore builder rows").click();
-    await page.getByLabel("Event 1", { exact: true }).waitFor();
-    await button("Ask a video").click();
+    await button("Chat with Video").click();
     await page
       .getByLabel("Video", { exact: true })
       .selectOption({ label: "Video captions.mp4" });
@@ -237,7 +184,7 @@ const assert = require("node:assert/strict");
     await page.getByText("Local workspace", { exact: true }).waitFor();
     assert.deepEqual(errors, []);
     console.log(
-      "Verified builder, timeline seek, compilation, editing, parser error, no path, cited QA, abstention and offline recovery.",
+      "Verified cited QA, abstention and offline recovery.",
     );
   } finally {
     await browser.close();

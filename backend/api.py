@@ -1,6 +1,5 @@
 from contextlib import asynccontextmanager
 import logging
-import os
 from pathlib import Path
 from shutil import rmtree
 from threading import Event, Thread
@@ -13,13 +12,11 @@ from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 from starlette.concurrency import run_in_threadpool
 
-from .config import DATA, ROOT
+from .config import DATA
 from .db import connect, initialize
 from .encoder import Encoder
 from .media import inspect_video, InvalidVideo, MAX_BYTES
 from .retrieval import search, universal
-from .fusion import weights_for
-from .ranker import Ranker
 from .worker import run
 
 encoder = Encoder()
@@ -104,27 +101,9 @@ def retry(key: UUID, mode: Mode):
 
 class SearchBody(BaseModel):
     mode: Literal["all", "visual", "speech", "sound", "ocr"] = "visual"
-    weights: dict[Mode, float] | None = None
-    ranking: Literal["rrf","learned"] = "rrf"
     exact: bool = False
     query: str = Field(min_length=1, max_length=500)
     limit: int = Field(default=12, ge=1, le=50)
-
-
-def ranker_path():
-    return Path(os.getenv("INFRAME_RANKER", ROOT / "evaluation" / "ranker.json"))
-
-
-@app.get("/search/options")
-def search_options():
-    return {"learned": available_ranker() is not None}
-
-
-def available_ranker():
-    try:
-        return Ranker.load(ranker_path())
-    except (OSError, ValueError, KeyError, TypeError, OverflowError):
-        return None
 
 
 @app.post("/search")
@@ -134,14 +113,7 @@ def find(body: SearchBody):
         raise HTTPException(422, "Enter a search query.")
     try:
         if body.mode == "all":
-            try:
-                weights = weights_for(body.weights)
-            except ValueError as exc:
-                raise HTTPException(422, str(exc)) from exc
-            ranker = None
-            if body.ranking == "learned":
-                ranker = available_ranker()
-            return universal(encoder, query, body.limit, weights, ranker)
+            return universal(encoder, query, body.limit)
         return search(encoder, query, body.limit, body.mode, body.exact)
     except OSError as exc:
         raise HTTPException(503, "Model unavailable. Check the local model download.") from exc
@@ -163,40 +135,12 @@ def media_file(path, mime):
     return FileResponse(path, media_type=mime)
 
 
-class SequenceBody(BaseModel):
-    query: str = Field(min_length=1, max_length=4000)
-    limit: int = Field(default=5, ge=1, le=20)
-    depth: int = Field(default=25, ge=1, le=100)
-    gap_penalty: float = Field(default=0.01, ge=0, le=1, allow_inf_nan=False)
-
-
-@app.post("/sequence")
-def sequence(body: SequenceBody):
-    from .temporal import sequence_search
-    try:
-        return sequence_search(encoder, body.query, body.limit, body.depth, body.gap_penalty)
-    except ValueError as exc:
-        raise HTTPException(422, str(exc)) from exc
-    except OSError as exc:
-        raise HTTPException(503, "Local retrieval model unavailable.") from exc
-
 class LanguageRequest(BaseModel):
     query: str = Field(min_length=1, max_length=500, pattern=r"\S")
 
 
 class Question(LanguageRequest):
     video_id: UUID
-
-
-@app.post("/sequence/compile")
-def interpret(body: LanguageRequest):
-    from .local_llm import compile_query, InvalidGeneration, ModelUnavailable
-    try:
-        return compile_query(encoder, body.query)
-    except InvalidGeneration as exc:
-        raise HTTPException(422, str(exc)) from exc
-    except ModelUnavailable as exc:
-        raise HTTPException(503, str(exc)) from exc
 
 
 @app.post("/qa")

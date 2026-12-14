@@ -10,14 +10,14 @@ from uuid import NAMESPACE_URL, uuid5
 
 from fastapi.testclient import TestClient
 
-from backend import api, temporal
+from backend import api
 from backend.evaluate import indexed
 from backend.fusion import fuse, weights_for
 from backend.ranker import Ranker
 from backend.ranking_eval import Target, matches, metrics
 from backend.retrieval import candidates, search
 from evaluation.genai import verify_citations
-from evaluation.phase6_labels import CAL, CAL_QA, COMPILE, QA, SEQUENCES, TEST
+from evaluation.phase6_labels import CAL, CAL_QA, QA, TEST
 from evaluation.phase6_prepare import SPLITS
 
 BASE = Path(__file__).parent
@@ -115,34 +115,6 @@ def rankings(ranker):
     return dict(summary=summary,rows=rows,ambiguity=dict(query=query,results=ambiguous))
 
 
-def sequences(floor):
-    rows = []
-    settings = {**temporal.thresholds(),"speech":floor}
-    with patch.object(temporal,"thresholds",return_value=settings):
-        for query,name,spans in SEQUENCES:
-            result = temporal.sequence_search(api.encoder,query,1,25,.01)
-            events = result["matches"][0]["events"] if result["matches"] else []
-            correct = bool(name and len(events)==len(spans) and
-                           all(matches(e,t) for e,t in zip(events,targets(name,spans))))
-            rows.append(dict(query=query,positive=bool(name),returned=bool(events),correct=correct,
-                             events=list(map(brief,events)),branches=result["branches"]))
-    return dict(counts=scored_counts(rows),rows=rows)
-
-
-def genai():
-    client = TestClient(api.app)
-    compiler = []
-    for prompt,expected in COMPILE:
-        response = client.post("/sequence/compile",json={"query":prompt})
-        if response.status_code == 422:
-            compiler.append(dict(prompt=prompt, expected=expected, rejection=response.json(), exact_ast=False))
-            continue
-        response.raise_for_status()
-        actual = response.json()["query"]
-        compiler.append(dict(prompt=prompt,expected=expected,actual=actual,
-                             exact_ast=temporal.parse(actual)==temporal.parse(expected)))
-    return dict(compiler=compiler,qa=qa_cases(QA))
-
 
 def judge_qa(answer, name, gold):
     cited = answer["citations"]
@@ -183,9 +155,8 @@ def run(root, output):
                 floor = report["calibration"]["floor"]
                 pool = speech_pool(TEST)
                 report[split] = dict(ranking=rankings(ranker),speech_baseline=filter_report(pool,BASELINE),
-                                     speech_selected=filter_report(pool,floor),sequence_baseline=sequences(BASELINE),
-                                     sequence_selected=sequences(floor))
-                report[split].update(genai())
+                                     speech_selected=filter_report(pool,floor))
+                report[split]["qa"] = qa_cases(QA)
         # Drop the query model before the next disposable index starts inference.
         with api.encoder.external_inference():
             pass

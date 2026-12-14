@@ -8,7 +8,7 @@ from uuid import NAMESPACE_URL, uuid5
 
 from fastapi.testclient import TestClient
 from sklearn.feature_extraction.text import TfidfVectorizer
-from backend import api, db, qa, temporal
+from backend import api, db, qa
 from backend.audio import windows
 from backend.evaluate import indexed
 from backend.ranking_eval import metrics
@@ -45,7 +45,7 @@ def speech(labels):
         tokens=set(vectorizer.build_analyzer()(query))
         for method,order in (("semantic",list(range(len(hits)))),("hybrid",hybrid)):
             ordered=[hits[i] for i in order]
-            accepted=[h for h in ordered if h["score"]>=temporal.thresholds()["speech"]
+            accepted=[h for h in ordered if h["score"]>=json.loads(Path("evaluation/sequence-thresholds.json").read_text())["speech"]
                       or query.casefold() in h["evidence"].casefold()
                       or (method=="hybrid" and len(tokens)>=2
                           and tokens.issubset(vectorizer.build_analyzer()(h["evidence"])))]
@@ -53,25 +53,6 @@ def speech(labels):
                              gated=metrics(accepted,gold,1))
         rows.append(row)
     return rows
-
-
-def repeated(query, video, spans):
-    # Use video-scoped candidates to isolate each independently judged recording.
-    key=uuid5(NAMESPACE_URL,"inframe-eval/"+video)
-    def scoped(*args,**kwargs):
-        return search(*args,**kwargs,video_ids=[key])
-    def baseline(layers, links, k, penalty, repeated=None):
-        return original(layers,links,k,penalty)
-    original=temporal.solve
-    row=dict(query=query,video=video,spans=spans)
-    with patch("backend.retrieval.search",scoped):
-        for mode,solver in (("baseline",baseline),("distinct",original)):
-            with patch.object(temporal,"solve",solver):
-                result=temporal.sequence_search(api.encoder,query,1,50,.01)
-            stamps=[e["timestamp_ms"] for e in result["matches"][0]["events"]] if result["matches"] else []
-            row[mode]=dict(stamps=stamps,correct=(not stamps if not spans else len(stamps)==len(spans)
-                    and all(lo<=stamp<hi for stamp,(lo,hi) in zip(stamps,spans))))
-    return row
 
 
 def trace(name, question):
@@ -144,24 +125,11 @@ def main(split):
             report["qa"]=[trace(name,q) for name,q,_ in QA[:2]]
         else:
             report["speech"]=speech(CAL if split=="cal" else FRESH)
-            if split=="cal":
-                cases=[('ocr:"Voice Recognition" BEFORE ocr:"Voice Recognition"',"voice.mp4",[])]
-            else:
-                cases=[('ocr:"Compatibility" BEFORE ocr:"Compatibility"',FILM.name,[]),
-                       ('ocr:"Keyboard" BEFORE ocr:"Keyboard"',FILM.name,[(1000,5000),(37000,48000)]),
-                       ('ocr:"for tips and information" BEFORE ocr:"for tips and information"',FILM.name,[]),
-                       ('visual:"a person sitting in a chair" BEFORE visual:"a person sitting in a chair"',STA.name,[])]
-            report["repeat"]=[repeated(*args) for args in cases]
             with api.encoder.external_inference():
                 pass
             if split=="cal":
                 report["empty_qa"]=empty_qa("entry.mp4")
             if split=="fresh":
-                report["repeat"][0]["annotation_review"] = (
-                    "Excluded from primary metrics. Original reference expected two occurrences. "
-                    "Full-resolution review shows Compatibility on the title and Compatability on the end card.")
-                report["repeat"][1]["annotation_review"] = (
-                    "Supplementary post-review literal present on both cards. Excluded from primary metrics.")
                 report["qa"]=[trace(FILM.name,q) for q in ("What do many people use to navigate websites?",
                              "What brand of keyboard is recommended?")]
     if split!="diagnosis":

@@ -1,5 +1,8 @@
 # InFrame evaluation
 
+Historical sequence and compiler evaluations can be reproduced from local tag `backup-before-three-workspaces`. Current releases expose search, QA and library operations.
+
+
 ## Phase 4 temporal search
 
 The complete suite passed 35 tests in 72.34 s, including all Phase 3 regressions, with one Starlette test-client deprecation warning. The Next.js production build passed. Edge submitted a two-event query through the builder and sought the original video to the second event at 20 s. All six production library table fingerprints matched the pre-Phase-4 values.

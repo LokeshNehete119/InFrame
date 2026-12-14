@@ -103,7 +103,7 @@ def test_recorded_evidence(recorded_library, mode, exact, query, filename, start
     assert client.get(f"/videos/{key}/play", headers={"Range":"bytes=0-15"}).status_code == 206
 
 
-def test_all_search_contract(recorded_library, tmp_path, monkeypatch):
+def test_all_search_contract(recorded_library):
     client = recorded_library
     body = {"mode":"all","query":"Video Captions","limit":5}
     response = client.post("/search",json=body)
@@ -112,53 +112,6 @@ def test_all_search_contract(recorded_library, tmp_path, monkeypatch):
     assert 0 < len(hits) <= 5
     assert any(len(h["contributions"]) > 1 for h in hits)
     assert all(h["score"] is None and h["items"] for h in hits)
-    ocr_only = client.post("/search",json={**body,"weights":{"visual":0,"sound":0,"speech":0}}).json()
-    assert ocr_only and all(list(h["contributions"]) == ["ocr"] for h in ocr_only)
-    assert client.post("/search",json={**body,"weights":{"ocr":-1}}).status_code == 422
-    if client.get("/search/options").json()["learned"]:
-        response = client.post("/search", json={**body,"ranking":"learned"})
-        assert response.status_code == 200
-        learned = response.json()
-        assert learned and all(h["items"] and h["contributions"] for h in learned)
-        scores = [h["rerank_score"] for h in learned]
-        assert scores == sorted(scores,reverse=True)
-    artifact = tmp_path / "ranker.json"
-    monkeypatch.setenv("INFRAME_RANKER", str(artifact))
-    for content in (None, "{}"):
-        if content:
-            artifact.write_text(content)
-        assert not client.get("/search/options").json()["learned"]
-        fallback = client.post("/search",json={**body,"ranking":"learned"})
-        assert fallback.status_code == 200 and fallback.json() == hits
-
-
-def test_sequence_recorded(recorded_library):
-    client = recorded_library
-    response = client.post("/sequence",json={"query":'speech:"accessible" BEFORE ocr:"more information on Video Captions"'})
-    assert response.status_code == 200
-    result = response.json()
-    assert result["matches"] and result["branches"][0]["edges"] > 0
-    for match in result["matches"]:
-        a,b = match["events"]
-        assert a["video_id"] == b["video_id"] and a["end_ms"] <= b["timestamp_ms"]
-    assert client.post("/sequence",json={"query":"bad"}).status_code == 422
-
-
-def test_sequence_phrase_and_abstention(recorded_library):
-    def result(event):
-        response = recorded_library.post("/sequence", json={
-            "query": event + ' BEFORE ocr:"more information on Video Captions"'
-        })
-        assert response.status_code == 200
-        return response.json()
-
-    match = result('phrase:"MAKE VIDEOS ACCESSIBLE"')["matches"][0]["events"][0]
-    assert "make videos accessible" in match["evidence"].lower()
-    assert match["modality"] == "speech" and match["score"] is None
-    for event in ('phrase:"ccessible"', 'phrase:".*"', 'sound:"a ringing telephone"'):
-        rejected = result(event)
-        assert rejected["matches"] == []
-        assert rejected["branches"][0]["status"] == "empty_layer"
 
 
 @pytest.mark.skipif(os.getenv("INFRAME_GENAI") != "1", reason="requires the local Ollama model")

@@ -24,52 +24,6 @@ def test_qa_reports_failing_service(monkeypatch, caplog, error, detail):
     assert any(record.exc_info for record in caplog.records)
 
 
-def test_compile_requires_parser_valid_output(monkeypatch):
-    plan = local_llm.Plan(events=[{"mode":"ocr","text":"EXIT"},{"mode":"visual","text":"door opens"}],
-                          links=[{"op":"OR"}])
-    monkeypatch.setattr(local_llm, "generate", lambda *args: plan)
-    assert client.post("/sequence/compile", json={"query":"EXIT or door opens"}).status_code == 422
-
-
-def test_compilation_escapes_literals_and_preserves_boundary(monkeypatch):
-    plan = local_llm.Plan(events=[{"mode":"phrase","text":'Say "go"'},{"mode":"visual","text":"door opens"}],
-                          links=[{"op":"BEFORE","gap":"125 milliseconds"}])
-    monkeypatch.setattr(local_llm, "generate", lambda *args: plan)
-    response = client.post("/sequence/compile", json={"query":'Say "go" then the door opens within 125 milliseconds'})
-    assert response.status_code == 200
-    from backend.temporal import parse
-    chain, = parse(response.json()["query"])
-    assert chain.events[0].text == 'Say "go"'
-    assert chain.links[0].bound_ms == 125
-
-
-@pytest.mark.parametrize("gap,request_text", [("5 seconds","bell then door"), ("","bell then door within 5 seconds")])
-def test_reject_changed_time_bound(gap, request_text):
-    plan = local_llm.Plan(events=[{"mode":"sound","text":"bell"},{"mode":"visual","text":"door"}],
-                          links=[{"op":"BEFORE","gap":gap}])
-    with pytest.raises(local_llm.InvalidGeneration):
-        local_llm.render(plan, request_text)
-
-
-def test_ground_direction_from_original_event_order():
-    assert local_llm.explicit_relation("bell after light","light","bell","AFTER") == "BEFORE"
-    assert local_llm.explicit_relation("bell then light","bell","light","OVERLAPS") == "BEFORE"
-    assert local_llm.explicit_relation("bell after bell","bell","bell","AFTER") == "AFTER"
-
-
-def test_compiler_rejects_silently_dropped_alternative():
-    plan = local_llm.Plan(events=[{"mode":"sound","text":"bell"},{"mode":"sound","text":"rain"}],
-                          links=[{"op":"BEFORE"}])
-    with pytest.raises(local_llm.InvalidGeneration, match="alternative"):
-        local_llm.render(plan, "bell before rain or music before silence")
-
-def test_compile_model_unavailable(monkeypatch):
-    def unavailable(*args):
-        raise local_llm.ModelUnavailable("Local model unavailable")
-    monkeypatch.setattr(local_llm, "generate", unavailable)
-    assert client.post("/sequence/compile", json={"query": "door then bell"}).status_code == 503
-
-
 @pytest.mark.parametrize("source,abstained", [(0, True), (2, True), (1, False)])
 def test_citation_resolved_from_scoped_evidence(monkeypatch, source, abstained):
     video = uuid4()
@@ -111,23 +65,6 @@ def test_abstain_when_genuine_quote_does_not_answer_question(monkeypatch):
                         if args[-1] is qa.Support else qa.Selection(source=1, answer="blue"))
     response = client.post("/qa", json={"video_id":str(uuid4()), "query":"When does the train leave?"})
     assert response.json()["abstained"] and response.json()["citations"] == []
-
-
-@pytest.mark.parametrize("request_text,expected", [
-    ('Find seeing a door and hearing rain in either order.', 'visual:"a door" AND sound:"rain"'),
-    ('Find the on-screen word START then hearing cheers or the on-screen word STOP before hearing silence.',
-     'ocr:"START" BEFORE sound:"cheers" OR ocr:"STOP" BEFORE sound:"silence"'),
-    ('Find hearing a sneeze followed within 1.5 seconds by someone saying the exact words bless you.',
-     'sound:"a sneeze" BEFORE WITHIN 1.5 SECONDS phrase:"bless you"'),
-    ('Find hearing a bell then seeing a light within .125 seconds.',
-     'sound:"a bell" BEFORE WITHIN 0.125 SECONDS visual:"a light"'),
-    ('Find someone saying the exact phrase "wait 2 seconds or go" and hearing wind in either order.',
-     'phrase:"wait 2 seconds or go" AND sound:"wind"'),
-])
-def test_explicit_compiler_through_api(request_text, expected):
-    response = client.post("/sequence/compile", json={"query":request_text})
-    assert response.status_code == 200, response.text
-    assert response.json()["query"] == expected
 
 
 def test_empty_text_skips_context_encoders(monkeypatch):

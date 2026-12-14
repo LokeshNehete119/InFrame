@@ -34,7 +34,7 @@ Pop-Location
 .\.venv\Scripts\python tests/browser/run.py --screenshots
 ```
 
-The harness exercises invalid uploads, successful transfers, all four indexing stages, no-audio status, a real Tesseract failure and retry, library filtering and sorting, playback, search settings, five retrieval modes, evidence expansion, responsive navigation, sequence interpretation and editing, temporal playback, grounded citations, abstention and loss/recovery of API connectivity. The network interruption and missing OCR executable are controlled faults. All successful search results, transcripts, sequences and answers come from the local backend.
+The harness exercises invalid uploads, successful transfers, all four indexing stages, no-audio status, a real Tesseract failure and retry, library filtering and sorting, playback, five retrieval modes, evidence expansion, responsive navigation, timestamped playback, grounded citations, abstention and loss/recovery of API connectivity. The network interruption and missing OCR executable are controlled faults. All successful search results, transcripts and answers come from the local backend.
 
 ## Benchmarks and labeling
 
@@ -59,6 +59,6 @@ $env:HF_HUB_OFFLINE = '1'
 ## Configuration and backups
 
 - The release scripts use an offline Hugging Face runtime. The Next.js production build includes the chosen NEXT_PUBLIC_API_URL at build time. The setup script chooses loopback. Run one API worker so the model residency lock is shared.
-- The default database account and password are the documented local Compose defaults. For a separately provisioned local database, set DATABASE_URL in the process environment. Store personal configuration outside Git. INFRAME_RANKER can select a different local JSON ranker.
+- The default database account and password are the documented local Compose defaults. For a separately provisioned local database, set DATABASE_URL in the process environment. Store personal configuration outside Git.
 - Copy originals, thumbnails and the PostgreSQL volume as a consistent backup with the services stopped. Copying only videos omits the index and job state. Stopping Compose preserves its named volume.
 - To close the API and frontend while other development tools use PostgreSQL, run `.\scripts\stop.ps1 -KeepDatabase`. Ollama is managed independently.

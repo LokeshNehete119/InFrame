@@ -17,19 +17,6 @@ from backend.evaluate import indexed
 
 FILM = "wai-captions.mp4"
 FIELD = "field-audio.mp4"
-COMPILE = [
-    "Find a dog barking followed by the sound of rain.",
-    "Find the title EXIT on screen while a whistle sounds.",
-    "Find a red bicycle within five seconds after someone says the exact word hello.",
-    "Find a cat asleep.",
-    "Find a person opening a door, then a bell ringing, then someone saying goodbye.",
-]
-ADDITIONAL = [
-    "Show me an applause sound after the word FINISH appears on screen.",
-    "Find a visible green bus and a horn sounding in the same video, in either order.",
-    "Find either the on-screen word START followed by cheering, or the on-screen word STOP followed by silence.",
-    "Find a sneeze followed within 1.5 seconds by someone saying the exact words bless you.",
-]
 QUESTIONS = [
     (FILM, "What do captions make accessible?"),
     (FILM, "Where does the end card say to visit for more information on Video Captions?"),
@@ -84,12 +71,6 @@ def main(root):
     # indexed() performs migration/indexing. Do not start the application worker here.
     client = TestClient(app)
     with indexed([root/FILM, root/FIELD], filenames=True, report=False):
-        for i, prompt in enumerate(COMPILE):
-            response = probe(client, "/sequence/compile", {"query": prompt})
-            if i == 0 and response.is_success:
-                matches = client.post("/sequence", json=response.json()).json()["matches"]
-                print("compiled sequence execution:", [[e["name"], e["timestamp_ms"]] for e in matches[0]["events"]]
-                      if matches else [], flush=True)
         expected = [
             ("speech", 21000, 25300, "videos"),
             ("ocr", 39000, 48000, "w3.org/wai/perspectives"),
@@ -133,8 +114,4 @@ def verify_citations(client, result, key):
 
 
 if __name__ == "__main__":
-    if sys.argv[1:] == ["--additional-queries"]:
-        for prompt in ADDITIONAL:
-            probe(TestClient(app), "/sequence/compile", {"query":prompt})
-    else:
-        main(Path(sys.argv[1]))
+    main(Path(sys.argv[1]))
