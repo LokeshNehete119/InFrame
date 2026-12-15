@@ -74,3 +74,5 @@ These are local research benchmarks with published, controlled and author-review
 [Verification commands and browser fixtures](docs/reproduce.md) · [Model and media attribution](docs/attribution.md) · [Contributor conventions](AGENTS.md)
 
 The project owner has left the license for InFrame's own source undecided. Third-party software, models and recordings retain their respective terms.
+
+To improve on-screen text retrieval for a selected video, see the [measured OCR comparison and optional OCR-only rebuild](PHASE_2_REPORT.md). The rebuild runs separately from the normal upload worker.

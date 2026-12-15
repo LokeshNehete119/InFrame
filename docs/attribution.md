@@ -21,3 +21,7 @@ Application setup fetches the following checkpoints from their publishers. The r
 - **Historical visual QA pilot.** OpenCV's sample collection supplied vtest.avi and Megamind.avi. The pilot references those files by hash. Underlying video rights remain with their respective owners; the samples are excluded from this release. [Source collection](https://github.com/opencv/opencv/tree/4.12.0/samples/data)
 
 The [evaluation log](../EVALUATION.md) identifies which labels came from publishers, controlled transformations and benchmark-author inspection. The open-source licenses of the tools used to process an asset do not establish rights to the asset itself.
+
+The optional Phase 2 OCR sampler adapts the scene-selection filter from Traversaal.ai's MomentSearch at revision 875b55f. It uses PyAV to retain source timestamps and adds independent periodic OCR samples. [Upstream sampler](https://github.com/traversaal-ai/momentsearch/blob/875b55f/src/ingest/frames.py) · [Apache-2.0 license](MomentSearch-LICENSE.txt) · [Upstream NOTICE](MomentSearch-NOTICE.txt)
+
+The optional OCR process uses PaddleOCR and two Apache-2.0 mobile checkpoints. [PaddleOCR](https://github.com/PaddlePaddle/PaddleOCR) · [PP-OCRv5 mobile detection](https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det) · [English mobile recognition](https://huggingface.co/PaddlePaddle/en_PP-OCRv5_mobile_rec)
