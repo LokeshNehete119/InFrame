@@ -5,11 +5,6 @@ try {
     foreach ($tool in @('uv', 'node', 'npm.cmd', 'docker')) { Get-Command $tool | Out-Null }
     $major = & node -p 'process.versions.node.split(".")[0]'
     if ($major -ne '24') { throw 'Install Node.js 24 before setup.' }
-    $ocr = $env:TESSERACT_CMD
-    if (!$ocr) { $ocr = (Get-Command tesseract -ErrorAction SilentlyContinue).Source }
-    if (!$ocr) { $ocr = Join-Path $env:ProgramFiles 'Tesseract-OCR/tesseract.exe' }
-    if (!(Test-Path -LiteralPath $ocr)) { throw 'Install Tesseract with English data or set TESSERACT_CMD.' }
-    if ('eng' -notin (& $ocr --list-langs)) { throw 'Install the Tesseract English language data.' }
     if (!(Test-Path .venv/Scripts/python.exe)) {
         uv venv --python 3.13 .venv
         if ($LASTEXITCODE) { throw 'Python environment creation failed.' }

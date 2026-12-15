@@ -50,7 +50,7 @@ def test_upgrade_and_retry(clip, tmp_path, monkeypatch):
             db.initialize()
             db.initialize()
             with monkeypatch.context() as mp:
-                mp.setenv("TESSERACT_CMD", "missing-tesseract-for-test.exe")
+                mp.setenv("INFRAME_OCR_DETECTOR", "missing-detector-for-test.onnx")
                 with TestClient(api.app) as client:
                     assert wait_for(client, "ocr", "failed")["status"] == "ready"
                     wait_for(client, "speech", "no_audio")

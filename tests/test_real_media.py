@@ -85,7 +85,7 @@ def recorded_library(tmp_path_factory):
 @pytest.mark.parametrize("mode,exact,query,filename,start,end", [
     ("speech", True, "accessible", "wai-captions.mp4", 21000, 25000),
     ("speech", False, "watching movies in noisy places", "wai-captions.mp4", 24000, 30000),
-    ("ocr", False, "more information on Video Captions", "wai-captions.mp4", 39000, 47000),
+    ("ocr", False, "more information on Video Captions", "wai-captions.mp4", 38520, 47000),
     ("sound", False, "a dog barking", "field-audio.mp4", 0, 0),
     ("sound", False, "rain falling", "field-audio.mp4", 10000, 10000),
 ])

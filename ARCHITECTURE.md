@@ -32,7 +32,7 @@ Assign all versions derived from the same footage to one source group. SQL restr
 | Visual | First decoded frame at or after each 2-second boundary. CPU CLIP ViT-B/32 produces 512 coordinates. | The original CLIP text projection, exact cosine ordering. |
 | Speech | FFmpeg resamples the first audio stream to 16 kHz mono. Faster-Whisper Base uses CPU INT8, voice activity detection and greedy decoding. Each timestamped transcript segment receives a normalized 384-coordinate MiniLM embedding. | MiniLM semantic similarity or case-insensitive literal phrase within a single segment. |
 | Sound | FFmpeg resamples to 48 kHz mono. Unfused HTSAT CLAP encodes each 10-second window and the final partial window. | CLAP's paired text projection searches 512-coordinate audio vectors. The evidence is a playable interval. |
-| On-screen Text | English Tesseract runs sparse-text recognition on original frames sampled every 2 seconds, downscaled to a maximum edge of 1,280 pixels. Empty output advances the cursor. | Case-insensitive literal substring of the recognized frame text. |
+| On-screen Text | RapidOCR runs bundled PP-OCRv4 detection and recognition on CPU every 500 ms, downscaled to a maximum edge of 1,280 pixels. Empty output advances the cursor. | Case-insensitive literal substring of the recognized frame text. |
 
 ## Why separate tables and jobs?
 
@@ -53,7 +53,7 @@ Version 002 runs under a transaction and migration lock, records its version, in
 
 `api.py` owns HTTP and lifecycle, `db.py` and `migrations/` own schema changes, `worker.py` owns scheduling, and `stages.py` owns per-modality progress. `audio.py`, `media.py` and `ocr.py` handle media and recognition. `encoder.py` owns neural model residency. `retrieval.py` selects the matching vector space or literal operator. Checkpoint identities are pinned in `model_files.py`. Replacing an encoder requires a versioned migration and reindex for that modality.
 
-Frame sampling can miss short text. Tesseract can interpret scene texture as characters. A 10-second sound result localizes a window, and mixed or overlapping sounds can be difficult to distinguish. Speech chunk boundaries can split a word or phrase. Spoken-language detection runs per chunk, OCR uses English, and the semantic text models are intended primarily for English queries. No relevance threshold has been calibrated for this library.
+Frame sampling can miss short text. OCR can interpret scene texture as characters. A 10-second sound result localizes a window, and mixed or overlapping sounds can be difficult to distinguish. Speech chunk boundaries can split a word or phrase. Spoken-language detection runs per chunk, OCR uses English, and the semantic text models are intended primarily for English queries. No relevance threshold has been calibrated for this library.
 
 [CLIP model](https://huggingface.co/openai/clip-vit-base-patch32) · [Faster-Whisper Base](https://huggingface.co/Systran/faster-whisper-base) · [MiniLM model](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2) · [CLAP feature extraction settings](https://huggingface.co/laion/clap-htsat-unfused/blob/main/preprocessor_config.json)
 
@@ -81,4 +81,4 @@ On Windows, setup installs the pinned dependencies and model snapshots and build
 
 ## Optional OCR-only rebuild
 
-The default worker keeps its existing two-second indexing policy. An offline rebuild can stage scene cuts and quarter-second observations at their original timestamps, then run the two PaddleOCR mobile models in an isolated CPU environment. A preview checks the video's SHA-256 and frame coverage. Explicit publication locks the ready OCR job and swaps only that video's text rows in one database transaction. Existing retrieval seeks to the OCR timestamp and displays the nearest visual thumbnail. The visual vector space and playback files require no migration. [Evaluation, cost and commands](PHASE_2_REPORT.md)
+The worker reuses a RapidOCR engine through the single-model residency lock. Visual frames retain their two-second cadence. Existing completed jobs are preserved. The offline rebuild validates the source digest and timestamp coverage before atomically swapping one video's OCR rows. [Phase 2.1 benchmark and commands](PHASE_2_1_REPORT.md)

@@ -35,7 +35,7 @@ def inspect_video(path: Path) -> float:
         raise InvalidVideo("Could not decode this video.") from exc
 
 
-def samples(path: Path, max_edge=640):
+def samples(path: Path, max_edge=640, interval_ms=INTERVAL_MS):
     with av.open(str(path)) as container:
         stream = inspect_stream(container)
         origin = container.start_time / av.time_base if container.start_time is not None else 0
@@ -50,4 +50,4 @@ def samples(path: Path, max_edge=640):
                 image = frame.to_image()
                 image.thumbnail((max_edge, max_edge))
                 yield timestamp, image
-                target = (timestamp // INTERVAL_MS + 1) * INTERVAL_MS
+                target = (timestamp // interval_ms + 1) * interval_ms

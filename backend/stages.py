@@ -1,6 +1,5 @@
 from .audio import windows, NoAudio
 from .media import samples
-from .ocr import recognize
 
 
 def process(conn, job, path, encoder, stop):
@@ -16,12 +15,12 @@ def process(conn, job, path, encoder, stop):
     state = "ready"
     try:
         if mode == "ocr":
-            for ms, image in samples(path, max_edge=1280):
+            for ms, image in samples(path, max_edge=1280, interval_ms=500):
                 if stop.is_set():
                     return
                 if ms <= job["cursor_ms"]:
                     continue
-                evidence = recognize(image)
+                evidence = encoder.read_text(image)
                 with conn.transaction():
                     if evidence:
                         conn.execute("INSERT INTO ocr_frames VALUES (%s,%s,%s)", (key, ms, evidence))

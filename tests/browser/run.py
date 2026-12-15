@@ -27,12 +27,10 @@ def main():
     with tempfile.TemporaryDirectory() as temp, db.connect() as admin:
         admin.execute(sql.SQL("CREATE SCHEMA {}").format(sql.Identifier(schema)))
         dsn=make_conninfo(db.DSN,options=f"-c search_path={schema},public")
-        # Start with one real OCR executable failure. The browser check restores
-        # this disposable test launcher before clicking Retry.
-        wrapper=Path(temp)/"recognize.cmd"
-        actual=os.getenv("TESSERACT_CMD") or shutil.which("tesseract") or str(Path(os.environ["ProgramFiles"])/"Tesseract-OCR/tesseract.exe")
-        env={**os.environ,"DATABASE_URL":dsn,"INFRAME_DATA":str(Path(temp)/"media"),
-             "TESSERACT_CMD":str(wrapper),"INFRAME_TEST_OCR":actual}
+        from importlib.util import find_spec
+        actual = Path(find_spec("rapidocr_onnxruntime").origin).parent / "models/ch_PP-OCRv4_det_infer.onnx"
+        env = {**os.environ, "DATABASE_URL": dsn, "INFRAME_DATA": str(Path(temp)/"media"),
+               "INFRAME_OCR_DETECTOR": str(Path(temp)/"detector.onnx"), "INFRAME_TEST_OCR": str(actual)}
         try:
             proc=subprocess.Popen([powershell,"-NoProfile","-File","scripts/start.ps1"],env=env)
             try:

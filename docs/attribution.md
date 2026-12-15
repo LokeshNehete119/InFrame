@@ -25,3 +25,5 @@ The [evaluation log](../EVALUATION.md) identifies which labels came from publish
 The optional Phase 2 OCR sampler adapts the scene-selection filter from Traversaal.ai's MomentSearch at revision 875b55f. It uses PyAV to retain source timestamps and adds independent periodic OCR samples. [Upstream sampler](https://github.com/traversaal-ai/momentsearch/blob/875b55f/src/ingest/frames.py) · [Apache-2.0 license](MomentSearch-LICENSE.txt) · [Upstream NOTICE](MomentSearch-NOTICE.txt)
 
 The optional OCR process uses PaddleOCR and two Apache-2.0 mobile checkpoints. [PaddleOCR](https://github.com/PaddlePaddle/PaddleOCR) · [PP-OCRv5 mobile detection](https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det) · [English mobile recognition](https://huggingface.co/PaddlePaddle/en_PP-OCRv5_mobile_rec)
+
+Normal upload OCR uses the Apache-2.0 RapidOCR ONNX distribution, its bundled PP-OCRv4 detection and recognition models, and ONNX Runtime CPU. The project installs the upstream wheel with its own notices. [RapidOCR](https://github.com/RapidAI/RapidOCR) · [Tested distribution](https://pypi.org/project/rapidocr-onnxruntime/1.4.4/)

@@ -34,7 +34,7 @@ Pop-Location
 .\.venv\Scripts\python tests/browser/run.py --screenshots
 ```
 
-The harness exercises invalid uploads, successful transfers, all four indexing stages, no-audio status, a real Tesseract failure and retry, library filtering and sorting, playback, five retrieval modes, evidence expansion, responsive navigation, timestamped playback, grounded citations, abstention and loss/recovery of API connectivity. The network interruption and missing OCR executable are controlled faults. All successful search results, transcripts and answers come from the local backend.
+The harness exercises invalid uploads, successful transfers, all four indexing stages, no-audio status, a missing OCR detector and retry, library filtering and sorting, playback, five retrieval modes, evidence expansion, responsive navigation, timestamped playback, grounded citations, abstention and loss/recovery of API connectivity. The network interruption and missing OCR executable are controlled faults. All successful search results, transcripts and answers come from the local backend.
 
 ## Benchmarks and labeling
 

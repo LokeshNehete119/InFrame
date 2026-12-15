@@ -17,6 +17,11 @@ def search(encoder, query, limit, mode="visual", exact=False, video_ids=None, wh
     if mode == "ocr" or (mode == "speech" and exact):
         score = "NULL::float"
         predicate = "strpos(lower(f.evidence), lower(%(query)s)) > 0"
+        if mode == "ocr" and " " in query:
+            # OCR can collapse a word gap in title text (e.g. VideoCaptions).
+            # Preserve literal matches and the original evidence used for playback.
+            spaced = r"regexp_replace(f.evidence, '([a-z])([A-Z])', '\1 \2', 'g')"
+            predicate = f"({predicate} OR strpos(lower({spaced}), lower(%(query)s)) > 0)"
         if whole_phrase:
             literal = re.sub(r'([\\.^$|?*+(){}\[\]])', r'\\\1', query)
             left = r"\m" if re.match(r"\w", query[0]) else ""

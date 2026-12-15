@@ -16,7 +16,7 @@
 
 ## Run on Windows
 
-Use 64-bit Windows, Python 3.13 with **uv**, Node.js 24 with npm, Docker Desktop running Linux containers, and Tesseract with English data. Install Ollama for local QA. Start Docker Desktop and Ollama before setup. A 16 GB machine is the tested target. CUDA and paid API keys are unnecessary.
+Use 64-bit Windows, Python 3.13 with **uv**, Node.js 24 with npm and Docker Desktop running Linux containers. Install Ollama for local QA. Start Docker Desktop and Ollama before setup. A 16 GB machine is the tested target. CUDA and paid API keys are unnecessary.
 
 From PowerShell at the repository root, run setup once with network access. It creates or checks the project environment, syncs the Python lock, downloads the pinned retrieval models, pulls the database image and language model, installs the npm lock and builds the web app.
 
@@ -35,7 +35,7 @@ In a second terminal, stop the web app, worker and database using the following 
 
 - **Search without Ollama.** Use `.\scripts\setup.ps1 -SkipLanguageModel`. Search Videos works without a language model.
 - **Local services.** The web app listens on 127.0.0.1:3000, FastAPI on 127.0.0.1:8000 and PostgreSQL on 127.0.0.1:55432. Keep Ollama on loopback port 11434. These are single-user services with no authentication. The startup script uses local model files and the installed Docker image.
-- **Storage.** Back up the Compose PostgreSQL volume and `data/<video UUID>/` folders together. Keep the same Compose project when upgrading. `INFRAME_DATA` and `DATABASE_URL` can select an alternate private library. `TESSERACT_CMD` selects a nonstandard Tesseract installation. Set overrides before startup.
+- **Storage.** Back up the Compose PostgreSQL volume and `data/<video UUID>/` folders together. Keep the same Compose project when upgrading. `INFRAME_DATA` and `DATABASE_URL` can select an alternate private library. Set overrides before startup.
 - **Troubleshooting.** If the API is unavailable, check Docker Desktop and the start terminal. For QA errors, check `ollama list` for `qwen2.5:3b`. For unsupported browser playback, use 8-bit H.264 4:2:0 with AAC. [Local API reference](http://127.0.0.1:8000/docs)
 
 ## Architecture
@@ -47,7 +47,7 @@ flowchart TD
     API -->|"queue and progress"| DB["PostgreSQL + pgvector"]
     DB --> Worker["CPU worker · one inference model at a time"]
     Media --> Worker
-    Worker -->|"PyAV frames → CLIP / Tesseract"| DB
+    Worker -->|"PyAV frames → CLIP / RapidOCR"| DB
     Worker -->|"audio windows → Faster-Whisper + MiniLM / CLAP"| DB
     API --> Retrieval["Modality search · RRF"]
     DB --> Retrieval
@@ -75,4 +75,4 @@ These are local research benchmarks with published, controlled and author-review
 
 The project owner has left the license for InFrame's own source undecided. Third-party software, models and recordings retain their respective terms.
 
-To improve on-screen text retrieval for a selected video, see the [measured OCR comparison and optional OCR-only rebuild](PHASE_2_REPORT.md). The rebuild runs separately from the normal upload worker.
+New uploads use local RapidOCR at half-second intervals. Existing videos can receive an [OCR-only rebuild](PHASE_2_1_REPORT.md) without changing their visual, speech or sound indexes.

@@ -68,10 +68,7 @@ const assert = require("node:assert/strict");
       ".cache/phase6a/heldout/lesson.mp4",
     );
     await page.getByRole("button", { name: "Retry On-screen Text" }).waitFor();
-    fs.writeFileSync(
-      process.env.TESSERACT_CMD,
-      '@echo off\r\n"' + process.env.INFRAME_TEST_OCR + '" %*\r\n',
-    );
+    fs.copyFileSync(process.env.INFRAME_TEST_OCR, process.env.INFRAME_OCR_DETECTOR);
     await button("Retry On-screen Text").click();
     await page.waitForFunction(
       () => document.querySelectorAll(".stage.ready").length === 4,

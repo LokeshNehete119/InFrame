@@ -31,6 +31,11 @@ class Encoder:
             return
         self.model = self.processor = self.kind = None
         gc.collect()
+        if kind == "ocr":
+            from .ocr import load_rapid
+            self.model = load_rapid()
+            self.kind = kind
+            return
         folder = str(path(kind))
         if kind == "whisper":
             from faster_whisper import WhisperModel
@@ -45,6 +50,12 @@ class Encoder:
             self.processor = processor.from_pretrained(folder, local_files_only=True, use_fast=False)
             self.model = model.from_pretrained(folder, local_files_only=True).cpu().eval()
         self.kind = kind
+
+    def read_text(self, image):
+        from .ocr import rapid_text
+        with self.lock:
+            self._load("ocr")
+            return rapid_text(self.model, image)
 
     def transcribe(self, audio):
         with self.lock:
