@@ -1,4 +1,5 @@
 """Own the local web process and give the indexing worker time to finish its current sample."""
+import asyncio
 import os
 from pathlib import Path
 import shutil
@@ -49,7 +50,12 @@ def serve():
         watcher.start()
         try:
             print("Open http://127.0.0.1:3000. Run scripts/stop.ps1 to close the workspace.", flush=True)
-            server.run()
+            if sys.platform == "win32":
+                # Python 3.13's proactor can skip detaching a reset media
+                # socket. Server.wait_closed() then holds the workspace lock.
+                asyncio.run(server.serve(), loop_factory=asyncio.SelectorEventLoop)
+            else:
+                server.run()
             if not server.started or web.poll() not in (None, 0):
                 raise RuntimeError("A service failed to start or exited unexpectedly.")
         finally:

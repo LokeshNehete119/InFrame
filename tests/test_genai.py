@@ -80,7 +80,7 @@ def test_summary_skips_empty_intervals_and_preserves_citations(monkeypatch):
             for i, t in enumerate([0, 10000, 20000])]
     monkeypatch.setattr(qa, "timeline", lambda key, mode: rows if mode == "speech" else [])
     def choose(encoder, prompt, content, schema):
-        return schema(opening=1, middle=0, closing=1)
+        return schema(points=[{"source":1,"topic":"topic 0"},{"source":2,"topic":"topic 2"}])
     monkeypatch.setattr(qa, "generate", choose)
     result = client.post("/summary", json={"video_id": str(uuid4())}).json()
     assert [b["citations"][0]["timestamp_ms"] for b in result["bullets"]] == [0, 20000]
@@ -143,7 +143,7 @@ def test_summary_uses_one_call_and_withholds_noisy_ocr(monkeypatch):
         calls.append(content)
         assert "fragment" not in content and "WATER" not in content
         assert content.count("useful technique") == 1
-        return schema(opening=1, middle=0, closing=1)
+        return schema(points=[{"source":1,"topic":"useful technique"},{"source":2,"topic":"reviewing results"}])
     monkeypatch.setattr(qa, "generate", choose)
     assert len(qa.summarize(None, uuid4())["bullets"]) == 2
     assert len(calls) == 1
@@ -159,3 +159,24 @@ def test_durations_reuse_simultaneous_ocr_without_inventing_an_onset(monkeypatch
     monkeypatch.setattr(qa, "generate", generate)
     result = qa.select(None, "Which durations are mentioned?", [speech, screen])
     assert result["citations"] == [speech, screen]
+
+
+def test_plural_subject_with_predicate_uses_ordinary_qa():
+    assert not qa.LIST_QUERY.search("What colors need sufficient contrast?")
+    assert qa.LIST_QUERY.search("Which ingredients are mentioned?")
+    assert qa.LIST_QUERY.search("List the ingredients.")
+
+
+def test_summary_draft_is_never_returned_as_a_fact(monkeypatch):
+    rows = [dict(timestamp_ms=t, end_ms=t+400, modality="speech", evidence=s) for t,s in [
+        (0,"The hikers study the mountain map."),
+        (1000,"The return trip takes two hours."),
+        (19000,"Everyone arrives home before sunset.")]]
+    monkeypatch.setattr(qa,"timeline",lambda key,mode: rows if mode=="speech" else [])
+    def choose(encoder,prompt,content,schema):
+        return schema(points=[{"topic":"Mountain map and an invented compass", "source":1},
+                              {"topic":"Return trip takes two hours", "source":1}])
+    monkeypatch.setattr(qa,"generate",choose)
+    result = qa.summarize(None,uuid4())
+    assert [b["answer"] for b in result["bullets"]] == [r["evidence"] for r in rows[:2]]
+    assert [b["citations"] for b in result["bullets"]] == [[rows[0]], [rows[1]]]
