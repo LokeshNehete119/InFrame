@@ -90,7 +90,9 @@ export default function Questions({ api, videos, play }: Props) {
           <p>{item.answer}</p>
           {item.citations.map((h) => (
             <div key={h.modality + h.timestamp_ms}>
-              <blockquote>{h.evidence}</blockquote>
+              {answer ? <blockquote>{h.evidence}</blockquote> : h.evidence !== item.answer && (
+                <details><summary>Original evidence</summary><blockquote>{h.evidence}</blockquote></details>
+              )}
               <button className="stamp" onClick={() => play(h)}>
                 {h.name} · {h.modality} · {(h.timestamp_ms / 1000).toFixed(3)} s
                 {h.end_ms !== null && " – " + (h.end_ms / 1000).toFixed(3) + " s"}

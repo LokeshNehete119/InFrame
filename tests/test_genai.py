@@ -76,11 +76,11 @@ def test_empty_text_skips_context_encoders(monkeypatch):
     assert result.json()["abstained"] and calls[0] == "speech" and "ocr" in calls
 
 def test_summary_skips_empty_intervals_and_preserves_citations(monkeypatch):
-    rows = [dict(timestamp_ms=t, end_ms=t+900, evidence=f"Topic {i}.", modality="speech")
+    rows = [dict(timestamp_ms=t, end_ms=t+900, evidence="fragment." if i == 1 else f"The film explains topic {i}.", modality="speech")
             for i, t in enumerate([0, 10000, 20000])]
     monkeypatch.setattr(qa, "timeline", lambda key, mode: rows if mode == "speech" else [])
     def choose(encoder, prompt, content, schema):
-        return schema(source=0 if "Topic 1." in content else 1)
+        return schema(opening=1, middle=0, closing=1)
     monkeypatch.setattr(qa, "generate", choose)
     result = client.post("/summary", json={"video_id": str(uuid4())}).json()
     assert [b["citations"][0]["timestamp_ms"] for b in result["bullets"]] == [0, 20000]
@@ -112,3 +112,50 @@ def test_summary_preserves_both_halves_of_a_statement():
     second = dict(evidence="15 minutes. Next topic.", timestamp_ms=700, end_ms=1500, modality="speech")
     assert qa.summary_sources([first, second], []) == [
         ("The flight takes 15 minutes.", [first, second]), ("Next topic.", [second])]
+
+
+def test_list_qa_validates_phrases_and_keeps_distinct_sources(monkeypatch):
+    rows = [
+        dict(modality="ocr", evidence="12 weeks", timestamp_ms=2750),
+        dict(modality="speech", evidence="We start with two days.", timestamp_ms=2500),
+    ]
+    def generate(encoder, prompt, content, schema):
+        if schema is qa.Support:
+            return schema(supported=True)
+        return schema(items=[dict(source=i, phrase=s) for i,s in [
+            (1, "12 weeks"), (2, "two days"), (2, "TWO days"), (1, "99 weeks")]])
+    monkeypatch.setattr(qa, "generate", generate)
+    result = qa.select(None, "What durations are listed?", rows)
+    assert result["answer"] == "two days, 12 weeks"
+    assert [c["timestamp_ms"] for c in result["citations"]] == [2500,2750]
+
+
+def test_summary_uses_one_call_and_withholds_noisy_ocr(monkeypatch):
+    speech = [
+        dict(timestamp_ms=t, end_ms=t+500, modality="speech", evidence=s)
+        for t,s in [(0, "The film explains a useful technique."), (5000, "is a stray fragment."),
+                    (10000, "The film explains a useful technique!"), (15000, "We finish by reviewing the results.")]
+    ]
+    ocr = [dict(timestamp_ms=5500, end_ms=None, modality="ocr", evidence="@WATER_MARK XYZ")]
+    monkeypatch.setattr(qa, "timeline", lambda key, mode: speech if mode=="speech" else ocr)
+    calls = []
+    def choose(encoder, prompt, content, schema):
+        calls.append(content)
+        assert "fragment" not in content and "WATER" not in content
+        assert content.count("useful technique") == 1
+        return schema(opening=1, middle=0, closing=1)
+    monkeypatch.setattr(qa, "generate", choose)
+    assert len(qa.summarize(None, uuid4())["bullets"]) == 2
+    assert len(calls) == 1
+
+
+def test_durations_reuse_simultaneous_ocr_without_inventing_an_onset(monkeypatch):
+    speech = dict(modality="speech", evidence="Six hours, eight hours.", timestamp_ms=1000, end_ms=3400)
+    screen = dict(modality="ocr", evidence="EIGHT HOURS", timestamp_ms=2500, end_ms=None)
+    def generate(encoder, prompt, content, schema):
+        if schema is qa.Support:
+            return schema(supported=True)
+        return schema(items=[dict(source=1, phrase=p) for p in ("six hours","eight hours")])
+    monkeypatch.setattr(qa, "generate", generate)
+    result = qa.select(None, "Which durations are mentioned?", [speech, screen])
+    assert result["citations"] == [speech, screen]

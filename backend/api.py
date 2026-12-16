@@ -162,7 +162,15 @@ def summary(body: SummaryRequest):
 def grounded_call(operation, *args):
     from .local_llm import ModelUnavailable
     try:
-        return operation(encoder, *args)
+        from .qa_trace import request_trace
+        with request_trace(args[0] if len(args) == 2 else "Summarize Video", args[-1]) as trace:
+            result = operation(encoder, *args)
+            if trace is not None:
+                trace["result"] = result
+                if not result["abstained"]:
+                    trace["selected"] = [h for item in result.get("bullets", [result])
+                                         for h in item["citations"]]
+            return result
     except ModelUnavailable as exc:
         logging.getLogger(__name__).exception("Local Ollama request failed during video QA")
         raise HTTPException(503, str(exc)) from exc

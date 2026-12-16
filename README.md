@@ -78,3 +78,5 @@ The project owner has left the license for InFrame's own source undecided. Third
 New uploads use local RapidOCR at half-second intervals. Existing videos can receive an [OCR-only rebuild](PHASE_2_1_REPORT.md) without changing their visual, speech or sound indexes.
 
 The [grounded QA and summarization report](PHASE_3_REPORT.md) includes the two-video acceptance results, citation checks and CPU timings.
+
+The [Phase 3.1 acceptance report](PHASE_3_1_REPORT.md) covers multi-source answers, summary quality, citation playback and opt-in local diagnostics.

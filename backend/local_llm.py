@@ -1,4 +1,6 @@
 """CPU-only structured generation through the local Ollama service."""
+from time import perf_counter
+from .qa_trace import active
 import json
 import httpx
 from pydantic import ValidationError
@@ -23,14 +25,25 @@ def generate(encoder, system, content, schema):
                     "num_predict": 600, "temperature": 0, "seed": 17},
         "messages": [{"role": "system", "content": system}, {"role": "user", "content": content}],
     }
+    trace = active.get()
+    call = {"schema": schema.__name__, "messages": payload["messages"]}
+    start = perf_counter()
     with encoder.external_inference(), httpx.Client(trust_env=False, timeout=180) as client:
         try:
             response = client.post(HOST + "/api/chat", json=payload)
             response.raise_for_status()
         except httpx.HTTPError as exc:
             raise ModelUnavailable(f"Check the local Ollama server and installed {MODEL} model.") from exc
+        finally:
+            if trace is not None:
+                elapsed = round((perf_counter() - start)*1000)
+                trace["verification_ms" if schema.__name__ == "Support" else "generation_ms"] += elapsed
+                call["elapsed_ms"] = elapsed
+                trace["calls"].append(call)
         try:
             body = response.json()
+            if trace is not None:
+                call["response"] = body
             if not isinstance(body, dict) or not isinstance(body.get("message"), dict):
                 raise InvalidGeneration("Ollama returned an incomplete response. Try a shorter request.")
             if body.get("done_reason") == "length":
