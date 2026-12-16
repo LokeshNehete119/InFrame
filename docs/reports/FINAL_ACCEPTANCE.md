@@ -75,7 +75,7 @@ Pop-Location
 .\scripts\start.ps1
 ```
 
-For a lifecycle check, open a cited result in Edge, seek, close playback and submit another QA request. From a second terminal run `.\scripts\stop.ps1 -KeepDatabase`, then restart normally. Private request tracing is opt-in as documented in PHASE_3_1_REPORT.md.
+For a lifecycle check, open a cited result in Edge, seek, close playback and submit another QA request. From a second terminal run `.\scripts\stop.ps1 -KeepDatabase`, then restart normally. Private request tracing is opt-in as documented in the [QA report](PHASE_3_1_REPORT.md).
 ## Final summary and fresh QA observations
 
 **Sounding rockets** · 14.57 s

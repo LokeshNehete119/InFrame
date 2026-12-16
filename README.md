@@ -1,82 +1,112 @@
 # InFrame
 
-**Find a moment in your own video library.** Search for a scene, a line of dialogue, a sound or words on screen, then play the original recording at the matching timestamp. InFrame runs on a Windows laptop using CPU inference. Uploads, indexes and queries stay on the machine after the initial dependency and model downloads.
+Search a local video library by **what you see, hear, read or remember someone saying**. Open a result to play the original recording at the matching moment. Ask a question about one video and follow its citations back to the source.
 
-![InFrame visual search results from a VOA street conversation](docs/screenshots/search.png)
+InFrame runs on a Windows CPU. Once dependencies and models are installed, indexing, search and answer generation run locally.
 
-## From query to playback
+## Three workspaces
 
-| Workspace | Try it | What you get |
-| --- | --- | --- |
-| Search Videos | `two people talking on a city sidewalk` | Timestamped thumbnails. **All** combines the four ranked lists using reciprocal rank fusion (RRF). Open **Evidence** to inspect the contributing moments. |
-| Search Videos · Speech | `introducing yourself`, or **Exact phrase** with `I am Pete` | A transcript excerpt and its start and end times. A phrase must occur inside one indexed segment. |
-| Search Videos · On-screen Text / Sound | `more information` / `a bird singing` | Recognized text at a frame, or an audio interval to listen to. Sound similarity is a ranking signal. |
-| Chat with Video | `What do captions make accessible?` on W3C's *Video Captions* | A grounded answer with a quoted, playable citation. Summarize Video returns cited points across the timeline. Unsupported requests can abstain. |
-| Video Library | Select an indexed video | Inspect indexing status and play the original. |
+### Search Videos
+
+Search one modality or choose **All** to combine nearby matches. Expand **Evidence** to see which frames, transcript segments, sounds and on-screen words contributed to a result. Each observation keeps its own playback time.
+
+![Search Videos showing visual matches for two people talking on a city sidewalk](docs/screenshots/search.png)
+
+### Chat with Video
+
+Select a video to ask a question or generate a summary. Answers include playable quotations and can abstain when evidence is insufficient. Summary bullets use the indexed wording, so transcription errors can carry through.
+
+![Chat with Video showing a grounded answer with a playable speech citation](docs/screenshots/chat.png)
+
+### Video Library
+
+Upload an original, filter by filename, sort by duration and check progress. Each index becomes searchable when it finishes. Retry a failed stage independently.
+
+![Video Library showing four videos with independent indexing states](docs/screenshots/library.png)
+
+Screenshots feature Voice of America’s *Let’s Learn English, Lesson 1* and W3C WAI’s *Video Captions*. [Footage credits and model terms](docs/attribution.md)
 
 ## Run on Windows
 
-Use 64-bit Windows, Python 3.13 with **uv**, Node.js 24 with npm and Docker Desktop running Linux containers. Install Ollama for local QA. Start Docker Desktop and Ollama before setup. A 16 GB machine is the tested target. CUDA and paid API keys are unnecessary.
+Use 64-bit Windows, Python 3.13, uv, Node.js 24 with npm and Docker Desktop with Linux containers. The tested laptop had a Ryzen 5 5600H and 16 GB RAM. No GPU or API key is required. Allow disk space for model weights, originals, thumbnails and the database.
 
-From PowerShell at the repository root, run setup once with network access. It creates or checks the project environment, syncs the Python lock, downloads the pinned retrieval models, pulls the database image and language model, installs the npm lock and builds the web app.
+1. Start Docker Desktop. For chat and summaries, install and start Ollama.
+2. From PowerShell at the repository root, run setup once with network access. It syncs the dependency locks, downloads the retrieval models, pulls the database image and Qwen, then builds the frontend. For search alone, substitute `.\scripts\setup.ps1 -SkipLanguageModel` for the first command.
 
-```powershell
-.\scripts\setup.ps1
-.\scripts\start.ps1
-```
+   ```powershell
+   .\scripts\setup.ps1
+   .\scripts\start.ps1
+   ```
 
-Open **[127.0.0.1:3000](http://127.0.0.1:3000)**. Keep the start terminal open. Choose **Add video** and select an H.264 MP4 up to 512 MiB, one hour and 4K frame area. The library shows transfer progress, followed by independent indexing states. A missing soundtrack appears as **no audio**. For a failed stage, fix the reported problem and use its **Retry** button.
+3. Open [InFrame](http://127.0.0.1:3000) and choose **Add video**. Use an H.264 MP4 up to 512 MiB, one hour and 3840 × 2160 pixels in frame area. For browser playback, prefer 8-bit 4:2:0 video and AAC audio.
+4. Keep the start terminal open. On subsequent runs, use only `.\scripts\start.ps1`. To shut down, run `.\scripts\stop.ps1` in a second terminal. The database volume persists. Ollama runs separately.
 
-In a second terminal, stop the web app, worker and database using the following command. The library volume and original files are preserved.
+Keep these unauthenticated services on loopback. The frontend uses port 3000, [FastAPI](http://127.0.0.1:8000/docs) uses 8000, PostgreSQL uses 55432 and Ollama uses 11434. Back up the Compose volume and `data/` together. [Configuration, testing and recovery](docs/reproduce.md)
 
-```powershell
-.\scripts\stop.ps1
-```
+## Verified examples
 
-- **Search without Ollama.** Use `.\scripts\setup.ps1 -SkipLanguageModel`. Search Videos works without a language model.
-- **Local services.** The web app listens on 127.0.0.1:3000, FastAPI on 127.0.0.1:8000 and PostgreSQL on 127.0.0.1:55432. Keep Ollama on loopback port 11434. These are single-user services with no authentication. The startup script uses local model files and the installed Docker image.
-- **Storage.** Back up the Compose PostgreSQL volume and `data/<video UUID>/` folders together. Keep the same Compose project when upgrading. `INFRAME_DATA` and `DATABASE_URL` can select an alternate private library. Set overrides before startup.
-- **Troubleshooting.** If the API is unavailable, check Docker Desktop and the start terminal. For QA errors, check `ollama list` for `qwen2.5:3b`. For unsupported browser playback, use 8-bit H.264 4:2:0 with AAC. [Local API reference](http://127.0.0.1:8000/docs)
+These results come from [local acceptance testing](docs/reports/FINAL_ACCEPTANCE.md) with W3C WAI’s [Colors with Good Contrast](https://www.w3.org/WAI/perspective-videos/contrast/) and a short park clip. Times are playback positions.
 
-## Architecture
+| Mode | Query or question | Observed result |
+| --- | --- | --- |
+| Visual | `an older man on a sofa looking at a tablet` | Man using a tablet at 42.00 s |
+| Speech | `foreground and background colors need sufficient contrast` | Narration at 20.70 s |
+| Speech · Exact phrase | `links, icons` | Transcript at 28.10 s |
+| On-screen Text | `Good Contrast` | Title at 2.00 s |
+| All | `colors with good contrast` | Opening at 2.52 s |
+| Chat | What colors need sufficient contrast? | Foreground and background colours, cited at 20.70 s on retest |
+| Chat | What is the narrator's bank account number? | Abstained |
+
+## How it works
 
 ```mermaid
 flowchart TD
-    UI["Next.js · TypeScript workspace"] --> API["FastAPI on loopback"]
-    API -->|"upload"| Media["UUID folders · original MP4 and thumbnails"]
-    API -->|"queue and progress"| DB["PostgreSQL + pgvector"]
-    DB --> Worker["CPU worker · one inference model at a time"]
-    Media --> Worker
-    Worker -->|"PyAV frames → CLIP / RapidOCR"| DB
-    Worker -->|"audio windows → Faster-Whisper + MiniLM / CLAP"| DB
-    API --> Retrieval["Modality search · RRF"]
-    DB --> Retrieval
-    Retrieval --> QA["LangChain · quote selection + support check via Ollama"]
-    QA -->|"citation or abstention"| UI
-    Retrieval --> UI
+    UI["Next.js · React · TypeScript · Tailwind CSS"] --> API["FastAPI + Uvicorn"]
+    API -->|Upload| Files["Original MP4 and thumbnails on disk"]
+    API -->|Queue jobs| DB[("PostgreSQL 16 + pgvector")]
+    Files --> Worker["Python worker · PyAV / FFmpeg"]
+    DB -->|One stage at a time| Worker
+    Worker --> V["CLIP · frames"]
+    Worker --> S["Whisper + MiniLM · speech"]
+    Worker --> A["CLAP · sounds"]
+    Worker --> T["RapidOCR · screen text"]
+    V & S & A & T --> DB
+    API -->|Search| R["Per-modality retrieval"]
+    DB -->|Completed indexes| R
+    R -->|All| F["Group by time and fuse ranks"]
+    F --> P["Playable moments and evidence"]
+    R -->|Single mode| P
+    API -->|Question or summary| G["Grounded RAG · LangChain + Ollama"]
+    DB -->|Selected video · ready speech and OCR| G
+    G -->|Verify answer or select original statements| C["Citations or abstention"]
+    P & C --> UI
 ```
 
-Each encoder has its own vector space. Fusion uses ranks to combine evidence across those spaces. Frame timestamps and speech or sound intervals remain distinct from indexing through playback. Visual and sound embeddings help locate moments; factual QA relies on indexed speech and OCR. [Architecture and trade-offs](ARCHITECTURE.md)
+| Index | CPU model and granularity |
+| --- | --- |
+| Visual | CLIP ViT-B/32 embeds a frame every 2 seconds. |
+| Speech | Faster-Whisper Base INT8 transcribes speech. all-MiniLM-L6-v2 embeds each segment. Exact phrases must fit inside one segment. |
+| Sound | LAION CLAP HTSAT unfused encodes 10-second windows and the final partial window. |
+| On-screen Text | RapidOCR with PP-OCRv4 and ONNX Runtime reads frames every 500 ms for literal substring search. |
 
-## What has been measured
+Each neural index has its own vector space. **All** uses reciprocal rank fusion (RRF) so a high score in one space never needs to be compared directly with a score in another.
 
-| Experiment | Observation | Scope |
+For retrieval-augmented generation (RAG), Qwen2.5 3B Instruct selects textual evidence and checks answer support. Visual and sound matches help navigate the video. They cannot substantiate a factual answer. [Architecture and trade-offs](ARCHITECTURE.md)
+
+## Measurements and limits
+
+| Check | Result | Conditions |
 | --- | --- | --- |
-| Unified ranking | MRR@5 **0.574** with default RRF and **0.837** with the offline learned reranker | Nine answerable queries on three held-out videos. Both methods returned hits for all six absent queries. |
-| CPU indexing | **488 seconds of footage in 199 seconds**, peak sampled process-tree RSS **954 MiB** | Seven files, longest about five minutes. Memory excludes PostgreSQL and desktop services. |
-| Search latency | Eight distinct queries had **2.07 s median / 2.68 s p95**. Repeating them gave **0.13 s / 0.15 s**. | Seven-video CPU benchmark. The small sample makes p95 sensitive to individual requests. |
-| Grounded QA | Correct abstention **3/3** on unsupported questions; answer coverage **0/2** on answerable ones | Five held-out questions. OCR misses and overly strict support checks can hide real answers. ASR can mishear names even when playback time is correct. |
+| Indexing | 95.55 s for 63.72 s of narrated video and 11.46 s for 5.76 s of park footage | Upload through all four indexes ready, polled once per second |
+| Search | 53–1,770 ms | Nine Edge searches on those two videos, click to HTTP response, excluding playback |
+| Grounded QA | 22.33–34.89 s | Three requests for the same free-footage offer on an editing video, all citing 15.85 s |
+| Memory | 2,901 MiB peak sampled RSS | Backend and Ollama during fresh indexing and retrieval, excluding Edge, PostgreSQL and OS. Shared pages may count twice. |
+| Historical ranking | RRF MRR@5 of 0.574 and Recall@5 of 0.889 | Nine answerable queries on three held-out videos. All six absent queries also returned hits. |
 
-These are local research benchmarks with published, controlled and author-reviewed judgments. Two false repeated-event paths were removed on fresh footage; the primary set had no valid positive recall denominator. The optional SmolVLM trial remains evaluation-only. [Full measurements, provenance and limitations](EVALUATION.md)
+These are small, single-machine observations. In the [final acceptance run](docs/reports/FINAL_ACCEPTANCE.md), visual search found the park, while **All** ranked the wrong video first for `a green park in sunshine`. Sound correctness lacked independent listening verification. A citation confirms where text came from, but ASR errors and omissions can still affect the answer.
 
-## Reproduction and project terms
+[Benchmark methods and historical results](docs/reports/EVALUATION.md) · [Report archive](docs/reports/README.md) · [Contributor guide](AGENTS.md)
 
-[Verification commands and browser fixtures](docs/reproduce.md) · [Model and media attribution](docs/attribution.md) · [Contributor conventions](AGENTS.md)
+## License
 
-The project owner has left the license for InFrame's own source undecided. Third-party software, models and recordings retain their respective terms.
-
-New uploads use local RapidOCR at half-second intervals. Existing videos can receive an [OCR-only rebuild](PHASE_2_1_REPORT.md) without changing their visual, speech or sound indexes.
-
-The [grounded QA and summarization report](PHASE_3_REPORT.md) includes the two-video acceptance results, citation checks and CPU timings.
-
-The [Phase 3.1 acceptance report](PHASE_3_1_REPORT.md) covers multi-source answers, summary quality, citation playback and opt-in local diagnostics.
+No license has been selected for InFrame’s original code. [Third-party licenses, notices and attribution](docs/attribution.md) apply to their respective components.

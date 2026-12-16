@@ -8,7 +8,7 @@ Original SHA-256 digests:
 - Editing video: `b31ae86091aea1ff89b6f054aa7cd1727dc5eada04b3bece4316e0aae0ff9b71`
 - Trophy video: `fbd86490164fe0652b1f81f065fe25cdc64f74ac4c9f49495379378071e724d0`
 
-The [sampler](evaluation/phase2_ocr.py) adapts MomentSearch's FFmpeg scene-change filter to the existing PyAV libraries. It decodes once and uses the original presentation timestamps for all observations. The evaluated hybrid supplements the existing two-second grid with cuts at a scene score above 0.3 (upstream default 0.4). A separate quarter-second grid tests captions changing within shots. Both recognizers receive the very same lossless PNGs, downscaled to a maximum edge of 1280 pixels. The half-second and one-second comparisons select the first dense sample in each corresponding time bin. No visual embeddings were recomputed.
+The [sampler](../../evaluation/phase2_ocr.py) adapts MomentSearch's FFmpeg scene-change filter to the existing PyAV libraries. It decodes once and uses the original presentation timestamps for all observations. The evaluated hybrid supplements the existing two-second grid with cuts at a scene score above 0.3 (upstream default 0.4). A separate quarter-second grid tests captions changing within shots. Both recognizers receive the very same lossless PNGs, downscaled to a maximum edge of 1280 pixels. The half-second and one-second comparisons select the first dense sample in each corresponding time bin. No visual embeddings were recomputed.
 
 On the editing clip, hybrid sampling selected 59 frames versus 39 periodic frames. Inspection of the 20 additional frames showed numerous flash and dissolve transitions. It captured the editing timeline transition at 29.333 s but did not select either short caption at 18.266 or 26.266 s. On the trophy clip it added zero frames to the three periodic frames. These observations support testing OCR cadence separately. They do not establish a CLIP retrieval gain.
 
@@ -49,7 +49,7 @@ First localized result among the search API’s default twelve returned rows. Da
 
 ## Windows CPU compatibility
 
-Tested in a disposable CPython 3.13 Windows x64 environment with PaddlePaddle 3.3.1, PaddleOCR 3.8.0 and PaddleX 3.8.0. Default oneDNN execution raised `NotImplementedError` converting a double-array attribute. Disabling MKLDNN allowed the same mobile detector and English recognizer to run with four CPU threads. Local-directory loading reproduced the first trophy-frame result offline. The normal InFrame environment does not load Paddle. [Upstream attribution, license and model links](docs/attribution.md)
+Tested in a disposable CPython 3.13 Windows x64 environment with PaddlePaddle 3.3.1, PaddleOCR 3.8.0 and PaddleX 3.8.0. Default oneDNN execution raised `NotImplementedError` converting a double-array attribute. Disabling MKLDNN allowed the same mobile detector and English recognizer to run with four CPU threads. Local-directory loading reproduced the first trophy-frame result offline. The normal InFrame environment does not load Paddle. [Upstream attribution, license and model links](../attribution.md)
 
 ## Reproduce
 

@@ -25,7 +25,7 @@ Pop-Location
 
 ## Actual browser verification
 
-Install the test-only driver once. The browser harness starts the release scripts with a fresh PostgreSQL schema and temporary media directory, uploads real fixture files through Edge, tests the workflows and removes the test schema. It keeps the shared database container running. Use the optional screenshot flag only with the supplied public fixtures.
+Install the test-only driver once. The browser harness starts the release scripts with a fresh PostgreSQL schema and temporary media directory, uploads real fixture files through Edge, tests the workflows and removes the test schema. It keeps the shared database container running. The optional screenshot flag refreshes the Search Videos image with the supplied VOA fixture. For the Chat screenshot, select W3C’s Video Captions and ask “What do captions make accessible?” The Library screenshot uses that film and three silent [VOA excerpts](attribution.md).
 
 ```powershell
 Push-Location tests/browser
@@ -34,11 +34,11 @@ Pop-Location
 .\.venv\Scripts\python tests/browser/run.py --screenshots
 ```
 
-The harness exercises invalid uploads, successful transfers, all four indexing stages, no-audio status, a missing OCR detector and retry, library filtering and sorting, playback, five retrieval modes, evidence expansion, responsive navigation, timestamped playback, grounded citations, abstention and loss/recovery of API connectivity. The network interruption and missing OCR executable are controlled faults. All successful search results, transcripts and answers come from the local backend.
+The harness exercises invalid uploads, successful transfers, all four indexing stages, no-audio status, a missing OCR detector and retry, library filtering and sorting, playback, five retrieval modes, evidence expansion, responsive navigation, timestamped playback, grounded citations, abstention and loss/recovery of API connectivity. The network interruption and missing OCR detector are controlled faults. All successful search results, transcripts and answers come from the local backend.
 
 ## Benchmarks and labeling
 
-Run the source-disjoint benchmarks separately from the app worker. The evaluation commands create temporary schemas and index the named fixtures. Seven-file and 100-ID performance runs measure different workloads. Detailed commands, thresholds, reference intervals and limitations are in [EVALUATION.md](../EVALUATION.md#phase-6a-source-disjoint-retrieval-benchmark).
+Run the source-disjoint benchmarks separately from the app worker. The evaluation commands create temporary schemas and index the named fixtures. Seven-file and 100-ID performance runs measure different workloads. Detailed commands, thresholds, reference intervals and limitations are in [EVALUATION.md](reports/EVALUATION.md#phase-6a-source-disjoint-retrieval-benchmark).
 
 ```powershell
 .\.venv\Scripts\python -m evaluation.phase6 .cache/phase6a .cache/phase6-reproduction.json
