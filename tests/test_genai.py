@@ -45,7 +45,6 @@ def test_citation_resolved_from_scoped_evidence(monkeypatch, source, abstained):
 
 def test_visual_and_sound_only_abstain(monkeypatch):
     row = dict(video_id=uuid4(), timestamp_ms=1000, end_ms=None, evidence=None, modality="visual")
-    monkeypatch.setattr(qa, "candidates", lambda *args: {"visual":[row],"sound":[dict(row, modality="sound", evidence="Audio excerpt",end_ms=3000)]})
     monkeypatch.setattr(qa, "search", lambda *args, **kwargs: [])
     result = client.post("/qa",json={"video_id":str(row["video_id"]), "query":"Which animal is visible?"}).json()
     assert result["abstained"] and result["citations"] == []
@@ -53,7 +52,7 @@ def test_visual_and_sound_only_abstain(monkeypatch):
 
 def test_abstain_when_generated_answer_changes_source(monkeypatch):
     monkeypatch.setattr(qa, "retrieve", lambda *args: [{"modality":"speech","evidence":"The platform is blue."}])
-    monkeypatch.setattr(qa, "generate", lambda *args: qa.Selection(source=1, answer="The platform is red."))
+    monkeypatch.setattr(qa, "generate", lambda *args: qa.Support(supported=False) if args[-1] is qa.Support else qa.Selection(source=1, answer="The platform is red."))
     response = client.post("/qa", json={"video_id":str(uuid4()), "query":"What color is the platform?"})
     assert response.json()["abstained"] and response.json()["citations"] == []
 
@@ -73,6 +72,43 @@ def test_empty_text_skips_context_encoders(monkeypatch):
         calls.append(mode)
         return []
     monkeypatch.setattr(qa, "search", search)
-    monkeypatch.setattr(qa, "candidates", lambda *args: pytest.fail("unnecessary context inference"))
     result = client.post("/qa", json={"video_id":str(uuid4()), "query":"Which store is mentioned?"})
     assert result.json()["abstained"] and calls[0] == "speech" and "ocr" in calls
+
+def test_summary_skips_empty_intervals_and_preserves_citations(monkeypatch):
+    rows = [dict(timestamp_ms=t, end_ms=t+900, evidence=f"Topic {i}.", modality="speech")
+            for i, t in enumerate([0, 10000, 20000])]
+    monkeypatch.setattr(qa, "timeline", lambda key, mode: rows if mode == "speech" else [])
+    def choose(encoder, prompt, content, schema):
+        return schema(source=0 if "Topic 1." in content else 1)
+    monkeypatch.setattr(qa, "generate", choose)
+    result = client.post("/summary", json={"video_id": str(uuid4())}).json()
+    assert [b["citations"][0]["timestamp_ms"] for b in result["bullets"]] == [0, 20000]
+
+
+def test_paraphrase_needs_verbatim_anchor(monkeypatch):
+    row = dict(modality="speech", evidence="The train leaves at noon.")
+    def generate(encoder, prompt, content, schema):
+        if schema is qa.Support:
+            return qa.Support(supported=True)
+        return qa.Selection(source=1, answer="Departure is at midday.")
+    monkeypatch.setattr(qa, "generate", generate)
+    result = qa.select(None, "When does it leave?", [row])
+    assert result["answer"] == "Departure is at midday."
+    assert result["citations"][0]["evidence"] == row["evidence"]
+
+
+def test_missing_detail_is_an_abstention_even_with_a_source(monkeypatch):
+    def generate(*args):
+        assert args[-1] is qa.Selection
+        return qa.Selection(source=1, answer="No number is provided in the given excerpts.")
+    monkeypatch.setattr(qa, "generate", generate)
+    result = qa.select(None, "What is the number?", [{"modality": "speech", "evidence": "Welcome!"}])
+    assert result["abstained"] and not result["citations"]
+
+
+def test_summary_preserves_both_halves_of_a_statement():
+    first = dict(evidence="The flight takes", timestamp_ms=120, end_ms=700, modality="speech")
+    second = dict(evidence="15 minutes. Next topic.", timestamp_ms=700, end_ms=1500, modality="speech")
+    assert qa.summary_sources([first, second], []) == [
+        ("The flight takes 15 minutes.", [first, second]), ("Next topic.", [second])]

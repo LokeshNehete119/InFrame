@@ -13,25 +13,27 @@ export default function Questions({ api, videos, play }: Props) {
   const [id, setId] = useState("");
   const [query, setQuery] = useState("");
   const [answer, setAnswer] = useState<Answer | null>(null);
+  const [bullets, setBullets] = useState<Answer[] | null>(null);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
-  async function ask(event: FormEvent) {
-    event.preventDefault();
+  async function request(summary: boolean) {
+    setBullets(null);
     setBusy(true);
     setAnswer(null);
     setError("");
     try {
-      const response = await fetch(api + "/qa", {
+      const response = await fetch(api + (summary ? "/summary" : "/qa"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ query, video_id: id }),
+        body: JSON.stringify(summary ? {video_id: id} : { query, video_id: id }),
       });
       const data = await response.json();
       if (!response.ok)
         throw Error(
           typeof data.detail === "string" ? data.detail : "Question failed.",
         );
-      setAnswer(data);
+      if (summary) setBullets(data.bullets);
+      else setAnswer(data);
     } catch (e) {
       setError((e as Error).message);
     } finally {
@@ -40,7 +42,7 @@ export default function Questions({ api, videos, play }: Props) {
   }
   return (
     <>
-      <form className="qaform" onSubmit={ask}>
+      <form className="qaform" onSubmit={(event: FormEvent) => { event.preventDefault(); void request(false); }}>
         <fieldset className="qa-fields" disabled={busy}>
           <label htmlFor="qa-video">Video</label>
           <select
@@ -49,6 +51,8 @@ export default function Questions({ api, videos, play }: Props) {
             value={id}
             onChange={(e) => {
               setId(e.target.value);
+              setBullets(null);
+              setError("");
               setAnswer(null);
             }}
           >
@@ -72,35 +76,29 @@ export default function Questions({ api, videos, play }: Props) {
           <button className="primary" disabled={!id || !query.trim()}>
             {busy ? "Checking evidence…" : "Ask"}
           </button>
+          <button type="button" disabled={!id} onClick={() => void request(true)}>Summarize Video</button>
         </fieldset>
       </form>
       {busy && (
         <p role="status">Retrieving evidence and verifying the quotation…</p>
       )}
       {error && <p role="alert">{error}</p>}
-      {answer && (
-        <article className="answer" aria-live="polite">
-          <div>
-            <h2>
-              {answer.abstained ? "Insufficient evidence" : "Grounded answer"}
-            </h2>
-            <p>{answer.answer}</p>
-            {answer.citations.map((h) => (
-              <div key={h.modality + h.timestamp_ms}>
-                {h.evidence !== answer.answer && (
-                  <blockquote>{h.evidence}</blockquote>
-                )}
-                <button className="stamp" onClick={() => play(h)}>
-                  {h.name} · {h.modality} · {(h.timestamp_ms / 1000).toFixed(3)}{" "}
-                  s
-                  {h.end_ms !== null &&
-                    " – " + (h.end_ms / 1000).toFixed(3) + " s"}
-                </button>
-              </div>
-            ))}
-          </div>
+      {bullets && <h2>{bullets.length ? "Video summary" : "Insufficient evidence for a summary"}</h2>}
+      {(answer ? [answer] : bullets || []).map((item, index) => (
+        <article className="answer" aria-live="polite" key={index}>
+          {answer && <h2>{item.abstained ? "Insufficient evidence" : "Grounded answer"}</h2>}
+          <p>{item.answer}</p>
+          {item.citations.map((h) => (
+            <div key={h.modality + h.timestamp_ms}>
+              <blockquote>{h.evidence}</blockquote>
+              <button className="stamp" onClick={() => play(h)}>
+                {h.name} · {h.modality} · {(h.timestamp_ms / 1000).toFixed(3)} s
+                {h.end_ms !== null && " – " + (h.end_ms / 1000).toFixed(3) + " s"}
+              </button>
+            </div>
+          ))}
         </article>
-      )}
+      ))}
     </>
   );
 }

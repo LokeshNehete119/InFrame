@@ -146,9 +146,23 @@ class Question(LanguageRequest):
 @app.post("/qa")
 def question(body: Question):
     from .qa import answer
+    return grounded_call(answer, body.query, body.video_id)
+
+
+class SummaryRequest(BaseModel):
+    video_id: UUID
+
+
+@app.post("/summary")
+def summary(body: SummaryRequest):
+    from .qa import summarize
+    return grounded_call(summarize, body.video_id)
+
+
+def grounded_call(operation, *args):
     from .local_llm import ModelUnavailable
     try:
-        return answer(encoder, body.query, body.video_id)
+        return operation(encoder, *args)
     except ModelUnavailable as exc:
         logging.getLogger(__name__).exception("Local Ollama request failed during video QA")
         raise HTTPException(503, str(exc)) from exc

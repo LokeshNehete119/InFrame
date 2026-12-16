@@ -11,7 +11,7 @@
 | Search Videos | `two people talking on a city sidewalk` | Timestamped thumbnails. **All** combines the four ranked lists using reciprocal rank fusion (RRF). Open **Evidence** to inspect the contributing moments. |
 | Search Videos · Speech | `introducing yourself`, or **Exact phrase** with `I am Pete` | A transcript excerpt and its start and end times. A phrase must occur inside one indexed segment. |
 | Search Videos · On-screen Text / Sound | `more information` / `a bird singing` | Recognized text at a frame, or an audio interval to listen to. Sound similarity is a ranking signal. |
-| Chat with Video | `What do captions make accessible?` on W3C's *Video Captions* | A verified quotation with a playable citation, or an explicit insufficient-evidence result. |
+| Chat with Video | `What do captions make accessible?` on W3C's *Video Captions* | A grounded answer with a quoted, playable citation. Summarize Video returns cited points across the timeline. Unsupported requests can abstain. |
 | Video Library | Select an indexed video | Inspect indexing status and play the original. |
 
 ## Run on Windows
@@ -76,3 +76,5 @@ These are local research benchmarks with published, controlled and author-review
 The project owner has left the license for InFrame's own source undecided. Third-party software, models and recordings retain their respective terms.
 
 New uploads use local RapidOCR at half-second intervals. Existing videos can receive an [OCR-only rebuild](PHASE_2_1_REPORT.md) without changing their visual, speech or sound indexes.
+
+The [grounded QA and summarization report](PHASE_3_REPORT.md) includes the two-video acceptance results, citation checks and CPU timings.
