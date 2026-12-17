@@ -1,6 +1,6 @@
 # InFrame evaluation
 
-Historical sequence and compiler evaluations can be reproduced from local tag `backup-before-three-workspaces`. Current releases expose search, QA and library operations.
+Historical sequence and compiler evaluations can be reproduced from commit `5925187`. Current releases expose search, QA and library operations.
 
 
 ## Phase 4 temporal search

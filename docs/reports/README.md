@@ -13,4 +13,4 @@ Start with [final acceptance](FINAL_ACCEPTANCE.md) for the three-workspace relea
 | [Grounded QA](PHASE_3_REPORT.md) | Evidence selection, summary coverage and citation checks |
 | [Follow-up QA](PHASE_3_1_REPORT.md) | Multi-source answers, playback and opt-in diagnostics |
 
-Phase numbering spans several development cycles. Sequence search and the query compiler belong to the historical build at `backup-before-three-workspaces`. Earlier commands and measurements describe the revisions tested. [Evaluation code and recorded outputs](../../evaluation/) remain available for comparison.
+Phase numbering spans several development cycles. Sequence search and the query compiler belong to the historical build at commit `5925187`. Earlier commands and measurements describe the revisions tested. [Evaluation code and recorded outputs](../../evaluation/) remain available for comparison.

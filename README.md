@@ -109,4 +109,6 @@ These are small, single-machine observations. In the [final acceptance run](docs
 
 ## License
 
-No license has been selected for InFrame’s original code. [Third-party licenses, notices and attribution](docs/attribution.md) apply to their respective components.
+InFrame’s original code is licensed under the [Apache License, Version 2.0](LICENSE).
+
+InFrame adapts parts of MomentSearch by Traversaal.ai. See the [upstream license](docs/MomentSearch-LICENSE.txt) and [notice](docs/MomentSearch-NOTICE.txt). Third-party software, models and media retain [their own terms and attribution](docs/attribution.md).
