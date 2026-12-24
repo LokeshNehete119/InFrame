@@ -1,26 +1,30 @@
 # InFrame
 
-Search a local video library by **what you see, hear, read or remember someone saying**. Open a result to play the original recording at the matching moment. Ask a question about one video and follow its citations back to the source.
+Search your local videos for a scene you remember, a sound you heard, a line someone said, or words that appeared on screen. Each result shows what matched and lets you play the original video from that moment. You can also ask a question about a single video and jump to the passage cited in the answer.
 
-InFrame runs on a Windows CPU. Once dependencies and models are installed, indexing, search and answer generation run locally.
+InFrame runs on a Windows CPU. After the initial setup downloads the models and dependencies, indexing, search, and answer generation run locally.
 
 ## Three workspaces
 
 ### Search Videos
 
-Search one modality or choose **All** to combine nearby matches. Expand **Evidence** to see which frames, transcript segments, sounds and on-screen words contributed to a result. Each observation keeps its own playback time.
+Choose **Visual**, **Speech**, **Sound**, or **On-screen Text** to search one kind of evidence. Choose **All** to combine matches that occur close together in the same video.
+
+Each result card shows the video name, a thumbnail, and labels for the types of evidence that contributed. When speech or on-screen text is available, the card shows an excerpt and highlights the submitted phrase if it appears in the text. Select **Play from** to open the video at the displayed timestamp, or expand **Evidence** to inspect individual matches and their playback times.
 
 ![Search Videos showing visual matches for two people talking on a city sidewalk](docs/screenshots/search.png)
 
 ### Chat with Video
 
-Select a video to ask a question or generate a summary. Answers include playable quotations and can abstain when evidence is insufficient. Summary bullets use the indexed wording, so transcription errors can carry through.
+Select a video to ask a question or generate a summary. Answers include quotations you can play in context. If the indexed speech and on-screen text do not support an answer, InFrame can abstain. Summaries use wording from the indexed material, so transcription errors can carry through.
 
 ![Chat with Video showing a grounded answer with a playable speech citation](docs/screenshots/chat.png)
 
 ### Video Library
 
-Upload an original, filter by filename, sort by duration and check progress. Each index becomes searchable when it finishes. Retry a failed stage independently.
+Upload a video, filter by filename, sort by duration, and follow indexing progress. Each index becomes searchable as soon as it finishes. If one stage fails, you can retry it independently.
+
+To remove a video, choose **Delete** on its library card. The confirmation shows the filename. Confirming removes InFrame’s local copy, thumbnails, and search index. Choosing **Cancel** keeps the video in your library.
 
 ![Video Library showing four videos with independent indexing states](docs/screenshots/library.png)
 
@@ -28,24 +32,26 @@ Screenshots feature Voice of America’s *Let’s Learn English, Lesson 1* and W
 
 ## Run on Windows
 
-Use 64-bit Windows, Python 3.13, uv, Node.js 24 with npm and Docker Desktop with Linux containers. The tested laptop had a Ryzen 5 5600H and 16 GB RAM. No GPU or API key is required. Allow disk space for model weights, originals, thumbnails and the database.
+You’ll need 64-bit Windows, Python 3.13, uv, Node.js 24 with npm, and Docker Desktop with Linux containers. The tested laptop had a Ryzen 5 5600H and 16 GB RAM. A GPU and API key are optional neither for search nor for chat: both run on the CPU without an API key. Allow disk space for model weights, uploaded videos, thumbnails, and the database.
 
-1. Start Docker Desktop. For chat and summaries, install and start Ollama.
-2. From PowerShell at the repository root, run setup once with network access. It syncs the dependency locks, downloads the retrieval models, pulls the database image and Qwen, then builds the frontend. For search alone, substitute `.\scripts\setup.ps1 -SkipLanguageModel` for the first command.
+1. Start Docker Desktop. For chat and summaries, also install and start Ollama.
+2. Open PowerShell at the repository root. Run setup once with network access, then start the app.
 
    ```powershell
    .\scripts\setup.ps1
    .\scripts\start.ps1
    ```
 
-3. Open [InFrame](http://127.0.0.1:3000) and choose **Add video**. Use an H.264 MP4 up to 512 MiB, one hour and 3840 × 2160 pixels in frame area. For browser playback, prefer 8-bit 4:2:0 video and AAC audio.
-4. Keep the start terminal open. On subsequent runs, use only `.\scripts\start.ps1`. To shut down, run `.\scripts\stop.ps1` in a second terminal. The database volume persists. Ollama runs separately.
+   Setup installs the locked dependencies, downloads the retrieval models, pulls the database image and Qwen model, and builds the frontend. For search only, use `.\scripts\setup.ps1 -SkipLanguageModel` as the first command.
 
-Keep these unauthenticated services on loopback. The frontend uses port 3000, [FastAPI](http://127.0.0.1:8000/docs) uses 8000, PostgreSQL uses 55432 and Ollama uses 11434. Back up the Compose volume and `data/` together. [Configuration, testing and recovery](docs/reproduce.md)
+3. Open [InFrame](http://127.0.0.1:3000) and choose **Add video**. Use an H.264 MP4 up to 512 MiB and one hour long, with a frame area of at most 3840 × 2160 pixels. For browser playback, prefer 8-bit 4:2:0 video and AAC audio.
+4. Keep the start terminal open while using InFrame. On subsequent runs, use `.\scripts\start.ps1`. To shut down, run `.\scripts\stop.ps1` in a second terminal. The database volume persists between runs. Ollama runs separately.
+
+The local services use port `3000` for the frontend, `8000` for [FastAPI](http://127.0.0.1:8000/docs), `55432` for PostgreSQL, and `11434` for Ollama. Keep them bound to loopback because they run without authentication. Back up the Compose volume and `data/` together. [Configuration, testing, and recovery](docs/reproduce.md)
 
 ## Verified examples
 
-These results come from [local acceptance testing](docs/reports/FINAL_ACCEPTANCE.md) with W3C WAI’s [Colors with Good Contrast](https://www.w3.org/WAI/perspective-videos/contrast/) and a short park clip. Times are playback positions.
+The first six examples use W3C WAI’s *Colors with Good Contrast*. Times are positions in the original video. [Source video](https://www.w3.org/WAI/perspective-videos/contrast/) · [Acceptance report](docs/reports/FINAL_ACCEPTANCE.md)
 
 | Mode | Query or question | Observed result |
 | --- | --- | --- |
@@ -54,8 +60,10 @@ These results come from [local acceptance testing](docs/reports/FINAL_ACCEPTANCE
 | Speech · Exact phrase | `links, icons` | Transcript at 28.10 s |
 | On-screen Text | `Good Contrast` | Title at 2.00 s |
 | All | `colors with good contrast` | Opening at 2.52 s |
-| Chat | What colors need sufficient contrast? | Foreground and background colours, cited at 20.70 s on retest |
-| Chat | What is the narrator's bank account number? | Abstained |
+| Chat | What colors need sufficient contrast? | Answer cited “foreground and background colours” at 20.70 s on retest |
+| Chat | What is the narrator’s bank account number? | Abstained because the available evidence did not support an answer |
+
+In a separate Edge smoke test, an **All** search for `raw footage` returned a card labeled **Play from 0:04**. Clicking it opened the original video at **4.000 s**.
 
 ## How it works
 
@@ -73,42 +81,48 @@ flowchart TD
     V & S & A & T --> DB
     API -->|Search| R["Per-modality retrieval"]
     DB -->|Completed indexes| R
-    R -->|All| F["Group by time and fuse ranks"]
+    R -->|All| F["Group nearby matches and fuse ranks"]
     F --> P["Playable moments and evidence"]
     R -->|Single mode| P
-    API -->|Question or summary| G["Grounded RAG · LangChain + Ollama"]
-    DB -->|Selected video · ready speech and OCR| G
-    G -->|Verify answer or select original statements| C["Citations or abstention"]
+    API -->|Question or summary| G["LangChain + Ollama"]
+    DB -->|Selected video's indexed speech and text| G
+    G --> C["Cited answer, extractive summary, or abstention"]
     P & C --> UI
 ```
 
-| Index | CPU model and granularity |
+| Index | What gets indexed |
 | --- | --- |
-| Visual | CLIP ViT-B/32 embeds a frame every 2 seconds. |
-| Speech | Faster-Whisper Base INT8 transcribes speech. all-MiniLM-L6-v2 embeds each segment. Exact phrases must fit inside one segment. |
-| Sound | LAION CLAP HTSAT unfused encodes 10-second windows and the final partial window. |
-| On-screen Text | RapidOCR with PP-OCRv4 and ONNX Runtime reads frames every 500 ms for literal substring search. |
+| Visual | CLIP ViT-B/32 embeds one frame every 2 seconds. |
+| Speech | Faster-Whisper Base INT8 transcribes speech. `all-MiniLM-L6-v2` embeds each transcript segment. An exact phrase must fit within one segment. |
+| Sound | LAION CLAP HTSAT unfused embeds 10-second audio windows and the final partial window. |
+| On-screen Text | RapidOCR with PP-OCRv4 and ONNX Runtime reads frames every 500 ms. Extracted text supports literal substring search. |
 
-Each neural index has its own vector space. **All** uses reciprocal rank fusion (RRF) so a high score in one space never needs to be compared directly with a score in another.
+**Search ranking.** Each neural index has its own vector space. In **All** mode, InFrame groups nearby observations from the same video and combines their ranks using reciprocal rank fusion (RRF). A result can rise when several kinds of evidence point to the same moment.
 
-For retrieval-augmented generation (RAG), Qwen2.5 3B Instruct selects textual evidence and checks answer support. Visual and sound matches help navigate the video. They cannot substantiate a factual answer. [Architecture and trade-offs](ARCHITECTURE.md)
+**Grounded answers.** Qwen2.5 3B Instruct selects textual evidence from the chosen video and checks whether it supports the answer. Factual answers rely on speech or on-screen text. Visual and sound matches help locate moments to inspect. [Architecture and trade-offs](ARCHITECTURE.md)
 
 ## Measurements and limits
 
+These measurements come from small evaluations on one machine. The conditions matter when interpreting them.
+
 | Check | Result | Conditions |
 | --- | --- | --- |
-| Indexing | 95.55 s for 63.72 s of narrated video and 11.46 s for 5.76 s of park footage | Upload through all four indexes ready, polled once per second |
-| Search | 53–1,770 ms | Nine Edge searches on those two videos, click to HTTP response, excluding playback |
-| Grounded QA | 22.33–34.89 s | Three requests for the same free-footage offer on an editing video, all citing 15.85 s |
-| Memory | 2,901 MiB peak sampled RSS | Backend and Ollama during fresh indexing and retrieval, excluding Edge, PostgreSQL and OS. Shared pages may count twice. |
-| Historical ranking | RRF MRR@5 of 0.574 and Recall@5 of 0.889 | Nine answerable queries on three held-out videos. All six absent queries also returned hits. |
+| Indexing | 95.55 s for 63.72 s of narrated video and 11.46 s for 5.76 s of park footage | From upload until all four indexes were ready, polled once per second |
+| Search | 53–1,770 ms | Nine Edge searches across those two videos, measured from click to HTTP response, excluding playback |
+| Grounded QA | 22.33–34.89 s | Three requests about the same free-footage offer, all citing 15.85 s |
+| Memory | 2,901 MiB peak sampled RSS | Backend and Ollama during fresh indexing and retrieval. Excludes Edge, PostgreSQL, and the OS. Shared pages may count twice. |
+| Historical ranking | RRF MRR@5 of 0.574 and Recall@5 of 0.889 | Nine answerable queries across three held-out videos. All six queries for absent content also returned hits. |
 
-These are small, single-machine observations. In the [final acceptance run](docs/reports/FINAL_ACCEPTANCE.md), visual search found the park, while **All** ranked the wrong video first for `a green park in sunshine`. Sound correctness lacked independent listening verification. A citation confirms where text came from, but ASR errors and omissions can still affect the answer.
+- **Ranking:** For `a green park in sunshine`, Visual ranked the park first. In a replay with both acceptance videos indexed, All ranked the first park result eighth because another video's nearby visual, speech, and sound matches accumulated more votes.
+- **Sound timing:** A sound match identifies an audio window. In Sound mode, playback starts at the window’s beginning. In All mode, a grouped result can open at a nearby visual frame after a short sound has already ended.
+- **Citations:** A playable citation lets you check the recording yourself. Transcription errors and missing on-screen text can still affect the answer.
 
-[Benchmark methods and historical results](docs/reports/EVALUATION.md) · [Report archive](docs/reports/README.md) · [Contributor guide](AGENTS.md)
+The latest local smoke test passed all 52 backend tests, the frontend type check, and the production build. Edge checks confirmed timestamped search playback and that cancelling deletion sent no delete request and kept the video after refresh.
+
+[Final acceptance report](docs/reports/FINAL_ACCEPTANCE.md) · [Benchmark methods and historical results](docs/reports/EVALUATION.md) · [Report archive](docs/reports/README.md) · [Contributor guide](AGENTS.md)
 
 ## License
 
 InFrame’s original code is licensed under the [Apache License, Version 2.0](LICENSE).
 
-InFrame adapts parts of MomentSearch by Traversaal.ai. See the [upstream license](docs/MomentSearch-LICENSE.txt) and [notice](docs/MomentSearch-NOTICE.txt). Third-party software, models and media retain [their own terms and attribution](docs/attribution.md).
+InFrame adapts parts of MomentSearch by Traversaal.ai. See the [upstream license](docs/MomentSearch-LICENSE.txt) and [notice](docs/MomentSearch-NOTICE.txt). Third-party software, models, and media retain [their own terms and attribution](docs/attribution.md).
