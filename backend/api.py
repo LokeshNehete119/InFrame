@@ -13,7 +13,7 @@ from pydantic import BaseModel, Field
 from starlette.concurrency import run_in_threadpool
 
 from .config import DATA
-from .db import connect, initialize
+from .db import connect, initialize, video_lock
 from .encoder import Encoder
 from .media import inspect_video, InvalidVideo, MAX_BYTES
 from .retrieval import search, universal
@@ -38,7 +38,7 @@ async def lifespan(app):
 
 app = FastAPI(title="InFrame", lifespan=lifespan)
 app.add_middleware(CORSMiddleware, allow_origins=["http://127.0.0.1:3000", "http://localhost:3000"],
-                   allow_methods=["GET", "POST"], allow_headers=["Content-Type", "Range"])
+                   allow_methods=["GET", "POST", "DELETE"], allow_headers=["Content-Type", "Range"])
 
 
 def enqueue(key, name, duration):
@@ -70,6 +70,20 @@ async def upload(request: Request, name: str = Query(min_length=1, max_length=24
             raise HTTPException(422, str(exc)) from exc
         raise
     return {"id": key, "status": "queued"}
+
+
+@app.delete("/videos/{key}")
+def delete_video(key: UUID):
+    with connect() as conn, video_lock(conn, key):
+        if conn.execute("SELECT 1 FROM videos WHERE id=%s", (key,)).fetchone():
+            directory = DATA / str(key)
+            try:
+                if directory.exists():
+                    rmtree(directory)
+            except OSError as exc:
+                raise HTTPException(503, "Could not remove all local files. Close playback and retry deletion.") from exc
+            conn.execute("DELETE FROM videos WHERE id=%s", (key,))
+    return {"status": "deleted"}
 
 
 @app.get("/videos")

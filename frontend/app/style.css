@@ -739,3 +739,4 @@ nav button[aria-current="page"] small {
   overflow-wrap: anywhere;
   max-width: 100%;
 }
+.match-excerpt { margin: 0; font-size: 14px; line-height: 1.45; overflow-wrap: anywhere; }

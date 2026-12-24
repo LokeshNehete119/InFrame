@@ -48,6 +48,26 @@ const evidenceTime = (ms: number) =>
   clock(ms / 1000) +
   (ms % 1000 ? "." + String(ms % 1000).padStart(3, "0") : "");
 
+function MatchExcerpt({ hit, query }: { hit: Hit; query: string }) {
+  const item = (hit.items ?? [hit]).find(
+    (entry) => (entry.modality === "speech" || entry.modality === "ocr") && entry.evidence?.trim(),
+  );
+  const text = item?.evidence?.trim();
+  if (!item || !text) return null;
+  const phrase = query.trim().replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const match = phrase && new RegExp(`(?<![\\p{L}\\p{N}_])${phrase}(?![\\p{L}\\p{N}_])`, "iu").exec(text);
+  const start = match ? Math.max(0, match.index - 40) : 0;
+  const end = start + 150;
+  return (
+    <p className="match-excerpt">
+      <b>{labels[item.modality]}</b>{" · "}{start > 0 && "…"}
+      {match ? <>{text.slice(start, match.index)}<mark>{match[0].slice(0, end - match.index)}</mark>
+        {text.slice(match.index + match[0].length, end)}</> : text.slice(start, end)}
+      {end < text.length && "…"}
+    </p>
+  );
+}
+
 async function checked(response: Response) {
   if (!response.ok) {
     const body = await response.json().catch(() => ({}));
@@ -225,6 +245,20 @@ export default function Studio() {
       />
     );
   }
+  const [deleting, setDeleting] = useState<string | null>(null);
+  async function deleteVideo(v: Video) {
+    if (!window.confirm(`Delete “${v.name}”? Its local copy and index will be removed.`)) return;
+    setDeleting(v.id);
+    setError("");
+    try {
+      await checked(await fetch(api + "/videos/" + v.id, { method: "DELETE" }));
+      setVideos(current => current.filter(video => video.id !== v.id));
+    } catch (e) {
+      setError((e as Error).message);
+    } finally {
+      setDeleting(null);
+    }
+  }
   function videoCard(v: Video, full: boolean) {
     return (
       <article className="card" key={v.id}>
@@ -281,6 +315,9 @@ export default function Studio() {
           ) : (
             <small>Video · {clock(v.duration)}</small>
           )}
+          {full && <button className="textbtn" disabled={deleting !== null} onClick={() => void deleteVideo(v)}>
+            {deleting === v.id ? "Deleting…" : "Delete"}
+          </button>}
         </div>
       </article>
     );
@@ -453,10 +490,7 @@ export default function Studio() {
                         <button
                           className="poster"
                           aria-label={
-                            "Play " +
-                            hit.name +
-                            " at " +
-                            evidenceTime(hit.timestamp_ms)
+                            "Play from " + evidenceTime(hit.timestamp_ms) + " in " + hit.name
                           }
                           onClick={() => playMoment(hit)}
                         >
@@ -464,7 +498,7 @@ export default function Studio() {
                           <span className="play">
                             <Icon name="play" size={13} />
                           </span>
-                          <time>{evidenceTime(hit.timestamp_ms)}</time>
+                          <time>Play from {evidenceTime(hit.timestamp_ms)}</time>
                         </button>
                         <div className="caption">
                           <small className="source">
@@ -475,6 +509,7 @@ export default function Studio() {
                               : labels[hit.modality]}
                           </small>
                           <strong>{hit.name}</strong>
+                          <MatchExcerpt hit={hit} query={searched} />
                           <details className="evidence">
                             <summary>
                               Evidence

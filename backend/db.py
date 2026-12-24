@@ -1,3 +1,4 @@
+from contextlib import contextmanager
 from pathlib import Path
 import psycopg
 from psycopg.rows import dict_row
@@ -6,6 +7,17 @@ from .config import DSN
 
 def connect():
     return psycopg.connect(DSN, row_factory=dict_row, connect_timeout=5, autocommit=True)
+
+
+@contextmanager
+def video_lock(conn, key):
+    """Serialize filesystem mutation across worker and API connections."""
+    args = (str(key),)
+    conn.execute("SELECT pg_advisory_lock(738414, hashtext(%s))", args)
+    try:
+        yield
+    finally:
+        conn.execute("SELECT pg_advisory_unlock(738414, hashtext(%s))", args)
 
 
 def initialize():

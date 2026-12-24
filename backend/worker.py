@@ -1,7 +1,7 @@
 import logging
 import psycopg
 from .config import DATA
-from .db import connect
+from .db import connect, video_lock
 from .media import samples
 from .stages import process
 
@@ -49,7 +49,9 @@ def run(encoder, stop):
                                 stop.wait(0.5)
                                 continue
                             try:
-                                process(conn, stage, DATA / str(stage["video_id"]) / "video.mp4", encoder, stop)
+                                with video_lock(conn, stage["video_id"]):
+                                    if conn.execute("SELECT 1 FROM videos WHERE id=%s", (stage["video_id"],)).fetchone():
+                                        process(conn, stage, DATA / str(stage["video_id"]) / "video.mp4", encoder, stop)
                             except psycopg.OperationalError:
                                 raise
                             except Exception as exc:
@@ -59,7 +61,9 @@ def run(encoder, stop):
                                              (str(exc)[:500], stage["video_id"], stage["mode"]))
                             continue
                         try:
-                            index(conn, job, encoder, stop)
+                            with video_lock(conn, job["id"]):
+                                if conn.execute("SELECT 1 FROM videos WHERE id=%s", (job["id"],)).fetchone():
+                                    index(conn, job, encoder, stop)
                         except psycopg.OperationalError:
                             raise
                         except Exception as exc:
